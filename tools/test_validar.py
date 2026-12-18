@@ -138,5 +138,32 @@ class TestPortales(unittest.TestCase):
             errores = validar(*self._repo_portal(t, "astralplus:veiled_stone", con_interaccion=False))
             self.assertTrue(any("interaction.js" in e for e in errores), errores)
 
+class TestMaquinas(unittest.TestCase):
+    def _repo_maquina(self, t, maquina):
+        raiz, inst = Path(t) / "repo", Path(t) / "inst"
+        _repo(raiz, inst)
+        d = raiz / "overlay/kubejs/data/astralplus/machines"
+        d.mkdir(parents=True)
+        (d / "m.json").write_text(json.dumps(maquina))
+        return raiz, inst
+
+    def test_maquina_correcta(self):
+        m = {"name": "x", "components": [{"type": "custommachinery:fluid", "id": "a"},
+                                          {"type": "custommachinery:fluid", "id": "b"}]}
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(validar(*self._repo_maquina(t, m)), [])
+
+    def test_maquina_sin_nombre(self):
+        with tempfile.TemporaryDirectory() as t:
+            errores = validar(*self._repo_maquina(t, {"components": []}))
+            self.assertTrue(any("m.json" in e and "name" in e for e in errores), errores)
+
+    def test_maquina_depositos_repetidos(self):
+        m = {"name": "x", "components": [{"type": "custommachinery:fluid", "id": "a"},
+                                          {"type": "custommachinery:fluid", "id": "a"}]}
+        with tempfile.TemporaryDirectory() as t:
+            errores = validar(*self._repo_maquina(t, m))
+            self.assertTrue(any("m.json" in e and "'a'" in e for e in errores), errores)
+
 if __name__ == "__main__":
     unittest.main()

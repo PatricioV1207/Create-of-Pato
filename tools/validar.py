@@ -137,8 +137,28 @@ def comprobar_portales(raiz: Path, instancia: Path) -> list[str]:
     return errores
 
 
+def comprobar_maquinas(raiz: Path, instancia: Path) -> list[str]:
+    """Las máquinas de Custom Machinery tienen nombre y componentes, y no repiten depósito."""
+    errores = []
+    for f in sorted((raiz / "overlay/kubejs/data/astralplus/machines").glob("*.json")):
+        try:
+            maquina = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue  # ya lo informa comprobar_json
+        for campo in ("name", "components"):
+            if campo not in maquina:
+                errores.append(f"Máquina {f.name}: falta el campo {campo}")
+        vistos = set()
+        for c in maquina.get("components", []):
+            if c.get("type") == "custommachinery:fluid":
+                if c.get("id") in vistos:
+                    errores.append(f"Máquina {f.name}: el depósito {c.get('id')!r} está repetido")
+                vistos.add(c.get("id"))
+    return errores
+
+
 COMPROBACIONES = [comprobar_json, comprobar_formato, comprobar_originales, comprobar_registro,
-                  comprobar_sintaxis_js, comprobar_portales]
+                  comprobar_sintaxis_js, comprobar_portales, comprobar_maquinas]
 
 
 def validar(raiz: Path, instancia: Path | None = None) -> list[str]:

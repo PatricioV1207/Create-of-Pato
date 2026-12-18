@@ -1,0 +1,119 @@
+{
+  "name": "custommachinery.astralplus.atmospheric_fractionator",
+  "appearance": {
+    "block": "createastral:distillery_dummy",
+    "running": {
+      "block": "createastral:distillery_dummy_on",
+      "lightlevel": 15
+    }
+  },
+  "gui": [
+    {
+      "type": "custommachinery:texture",
+      "texture": "custommachinery:textures/gui/base_background.png",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 50,
+      "y": 80
+    },
+    {
+      "type": "custommachinery:energy",
+      "x": 10,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 40
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 236,
+      "y": 5
+    },
+    {
+      "type": "custommachinery:text",
+      "text": "custommachinery.astralplus.atmospheric_fractionator.text",
+      "x": 7,
+      "y": 5
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "in_atmosphere",
+      "x": 40,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "out_acid",
+      "x": 120,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "out_nitrogen",
+      "x": 145,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "out_deuterium",
+      "x": 170,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "out_slot",
+      "x": 200,
+      "y": 40
+    }
+  ],
+  "components": [
+    {
+      "type": "custommachinery:fluid",
+      "id": "in_atmosphere",
+      "capacity": 810000,
+      "maxInput": 81000,
+      "maxOutput": 0,
+      "filter": [
+        "kubejs:venusian_atmosphere"
+      ],
+      "whitelist": true
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "out_acid",
+      "capacity": 810000,
+      "maxInput": 0,
+      "maxOutput": 81000
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "out_nitrogen",
+      "capacity": 810000,
+      "maxInput": 0,
+      "maxOutput": 81000
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "out_deuterium",
+      "capacity": 810000,
+      "maxInput": 0,
+      "maxOutput": 81000
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "out_slot",
+      "mode": "output"
+    },
+    {
+      "type": "custommachinery:energy",
+      "capacity": 100000,
+      "maxInput": 50000,
+      "maxOutput": 0
+    }
+  ]
+}

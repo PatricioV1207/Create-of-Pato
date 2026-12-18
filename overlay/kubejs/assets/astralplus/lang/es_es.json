@@ -18,5 +18,9 @@
   "fluid.kubejs.molten_calvar": "Calvar fundido",
   "item.kubejs.molten_calvar_bucket": "Cubo de Calvar fundido",
   "fluid.kubejs.venusian_atmosphere": "Atmósfera venusiana",
-  "item.kubejs.venusian_atmosphere_bucket": "Cubo de atmósfera venusiana"
+  "item.kubejs.venusian_atmosphere_bucket": "Cubo de atmósfera venusiana",
+  "custommachinery.astralplus.atmospheric_condenser": "Condensador Atmosférico",
+  "custommachinery.astralplus.atmospheric_condenser.text": "Condensador Atmosférico",
+  "custommachinery.astralplus.atmospheric_fractionator": "Fraccionador Atmosférico",
+  "custommachinery.astralplus.atmospheric_fractionator.text": "Fraccionador Atmosférico"
 }
