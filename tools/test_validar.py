@@ -165,5 +165,63 @@ class TestMaquinas(unittest.TestCase):
             errores = validar(*self._repo_maquina(t, m))
             self.assertTrue(any("m.json" in e and "'a'" in e for e in errores), errores)
 
+PATRON_BUENO = [
+    "  CB BC  ",
+    "CCBEHEBCC",
+    "CBHPTPHBC",
+    "CBEHTHEBC",
+    "  HTSTH  ",
+    "CBEHTHEBC",
+    "CBHPTPHBC",
+    "CCBEHEBCC",
+    "  CB BC  ",
+]
+
+
+class TestPatronNucleo(unittest.TestCase):
+    def _repo_cierre(self, t, filas, marcas=True):
+        raiz, inst = Path(t) / "repo", Path(t) / "inst"
+        _repo(raiz, inst)
+        d = raiz / "overlay/kubejs/server_scripts/astralplus/recipes"
+        d.mkdir(parents=True)
+        cuerpo = "\n".join(f'      "{f}",' for f in filas)
+        if marcas:
+            cuerpo = f"      // PATRON-NUCLEO-INICIO\n{cuerpo}\n      // PATRON-NUCLEO-FIN"
+        (d / "cierre.js").write_text(f"const p = [\n{cuerpo}\n];\n")
+        return raiz, inst
+
+    def _errores_patron(self, errores):
+        return [e for e in errores if "cierre.js" in e]
+
+    def test_patron_correcto(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(self._errores_patron(validar(*self._repo_cierre(t, PATRON_BUENO))), [])
+
+    def test_patron_sin_marcas(self):
+        with tempfile.TemporaryDirectory() as t:
+            errores = self._errores_patron(validar(*self._repo_cierre(t, PATRON_BUENO, marcas=False)))
+            self.assertTrue(errores, "debería avisar de que faltan las marcas")
+
+    def test_patron_cuenta_mal(self):
+        filas = list(PATRON_BUENO)
+        filas[0] = "  CB CC  "  # una B menos y una C de más
+        with tempfile.TemporaryDirectory() as t:
+            errores = self._errores_patron(validar(*self._repo_cierre(t, filas)))
+            self.assertTrue(any("B" in e for e in errores), errores)
+
+    def test_patron_singularidad_descentrada(self):
+        filas = list(PATRON_BUENO)
+        filas[4] = "  HTTSH  "
+        with tempfile.TemporaryDirectory() as t:
+            errores = self._errores_patron(validar(*self._repo_cierre(t, filas)))
+            self.assertTrue(any("centro" in e for e in errores), errores)
+
+    def test_patron_fila_corta(self):
+        filas = list(PATRON_BUENO)
+        filas[2] = "CBHPTPHB"
+        with tempfile.TemporaryDirectory() as t:
+            errores = self._errores_patron(validar(*self._repo_cierre(t, filas)))
+            self.assertTrue(errores)
+
 if __name__ == "__main__":
     unittest.main()

@@ -47,14 +47,14 @@
     const player = event.player;
     const level = player.level;
     if (String(level.getDimension()) != VENUS) {
-      player.tell(Text.translate("message.astralplus.altar_fuera_de_venus"));
+      player.tell(Component.translate("message.astralplus.altar_fuera_de_venus"));
       return;
     }
     const x = event.block.x + 0.5;
     const y = event.block.y + 3;
     const z = event.block.z + 0.5;
     if (jefeCercano(level, x, y, z, RADIO) != null) {
-      player.tell(Text.translate("message.astralplus.altar_ocupado"));
+      player.tell(Component.translate("message.astralplus.altar_ocupado"));
       return;
     }
     if (!player.isCreativeMode()) event.item.count--;

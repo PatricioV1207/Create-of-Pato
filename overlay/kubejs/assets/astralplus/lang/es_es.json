@@ -33,5 +33,7 @@
   "custommachinery.astralplus.plasma_forge.text": "Forja de Plasma",
   "message.astralplus.altar_fuera_de_venus": "El altar sigue frío. Solo responde bajo el cielo de Venus.",
   "message.astralplus.altar_ocupado": "Ya hay un guardián despierto cerca.",
-  "entity.astralplus.guardian": "Guardián Shimmer Blaze"
+  "entity.astralplus.guardian": "Guardián Shimmer Blaze",
+  "message.astralplus.propulsor_roto": "El Propulsor de Plasma se agrietó en tus manos y quedó en placas de Calvar.",
+  "tooltip.astralplus.fragile": "[Frágil] Se rompe si lo lleva un jugador"
 }

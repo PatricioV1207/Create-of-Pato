@@ -157,8 +157,37 @@ def comprobar_maquinas(raiz: Path, instancia: Path) -> list[str]:
     return errores
 
 
+# Cuántas veces sale cada pieza en el patrón de 9×9 del Núcleo de Salto (el diseño lo fija)
+CUENTA_NUCLEO = {"S": 1, "T": 6, "H": 12, "E": 8, "P": 4, "B": 16, "C": 20, " ": 14}
+
+
+def comprobar_patron_nucleo(raiz: Path, instancia: Path) -> list[str]:
+    """El patrón del Núcleo de Salto en cierre.js es de 9×9, con las piezas que pide el diseño."""
+    f = raiz / "overlay/kubejs/server_scripts/astralplus/recipes/cierre.js"
+    if not f.exists():
+        return []
+    texto = f.read_text(encoding="utf-8")
+    inicio, fin = texto.find("// PATRON-NUCLEO-INICIO"), texto.find("// PATRON-NUCLEO-FIN")
+    if inicio < 0 or fin < inicio:
+        return ["cierre.js: faltan las marcas // PATRON-NUCLEO-INICIO y // PATRON-NUCLEO-FIN"]
+    filas = re.findall(r'"([^"]*)"', texto[inicio:fin])
+    if len(filas) != 9 or any(len(fila) != 9 for fila in filas):
+        return [f"cierre.js: el patrón del Núcleo debe ser de 9 filas de 9 casillas ({[len(x) for x in filas]})"]
+    errores = []
+    todo = "".join(filas)
+    for pieza, cuantas in CUENTA_NUCLEO.items():
+        if todo.count(pieza) != cuantas:
+            errores.append(f"cierre.js: el patrón del Núcleo tiene {todo.count(pieza)} «{pieza}» y deben ser {cuantas}")
+    sobran = set(todo) - set(CUENTA_NUCLEO)
+    if sobran:
+        errores.append(f"cierre.js: el patrón del Núcleo usa letras que no son del diseño: {sorted(sobran)}")
+    if filas[4][4] != "S":
+        errores.append("cierre.js: la singularidad (S) debe ir en el centro del patrón del Núcleo")
+    return errores
+
+
 COMPROBACIONES = [comprobar_json, comprobar_formato, comprobar_originales, comprobar_registro,
-                  comprobar_sintaxis_js, comprobar_portales, comprobar_maquinas]
+                  comprobar_sintaxis_js, comprobar_portales, comprobar_maquinas, comprobar_patron_nucleo]
 
 
 def validar(raiz: Path, instancia: Path | None = None) -> list[str]:

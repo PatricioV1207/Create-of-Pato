@@ -33,5 +33,7 @@
   "custommachinery.astralplus.plasma_forge.text": "Plasma Forge",
   "message.astralplus.altar_fuera_de_venus": "The altar stays cold. It only answers under the skies of Venus.",
   "message.astralplus.altar_ocupado": "A guardian is already awake nearby.",
-  "entity.astralplus.guardian": "Shimmer Blaze Guardian"
+  "entity.astralplus.guardian": "Shimmer Blaze Guardian",
+  "message.astralplus.propulsor_roto": "The Plasma Thruster cracked in your hands and fell apart into Calvar plates.",
+  "tooltip.astralplus.fragile": "[Fragile] Breaks if a player holds it"
 }
