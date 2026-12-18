@@ -21,7 +21,8 @@
     recipe: (id) => estado.servidor.minecraftServer.getRecipeManager().byKey(id).isPresent(),
     level: (dim) => {
       try {
-        return estado.servidor.getLevel(dim) || null;
+        const nivel = estado.servidor.getLevel(dim);
+        return nivel ? nivel.minecraftLevel : null;
       } catch (e) {
         return null;
       }
