@@ -1,0 +1,2588 @@
+{
+  "capitulo": {
+    "titulo": {
+      "en": "7) The Veiled Planet",
+      "es": "7) El planeta velado"
+    },
+    "icono": "astralplus:jump_core"
+  },
+  "tabla_botin": {
+    "titulo": {
+      "en": "Chapter 7",
+      "es": "Capítulo 7"
+    },
+    "premios": [
+      {
+        "item": "astralgenerators:calvar_ingot",
+        "cantidad": 8,
+        "peso": 10
+      },
+      {
+        "item": "astralgenerators:calvar_plate",
+        "cantidad": 6,
+        "peso": 10
+      },
+      {
+        "item": "astralplus:acid_catalyst",
+        "cantidad": 2,
+        "peso": 6
+      },
+      {
+        "item": "astralplus:helium3_cell",
+        "cantidad": 1,
+        "peso": 4
+      },
+      {
+        "item": "astralplus:calvar_processor",
+        "cantidad": 1,
+        "peso": 2
+      },
+      {
+        "item": "astralplus:hyperbaric_ingot",
+        "cantidad": 1,
+        "peso": 1
+      }
+    ]
+  },
+  "misiones": [
+    {
+      "clave": "senal",
+      "etapa": 1,
+      "forma": "pentagon",
+      "icono": "createastral:astral_singularity",
+      "depende_de": [
+        "0938969824F4D4CB"
+      ],
+      "tareas": [
+        {
+          "item": "createastral:astral_singularity"
+        }
+      ],
+      "recompensas": [
+        {
+          "xp": 500
+        }
+      ],
+      "tamano": 2.0,
+      "textos": {
+        "en": {
+          "title": "The Signal",
+          "subtitle": "Something answered the Singularity",
+          "description": [
+            "The moment I sealed the &6Astral Singularity&r, every instrument in the base went quiet. Then a pulse came back. Not from the stars, but from the yellow planet we never visited: &6Venus&r.",
+            "It repeats every few seconds, as if something under those acid clouds were waiting for an answer. I mean to give it one."
+          ]
+        },
+        "es": {
+          "title": "La señal",
+          "subtitle": "Algo respondió a la Singularidad",
+          "description": [
+            "En cuanto sellé la &6Astral Singularity&r, todos los instrumentos de la base se callaron. Luego volvió un pulso. No venía de las estrellas, sino del planeta amarillo que nunca visitamos: &6Venus&r.",
+            "Se repite cada pocos segundos, como si algo bajo esas nubes ácidas esperara una respuesta. Pienso dársela."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "descifrar",
+      "etapa": 1,
+      "icono": "minecraft:compass",
+      "depende_de": [
+        "senal"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Decoding the Signal",
+          "subtitle": "No rocket can land there",
+          "description": [
+            "Venus is out of reach for our rockets: its storms tear apart anything that tries to land. But the signal carries a pattern, the outline of a stone frame, like the portals we already know.",
+            "The way in will be a &6portal&r, and the way back will always lead to &6Mercury&r."
+          ]
+        },
+        "es": {
+          "title": "Descifrar la señal",
+          "subtitle": "Ningún cohete puede aterrizar allí",
+          "description": [
+            "Venus está fuera del alcance de nuestros cohetes: sus tormentas destrozan todo lo que intenta aterrizar. Pero la señal trae un patrón, el contorno de un marco de piedra, como los portales que ya conocemos.",
+            "La entrada será un &6portal&r, y el camino de vuelta llevará siempre a &6Mercurio&r."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "traje",
+      "etapa": 1,
+      "icono": "ad_astra:netherite_space_suit",
+      "depende_de": [
+        "descifrar"
+      ],
+      "tareas": [
+        {
+          "alguno": [
+            "ad_astra:netherite_space_suit",
+            "ad_astra:jet_suit"
+          ],
+          "nombre": {
+            "en": "Netherite Space Suit or Jet Suit",
+            "es": "Traje espacial de netherita o Jet Suit"
+          }
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "A Suit for Hell",
+          "subtitle": "464 °C at ground level",
+          "description": [
+            "Venus is the hottest planet in the system: lead would melt on its surface. Only a &6Netherite Space Suit&r or a &6Jet Suit&r will keep you alive there. Do not cross the portal without one."
+          ]
+        },
+        "es": {
+          "title": "Traje para el infierno",
+          "subtitle": "464 °C a ras de suelo",
+          "description": [
+            "Venus es el planeta más caliente del sistema: el plomo se derretiría en su superficie. Solo un &6traje espacial de netherita&r o un &6Jet Suit&r te mantendrán con vida allí. No cruces el portal sin uno."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "piedra_velada",
+      "etapa": 1,
+      "icono": "astralplus:veiled_stone",
+      "depende_de": [
+        "descifrar"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:veiled_stone"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Veiled Stone",
+          "subtitle": "The frame of the gate",
+          "description": [
+            "&6Veiled Stone&r is made by sequenced assembly from &6Mercurian Stone&r. Each loop deploys &6Ultramatter&r, fills it with &6Molten Calorite&r and presses it. Three loops per block."
+          ]
+        },
+        "es": {
+          "title": "Piedra Velada",
+          "subtitle": "El marco de la puerta",
+          "description": [
+            "La &6Piedra Velada&r se hace con ensamblado en secuencia a partir de &6Mercurian Stone&r. Cada vuelta coloca &6Ultramatter&r, la llena de &6calorita fundida&r y la prensa. Tres vueltas por bloque."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "diez_piedras",
+      "etapa": 1,
+      "icono": "astralplus:veiled_stone",
+      "depende_de": [
+        "piedra_velada"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:veiled_stone",
+          "cantidad": 10
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Ten Stones",
+          "subtitle": "A full frame",
+          "description": [
+            "A portal frame needs &6ten&r blocks of Veiled Stone: a 4×5 ring like a Nether portal, corners optional. Automate the assembly line, because you will want spares."
+          ]
+        },
+        "es": {
+          "title": "Diez piedras",
+          "subtitle": "Un marco completo",
+          "description": [
+            "Un marco de portal necesita &6diez&r bloques de Piedra Velada: un anillo de 4×5 como el del Nether, sin esquinas. Automatiza la línea de ensamblado, porque querrás piezas de repuesto."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "velo_se_abre",
+      "etapa": 1,
+      "icono": "createastral:astral_conduit",
+      "depende_de": [
+        "diez_piedras",
+        "traje"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "The Veil Opens",
+          "subtitle": "Light the frame",
+          "description": [
+            "Light the frame with an &6Astral Conduit&r, just like the Moon portal. Each use wears the conduit down. Check this once the portal glows a pale yellow."
+          ]
+        },
+        "es": {
+          "title": "El velo se abre",
+          "subtitle": "Enciende el marco",
+          "description": [
+            "Enciende el marco con un &6Astral Conduit&r, igual que el portal de la Luna. Cada uso desgasta el conducto. Marca esta misión cuando el portal brille con un amarillo pálido."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "bajo_nubes",
+      "etapa": 2,
+      "icono": "ad_astra:venus_stone",
+      "depende_de": [
+        "velo_se_abre"
+      ],
+      "tareas": [
+        {
+          "dimension": "ad_astra:venus"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Beneath the Acid Clouds",
+          "subtitle": "Welcome to Venus",
+          "description": [
+            "Orange sky, crushing air and ground hot enough to roast a pig. Find a safe spot near the portal and set up a small base. Nothing here is friendly."
+          ]
+        },
+        "es": {
+          "title": "Bajo las nubes ácidas",
+          "subtitle": "Bienvenido a Venus",
+          "description": [
+            "Cielo naranja, aire que aplasta y un suelo capaz de asar un cerdo. Busca un sitio seguro junto al portal y monta una base pequeña. Aquí nada es amistoso."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "viajero",
+      "etapa": 2,
+      "icono": "ad_astra:venus_sand",
+      "depende_de": [
+        "bajo_nubes"
+      ],
+      "tareas": [
+        {
+          "bioma": "ad_astra:venus_wastelands",
+          "icono": "ad_astra:venus_sand"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Venus Wanderer",
+          "subtitle": "The wastelands",
+          "description": [
+            "Explore the &6Venus Wastelands&r, the dusty plains that cover most of the planet. They are the best place to look for &6Calvar&r ore."
+          ]
+        },
+        "es": {
+          "title": "Viajero de Venus",
+          "subtitle": "Las tierras baldías",
+          "description": [
+            "Explora las &6Tierras Baldías de Venus&r, las llanuras de polvo que cubren casi todo el planeta. Son el mejor sitio para buscar mena de &6Calvar&r."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "lluvia",
+      "etapa": 2,
+      "icono": "minecraft:leather_helmet",
+      "depende_de": [
+        "bajo_nubes"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Rain That Burns",
+          "subtitle": "Look up before you go out",
+          "description": [
+            "When Venus rains, it rains &cacid&r. It burns through anything that stands in the open. Build a roof over your base and wait out the storms indoors."
+          ]
+        },
+        "es": {
+          "title": "Lluvia que quema",
+          "subtitle": "Mira al cielo antes de salir",
+          "description": [
+            "Cuando llueve en Venus, llueve &cácido&r. Quema todo lo que esté a cielo abierto. Pon techo a tu base y espera a cubierto a que pasen las tormentas."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "sin_agua",
+      "etapa": 2,
+      "icono": "minecraft:bucket",
+      "depende_de": [
+        "bajo_nubes"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "No Water",
+          "subtitle": "It boils away",
+          "description": [
+            "Water evaporates the instant it touches Venus, just like in the Nether. Anything that needs water, like the &6Steam Boiler&r you will build soon, is better placed back home."
+          ]
+        },
+        "es": {
+          "title": "Sin agua",
+          "subtitle": "Se evapora al instante",
+          "description": [
+            "El agua se evapora en cuanto toca Venus, igual que en el Nether. Todo lo que necesite agua, como la &6Caldera de vapor&r que construirás pronto, mejor ponlo en casa."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "torres",
+      "etapa": 2,
+      "icono": "ad_astra:venus_stone_bricks",
+      "depende_de": [
+        "viajero"
+      ],
+      "tareas": [
+        {
+          "estructura": "ad_astra:pygro_tower",
+          "icono": "ad_astra:venus_stone_bricks"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Pygro Towers",
+          "subtitle": "Who built these?",
+          "description": [
+            "Tall towers of Venus stone brick rise from the plains, guarded by &6Pygros&r. Find one and look around. Its chiseled bricks will matter later."
+          ]
+        },
+        "es": {
+          "title": "Torres Pygro",
+          "subtitle": "¿Quién construyó esto?",
+          "description": [
+            "De las llanuras salen torres altas de ladrillo de piedra de Venus, vigiladas por &6Pygros&r. Encuentra una y explórala. Sus ladrillos cincelados te harán falta más adelante."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "fauna",
+      "etapa": 2,
+      "icono": "ad_astra:mogler_spawn_egg",
+      "depende_de": [
+        "bajo_nubes"
+      ],
+      "tareas": [
+        {
+          "matar": "ad_astra:mogler",
+          "cantidad": 3,
+          "icono": "ad_astra:mogler_spawn_egg"
+        },
+        {
+          "matar": "ad_astra:pygro",
+          "cantidad": 3,
+          "icono": "ad_astra:pygro_spawn_egg"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Venusian Fauna",
+          "subtitle": "Everything bites",
+          "description": [
+            "&6Moglers&r charge on sight and &6Pygros&r never travel alone. Hunt three of each so you learn how they fight before they learn where you live."
+          ]
+        },
+        "es": {
+          "title": "Fauna venusiana",
+          "subtitle": "Aquí todo muerde",
+          "description": [
+            "Los &6Moglers&r embisten nada más verte y los &6Pygros&r nunca van solos. Caza tres de cada uno para aprender cómo pelean antes de que ellos aprendan dónde vives."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "menas",
+      "etapa": 2,
+      "icono": "ad_astra:raw_calorite",
+      "depende_de": [
+        "viajero"
+      ],
+      "tareas": [
+        {
+          "item": "ad_astra:raw_calorite",
+          "cantidad": 8
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Ores of Venus",
+          "subtitle": "Calorite everywhere",
+          "description": [
+            "Venus is rich in &6Calorite&r, coal and diamonds. Crushing Venus ores now gives double output, so it is worth keeping the Calorite line from chapter 5 running."
+          ]
+        },
+        "es": {
+          "title": "Menas de Venus",
+          "subtitle": "Calorita por todas partes",
+          "description": [
+            "Venus es rica en &6calorita&r, carbón y diamantes. Ahora triturar las menas de Venus da el doble, así que conviene mantener en marcha la línea de calorita del capítulo 5."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "mena_calvar",
+      "etapa": 2,
+      "forma": "hexagon",
+      "icono": "astralplus:venus_calvar_ore",
+      "depende_de": [
+        "menas"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:raw_calvar",
+          "cantidad": 16
+        }
+      ],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
+      "tamano": 1.5,
+      "textos": {
+        "en": {
+          "title": "Calvar Ore",
+          "subtitle": "The metal of Venus",
+          "description": [
+            "Deep in the wastelands lies &6Calvar&r, a blue-grey metal no one has refined yet. Mine it with a diamond pickaxe or better. It is the backbone of this whole chapter."
+          ]
+        },
+        "es": {
+          "title": "Mena de Calvar",
+          "subtitle": "El metal de Venus",
+          "description": [
+            "En lo hondo de las tierras baldías está el &6Calvar&r, un metal gris azulado que nadie ha refinado todavía. Pícalo con un pico de diamante o mejor. Es la base de todo este capítulo."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "alto_horno",
+      "etapa": 3,
+      "icono": "techreborn:industrial_blast_furnace",
+      "depende_de": [
+        "mena_calvar"
+      ],
+      "tareas": [
+        {
+          "item": "techreborn:industrial_blast_furnace"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Blast Furnace at the Limit",
+          "subtitle": "2500 heat",
+          "description": [
+            "Raw Calvar only melts at &62500 heat&r. Surround your &6Industrial Blast Furnace&r with better heating coils until it gets there, then feed it Raw Calvar and Sulfur Dust."
+          ]
+        },
+        "es": {
+          "title": "Alto horno al límite",
+          "subtitle": "2500 de calor",
+          "description": [
+            "El Calvar en bruto solo se funde a &62500 de calor&r. Rodea tu &6alto horno industrial&r de mejores bobinas de calor hasta llegar, y luego mételo con Calvar en bruto y polvo de azufre."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "lingote",
+      "etapa": 3,
+      "icono": "astralgenerators:calvar_ingot",
+      "depende_de": [
+        "alto_horno"
+      ],
+      "tareas": [
+        {
+          "item": "astralgenerators:calvar_ingot"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Calvar Ingot",
+          "subtitle": "The first one",
+          "description": [
+            "One Raw Calvar and one Sulfur Dust give a &6Calvar Ingot&r. It is slow and costly, but it works. Later, plasma will do it much better."
+          ]
+        },
+        "es": {
+          "title": "Lingote de Calvar",
+          "subtitle": "El primero",
+          "description": [
+            "Un Calvar en bruto y un polvo de azufre dan un &6lingote de Calvar&r. Es lento y caro, pero funciona. Más adelante, el plasma lo hará mucho mejor."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "placas_varillas",
+      "etapa": 3,
+      "icono": "astralgenerators:calvar_plate",
+      "depende_de": [
+        "lingote"
+      ],
+      "tareas": [
+        {
+          "item": "astralgenerators:calvar_plate",
+          "cantidad": 4
+        },
+        {
+          "item": "astralgenerators:calvar_rod",
+          "cantidad": 4
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Plates and Rods",
+          "subtitle": "Shaping the metal",
+          "description": [
+            "Press Calvar Ingots into &6Calvar Plates&r and roll them into &6Calvar Rods&r with a Rolling Mill. Almost every machine in this chapter uses them."
+          ]
+        },
+        "es": {
+          "title": "Placas y varillas",
+          "subtitle": "Dar forma al metal",
+          "description": [
+            "Prensa los lingotes de Calvar para hacer &6placas de Calvar&r y pásalos por la laminadora para hacer &6varillas de Calvar&r. Casi todas las máquinas del capítulo las usan."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "calvar_casing",
+      "etapa": 3,
+      "forma": "hexagon",
+      "icono": "astralgenerators:calvar_casing",
+      "depende_de": [
+        "placas_varillas"
+      ],
+      "tareas": [
+        {
+          "item": "astralgenerators:calvar_casing",
+          "cantidad": 16
+        }
+      ],
+      "recompensas": [
+        {
+          "xp": 250
+        }
+      ],
+      "tamano": 1.5,
+      "textos": {
+        "en": {
+          "title": "Calvar Casing",
+          "subtitle": "The new machine frame",
+          "description": [
+            "Apply a Calvar Plate to an &6Advanced Machine Frame&r with a Deployer to make &6Calvar Casing&r. Every big structure in this chapter is built from it."
+          ]
+        },
+        "es": {
+          "title": "Calvar Casing",
+          "subtitle": "El nuevo armazón de máquina",
+          "description": [
+            "Aplica una placa de Calvar a un &6Advanced Machine Frame&r con un Deployer para hacer &6Calvar Casing&r. Todas las grandes estructuras de este capítulo se construyen con él."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "piedra_infinita",
+      "etapa": 3,
+      "icono": {
+        "maquina": "createastral:stone_growth_chamber"
+      },
+      "depende_de": [
+        "mena_calvar"
+      ],
+      "tareas": [
+        {
+          "item": "ad_astra:venus_cobblestone",
+          "cantidad": 256
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Endless Venus Stone",
+          "subtitle": "The chamber grows it for you",
+          "description": [
+            "The &6Stone Growth Chamber&r also works with Venus. Build its frame with Venus stone blocks around the lava and it will grow &6Venus Cobblestone&r forever."
+          ]
+        },
+        "es": {
+          "title": "Piedra de Venus infinita",
+          "subtitle": "La cámara la cultiva por ti",
+          "description": [
+            "La &6Stone Growth Chamber&r también funciona con Venus. Construye su marco con bloques de piedra de Venus alrededor de la lava y generará &6Venus Cobblestone&r sin fin."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "triturar",
+      "etapa": 3,
+      "icono": "techreborn:sulfur_dust",
+      "depende_de": [
+        "piedra_infinita"
+      ],
+      "tareas": [
+        {
+          "item": "techreborn:sulfur_dust",
+          "cantidad": 32
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Crushing Venus",
+          "subtitle": "A little of everything",
+          "description": [
+            "Crushing Venus Cobblestone gives a bit of Raw Calvar, plus basalt, Venus sand and &6Sulfur Dust&r. The blast furnace needs that sulfur, so keep the crushers busy."
+          ]
+        },
+        "es": {
+          "title": "Triturar Venus",
+          "subtitle": "Un poco de todo",
+          "description": [
+            "Triturar Venus Cobblestone da algo de Calvar en bruto, además de basalto, arena de Venus y &6polvo de azufre&r. El alto horno necesita ese azufre, así que no pares las trituradoras."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "bloque",
+      "etapa": 3,
+      "icono": "astralgenerators:calvar_block",
+      "depende_de": [
+        "lingote"
+      ],
+      "tareas": [
+        {
+          "item": "astralgenerators:calvar_block"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Block of Calvar",
+          "subtitle": "Nine ingots",
+          "description": [
+            "Nine Calvar Ingots make a &6Block of Calvar&r. The guardian's altar and the Jump Core both need blocks, so start a stockpile."
+          ]
+        },
+        "es": {
+          "title": "Bloque de Calvar",
+          "subtitle": "Nueve lingotes",
+          "description": [
+            "Nueve lingotes de Calvar hacen un &6bloque de Calvar&r. El altar del guardián y el Núcleo de Salto necesitan bloques, así que empieza a guardarlos."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "condensador",
+      "etapa": 4,
+      "icono": {
+        "maquina": "astralplus:atmospheric_condenser"
+      },
+      "depende_de": [
+        "calvar_casing"
+      ],
+      "tareas": [
+        {
+          "maquina": "astralplus:atmospheric_condenser"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Atmospheric Condenser",
+          "subtitle": "Breathing in Venus",
+          "description": [
+            "A 3×3×4 tower: three layers of Calvar Casing, then a ring of Iron Bars with Casing in the center. The controller replaces the front bar of the top layer, open to the sky.",
+            "It only works &6on Venus&r and needs 512 FE/t."
+          ]
+        },
+        "es": {
+          "title": "Condensador Atmosférico",
+          "subtitle": "Respirar Venus",
+          "description": [
+            "Una torre de 3×3×4: tres capas de Calvar Casing y encima un anillo de barrotes de hierro con Casing en el centro. El controlador va en lugar del barrote del frente de la capa de arriba, a cielo abierto.",
+            "Solo funciona &6en Venus&r y necesita 512 FE/t."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "cielo_embotellado",
+      "etapa": 4,
+      "icono": "kubejs:venusian_atmosphere_bucket",
+      "depende_de": [
+        "condensador"
+      ],
+      "tareas": [
+        {
+          "fluido": "kubejs:venusian_atmosphere",
+          "cubo": "kubejs:venusian_atmosphere_bucket",
+          "nombre": {
+            "en": "Venusian Atmosphere",
+            "es": "Atmósfera venusiana"
+          }
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Bottled Sky",
+          "subtitle": "250 mB every 5 seconds",
+          "description": [
+            "The condenser fills its tank with &6Venusian Atmosphere&r: a thick, yellow, poisonous mix. Pipe it out and carry it home in tanks, cells or buckets."
+          ]
+        },
+        "es": {
+          "title": "El cielo embotellado",
+          "subtitle": "250 mB cada 5 segundos",
+          "description": [
+            "El condensador llena su depósito de &6Atmósfera venusiana&r: una mezcla espesa, amarilla y venenosa. Sácala con tuberías y llévala a casa en depósitos, celdas o cubos."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "fraccionar",
+      "etapa": 4,
+      "icono": {
+        "maquina": "astralplus:atmospheric_fractionator"
+      },
+      "depende_de": [
+        "cielo_embotellado"
+      ],
+      "tareas": [
+        {
+          "maquina": "astralplus:atmospheric_fractionator"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Fractionating the Clouds",
+          "subtitle": "One bucket, four products",
+          "description": [
+            "The &6Atmospheric Fractionator&r splits each bucket of atmosphere into 500 mB of Sulfuric Acid, 250 mB of Nitrogen, 200 mB of Deuterium and one Sulfur Dust, at 256 FE/t."
+          ]
+        },
+        "es": {
+          "title": "Fraccionar las nubes",
+          "subtitle": "Un cubo, cuatro productos",
+          "description": [
+            "El &6Fraccionador Atmosférico&r separa cada cubo de atmósfera en 500 mB de ácido sulfúrico, 250 mB de nitrógeno, 200 mB de deuterio y un polvo de azufre, a 256 FE/t."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "acido",
+      "etapa": 4,
+      "icono": "techreborn:sulfuric_acid_bucket",
+      "depende_de": [
+        "fraccionar"
+      ],
+      "tareas": [
+        {
+          "fluido": "techreborn:sulfuric_acid",
+          "cubo": "techreborn:sulfuric_acid_bucket",
+          "nombre": {
+            "en": "Sulfuric Acid",
+            "es": "Ácido sulfúrico"
+          }
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Sulfuric Acid",
+          "subtitle": "Handle with care",
+          "description": [
+            "Half of the clouds of Venus are &6Sulfuric Acid&r. You will need it for the Acid Catalyst that feeds the Plasma Forge."
+          ]
+        },
+        "es": {
+          "title": "Ácido sulfúrico",
+          "subtitle": "Manéjalo con cuidado",
+          "description": [
+            "La mitad de las nubes de Venus son &6ácido sulfúrico&r. Lo necesitarás para el Catalizador Ácido que alimenta la Forja de Plasma."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "deuterio",
+      "etapa": 4,
+      "icono": "techreborn:deuterium_bucket",
+      "depende_de": [
+        "fraccionar"
+      ],
+      "tareas": [
+        {
+          "fluido": "techreborn:deuterium",
+          "cubo": "techreborn:deuterium_bucket",
+          "nombre": {
+            "en": "Deuterium",
+            "es": "Deuterio"
+          }
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Deuterium",
+          "subtitle": "Heavy hydrogen",
+          "description": [
+            "&6Deuterium&r is the first half of fusion fuel. Store plenty: each reactor cycle burns a bucket of it, and the Gas Mixer needs more to make Tritium."
+          ]
+        },
+        "es": {
+          "title": "Deuterio",
+          "subtitle": "Hidrógeno pesado",
+          "description": [
+            "El &6deuterio&r es la primera mitad del combustible de fusión. Guarda mucho: cada ciclo del reactor quema un cubo, y el Gas Mixer necesita más para hacer tritio."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "gas_mixer",
+      "etapa": 4,
+      "icono": {
+        "maquina": "createastral:gas_mixer"
+      },
+      "depende_de": [
+        "deuterio"
+      ],
+      "tareas": [
+        {
+          "maquina": "createastral:gas_mixer"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Gas Mixer",
+          "subtitle": "Spinning gases together",
+          "description": [
+            "Place the &6Gas Mixer&r controller, put &6Reinforced Glass&r on top of it and a &6Diesel Smokestack&r on top of the glass. Power it with rotation: the faster it spins, the quicker it mixes."
+          ]
+        },
+        "es": {
+          "title": "Gas Mixer",
+          "subtitle": "Mezclar gases girando",
+          "description": [
+            "Coloca el controlador del &6Gas Mixer&r, pon &6vidrio reforzado&r encima y una &6chimenea diésel&r encima del vidrio. Muévelo con rotación: cuanto más rápido gire, antes mezcla."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "tritio",
+      "etapa": 4,
+      "icono": "techreborn:tritium_bucket",
+      "depende_de": [
+        "gas_mixer"
+      ],
+      "tareas": [
+        {
+          "fluido": "techreborn:tritium",
+          "cubo": "techreborn:tritium_bucket",
+          "nombre": {
+            "en": "Tritium",
+            "es": "Tritio"
+          }
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Tritium",
+          "subtitle": "The other half of the fuel",
+          "description": [
+            "Feed the Gas Mixer a &6Lithium Cell&r and 500 mB of Deuterium: out comes a bucket of &6Tritium&r and the empty cell. Deuterium and Tritium together are fusion fuel."
+          ]
+        },
+        "es": {
+          "title": "Tritio",
+          "subtitle": "La otra mitad del combustible",
+          "description": [
+            "Mete en el Gas Mixer una &6celda de litio&r y 500 mB de deuterio: sale un cubo de &6tritio&r y la celda vacía. Deuterio y tritio juntos son el combustible de fusión."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "catalizador",
+      "etapa": 4,
+      "forma": "hexagon",
+      "icono": "astralplus:acid_catalyst",
+      "depende_de": [
+        "acido"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:acid_catalyst"
+        }
+      ],
+      "recompensas": [
+        {
+          "xp": 250
+        }
+      ],
+      "tamano": 1.5,
+      "textos": {
+        "en": {
+          "title": "Acid Catalyst",
+          "subtitle": "A drop of the clouds",
+          "description": [
+            "Superheated mixing: a &6Separation Agent&r, a bucket of Sulfuric Acid and a &6Calvar Dust&r give two &6Acid Catalysts&r. The Plasma Forge uses one per ingot."
+          ]
+        },
+        "es": {
+          "title": "Catalizador Ácido",
+          "subtitle": "Una gota de las nubes",
+          "description": [
+            "Mezcla sobrecalentada: un &6Separation Agent&r, un cubo de ácido sulfúrico y un &6polvo de Calvar&r dan dos &6Catalizadores Ácidos&r. La Forja de Plasma gasta uno por lingote."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "caldera",
+      "etapa": 5,
+      "icono": {
+        "maquina": "astralplus:steam_boiler"
+      },
+      "depende_de": [
+        "calvar_casing"
+      ],
+      "tareas": [
+        {
+          "maquina": "astralplus:steam_boiler"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Steam Boiler",
+          "subtitle": "Fire under water",
+          "description": [
+            "3×3×3: a bottom layer of &6Firebox Casing&r, the rest &6Boiler Casing&r, with the controller in the middle of the front face. Water plus a Coal Block, or 100 mB of Hellfire, makes a bucket of steam every 5 seconds."
+          ]
+        },
+        "es": {
+          "title": "Caldera de vapor",
+          "subtitle": "Fuego bajo el agua",
+          "description": [
+            "3×3×3: una capa de abajo de &6Firebox Casing&r y el resto de &6Boiler Casing&r, con el controlador en el centro de la cara frontal. Agua y un bloque de carbón, o 100 mB de Hellfire, dan un cubo de vapor cada 5 segundos."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "turbina",
+      "etapa": 5,
+      "icono": {
+        "maquina": "astralplus:steam_turbine"
+      },
+      "depende_de": [
+        "caldera"
+      ],
+      "tareas": [
+        {
+          "maquina": "astralplus:steam_turbine"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Steam Turbine",
+          "subtitle": "Steam into power",
+          "description": [
+            "A 3×3×5 column of &6Steam Turbine Casing&r, with a &6Steam Turbine Vent&r in the center of the top and the controller in the front of the bottom layer. Each bucket of steam gives 51,200 FE."
+          ]
+        },
+        "es": {
+          "title": "Turbina de vapor",
+          "subtitle": "Del vapor a la energía",
+          "description": [
+            "Una columna de 3×3×5 de &6Steam Turbine Casing&r, con un &6Steam Turbine Vent&r en el centro de arriba y el controlador en el frente de la capa de abajo. Cada cubo de vapor da 51.200 FE."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "agua",
+      "etapa": 5,
+      "icono": "create:hose_pulley",
+      "depende_de": [
+        "caldera"
+      ],
+      "tareas": [
+        {
+          "item": "create:hose_pulley"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Water Without Sources",
+          "subtitle": "Endless water",
+          "description": [
+            "A boiler drinks a lot. A &6Hose Pulley&r lowered into a lake of at least 10,000 blocks never runs dry. Build your power plant at home, where water exists."
+          ]
+        },
+        "es": {
+          "title": "Agua sin fuentes",
+          "subtitle": "Agua sin fin",
+          "description": [
+            "Una caldera bebe mucho. Una &6Hose Pulley&r metida en un lago de al menos 10.000 bloques nunca se seca. Construye la central en casa, donde sí hay agua."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "corriente",
+      "etapa": 5,
+      "icono": "minecraft:redstone",
+      "depende_de": [
+        "turbina"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "First Current",
+          "subtitle": "The needle moves",
+          "description": [
+            "Connect the turbine to your energy network and watch the numbers climb. Check this once your turbine is running."
+          ]
+        },
+        "es": {
+          "title": "Primera corriente",
+          "subtitle": "La aguja se mueve",
+          "description": [
+            "Conecta la turbina a tu red de energía y mira cómo suben los números. Marca esta misión cuando la turbina esté funcionando."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "baterias",
+      "etapa": 5,
+      "icono": "techreborn:high_voltage_su",
+      "depende_de": [
+        "corriente"
+      ],
+      "tareas": [
+        {
+          "item": "techreborn:high_voltage_su"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Battery Bank",
+          "subtitle": "Saving up for ignition",
+          "description": [
+            "The fusion reactor needs &61,000,000 FE&r just to start. An &6MFSU&r (High Voltage SU) stores far more than that. Fill it from your turbines."
+          ]
+        },
+        "es": {
+          "title": "Banco de baterías",
+          "subtitle": "Ahorrar para el encendido",
+          "description": [
+            "El reactor de fusión necesita &61.000.000 FE&r solo para arrancar. Un &6MFSU&r (High Voltage SU) guarda mucho más que eso. Llénalo con tus turbinas."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "vapor_serie",
+      "etapa": 5,
+      "forma": "square",
+      "icono": "astralgenerators:steam_turbine_vent",
+      "depende_de": [
+        "baterias",
+        "agua"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [
+        {
+          "xp": 250
+        }
+      ],
+      "textos": {
+        "en": {
+          "title": "Steam in Series",
+          "subtitle": "One is never enough",
+          "description": [
+            "One turbine is slow. Build a second boiler and turbine pair, or more. The faster your battery bank fills, the sooner the reactor lights up. Check this when you have at least two running."
+          ]
+        },
+        "es": {
+          "title": "Vapor en serie",
+          "subtitle": "Con una no basta",
+          "description": [
+            "Una sola turbina es lenta. Construye una segunda pareja de caldera y turbina, o más. Cuanto antes se llene el banco de baterías, antes se encenderá el reactor. Marca esta misión cuando tengas al menos dos."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "bobinas",
+      "etapa": 6,
+      "icono": "astralgenerators:high_magnetic_coil",
+      "depende_de": [
+        "calvar_casing"
+      ],
+      "tareas": [
+        {
+          "item": "astralgenerators:high_magnetic_coil",
+          "cantidad": 16
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Magnetic Coils",
+          "subtitle": "Holding a star in place",
+          "description": [
+            "&6High Magnetic Coils&r: 4 Calvar Plates, 4 Calvar Rods and a Data Storage Chip in the Mechanical Crafter. The ring needs sixteen, and each Fusion Coil needs four more."
+          ]
+        },
+        "es": {
+          "title": "Bobinas magnéticas",
+          "subtitle": "Sujetar una estrella",
+          "description": [
+            "&6High Magnetic Coil&r: 4 placas de Calvar, 4 varillas de Calvar y un Data Storage Chip en el ensamblador mecánico. El anillo lleva dieciséis, y cada Fusion Coil necesita cuatro más."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "fusion_coil",
+      "etapa": 6,
+      "icono": "techreborn:fusion_coil",
+      "depende_de": [
+        "bobinas"
+      ],
+      "tareas": [
+        {
+          "item": "techreborn:fusion_coil",
+          "cantidad": 3
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Fusion Coil",
+          "subtitle": "A new recipe",
+          "description": [
+            "Tech Reborn's &6Fusion Coil&r has a new recipe: 4 Calvar Plates, 4 High Magnetic Coils and a Data Storage Chip. The ring needs three."
+          ]
+        },
+        "es": {
+          "title": "Fusion Coil",
+          "subtitle": "Una receta nueva",
+          "description": [
+            "La &6Fusion Coil&r de Tech Reborn tiene receta nueva: 4 placas de Calvar, 4 High Magnetic Coil y un Data Storage Chip. El anillo necesita tres."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "matrix",
+      "etapa": 6,
+      "icono": "astralgenerators:matrix_casing",
+      "depende_de": [
+        "calvar_casing"
+      ],
+      "tareas": [
+        {
+          "item": "astralgenerators:matrix_casing",
+          "cantidad": 20
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Matrix Casing",
+          "subtitle": "Calvar wrapped in Calorite",
+          "description": [
+            "&6Matrix Casing&r is a Calvar Casing wrapped in 4 Calvar Plates and 4 Calorite Plates. The ring needs twenty of them."
+          ]
+        },
+        "es": {
+          "title": "Matrix Casing",
+          "subtitle": "Calvar envuelto en calorita",
+          "description": [
+            "La &6Matrix Casing&r es un Calvar Casing envuelto en 4 placas de Calvar y 4 placas de calorita. El anillo necesita veinte."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "anillo",
+      "etapa": 6,
+      "icono": "astralgenerators:calvar_casing",
+      "depende_de": [
+        "matrix",
+        "fusion_coil"
+      ],
+      "tareas": [
+        {
+          "item": "astralgenerators:calvar_casing",
+          "cantidad": 80
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "The Ring",
+          "subtitle": "Eleven by eleven",
+          "description": [
+            "The reactor is a ring of 11×11, three blocks tall and one block thick. The top and bottom layers take &680 Calvar Casing&r.",
+            "In the middle layer, Magnetic Coils and Matrix Casing alternate, with a Fusion Coil in the middle of three sides. The fourth side is for the controller."
+          ]
+        },
+        "es": {
+          "title": "El anillo",
+          "subtitle": "Once por once",
+          "description": [
+            "El reactor es un anillo de 11×11, de tres bloques de alto y uno de grosor. Las capas de arriba y de abajo llevan &680 Calvar Casing&r.",
+            "En la capa del medio se alternan bobinas magnéticas y Matrix Casing, con una Fusion Coil en el centro de tres lados. El cuarto lado es para el controlador."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "controlador",
+      "etapa": 6,
+      "icono": {
+        "maquina": "astralplus:fusion_reactor"
+      },
+      "depende_de": [
+        "anillo"
+      ],
+      "tareas": [
+        {
+          "maquina": "astralplus:fusion_reactor"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Controller",
+          "subtitle": "The heart of the ring",
+          "description": [
+            "Mechanical Crafting: a Fusion Coil, 2 Matrix Casing, a Calvar Casing, a Data Storage Chip and Calvar Plates. It goes in the middle of the front side of the ring's middle layer."
+          ]
+        },
+        "es": {
+          "title": "Controlador",
+          "subtitle": "El corazón del anillo",
+          "description": [
+            "Ensamblado mecánico: una Fusion Coil, 2 Matrix Casing, un Calvar Casing, un Data Storage Chip y placas de Calvar. Va en el centro del lado frontal de la capa del medio del anillo."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "encendido",
+      "etapa": 6,
+      "icono": "minecraft:flint_and_steel",
+      "depende_de": [
+        "controlador",
+        "baterias",
+        "tritio"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Ignition",
+          "subtitle": "One million to start",
+          "description": [
+            "Each cycle takes &61,000,000 FE&r at the start, plus a bucket of Deuterium and a bucket of Tritium. Fill its tanks, charge it, and check this when the ring starts to glow."
+          ]
+        },
+        "es": {
+          "title": "Encendido",
+          "subtitle": "Un millón para arrancar",
+          "description": [
+            "Cada ciclo gasta &61.000.000 FE&r al empezar, más un cubo de deuterio y otro de tritio. Llena sus depósitos, cárgalo y marca esta misión cuando el anillo empiece a brillar."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "plasma",
+      "etapa": 6,
+      "forma": "hexagon",
+      "icono": "kubejs:plasma_fluid_bucket",
+      "depende_de": [
+        "encendido"
+      ],
+      "tareas": [
+        {
+          "fluido": "kubejs:plasma_fluid",
+          "cubo": "kubejs:plasma_fluid_bucket",
+          "nombre": {
+            "en": "Plasma",
+            "es": "Plasma"
+          }
+        }
+      ],
+      "recompensas": [
+        {
+          "xp": 1000
+        }
+      ],
+      "tamano": 1.75,
+      "textos": {
+        "en": {
+          "title": "Plasma",
+          "subtitle": "A star in a bucket",
+          "description": [
+            "Twenty seconds after ignition the ring releases a bucket of &6Plasma&r, the hottest fluid we have ever handled. It is the fuel for everything that follows."
+          ]
+        },
+        "es": {
+          "title": "Plasma",
+          "subtitle": "Una estrella en un cubo",
+          "description": [
+            "Veinte segundos después del encendido, el anillo suelta un cubo de &6plasma&r, el fluido más caliente que hemos manejado nunca. Es el combustible de todo lo que viene."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "helio3",
+      "etapa": 6,
+      "icono": "techreborn:helium3_bucket",
+      "depende_de": [
+        "encendido"
+      ],
+      "tareas": [
+        {
+          "fluido": "techreborn:helium3",
+          "cubo": "techreborn:helium3_bucket",
+          "nombre": {
+            "en": "Helium-3",
+            "es": "Helio-3"
+          }
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Helium-3",
+          "subtitle": "The ash of fusion",
+          "description": [
+            "Each cycle also leaves 250 mB of &6Helium-3&r. Do not waste it: the Calvar Processor and the Helium-3 Cells are made with it."
+          ]
+        },
+        "es": {
+          "title": "Helio-3",
+          "subtitle": "La ceniza de la fusión",
+          "description": [
+            "Cada ciclo deja también 250 mB de &6helio-3&r. No lo desperdicies: el Procesador de Calvar y las Celdas de Helio-3 se hacen con él."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "energia_sobra",
+      "etapa": 6,
+      "icono": "astralgenerators:matrix_casing",
+      "depende_de": [
+        "plasma"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Power to Spare",
+          "subtitle": "Four times what it costs",
+          "description": [
+            "Each cycle gives back &64,000,000 FE&r (10,000 FE/t for 20 seconds): four times its cost. Once running, the reactor can restart itself and power your whole base."
+          ]
+        },
+        "es": {
+          "title": "Energía de sobra",
+          "subtitle": "Cuatro veces lo que cuesta",
+          "description": [
+            "Cada ciclo devuelve &64.000.000 FE&r (10.000 FE/t durante 20 segundos): cuatro veces lo que cuesta. Una vez en marcha, el reactor se reinicia solo y alimenta toda tu base."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "combustible",
+      "etapa": 7,
+      "icono": "kubejs:plasma_fluid_bucket",
+      "depende_de": [
+        "plasma"
+      ],
+      "tareas": [
+        {
+          "fluido": "kubejs:plasma_fluid",
+          "cubo": "kubejs:plasma_fluid_bucket",
+          "nombre": {
+            "en": "Plasma",
+            "es": "Plasma"
+          },
+          "cantidad": 4
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Star Fuel",
+          "subtitle": "5000 degrees",
+          "description": [
+            "Plasma burns at &65000°&r. Pipe it into the fuel tank of your Smeltery or Foundry: it is the only fuel hot enough to melt Calvar."
+          ]
+        },
+        "es": {
+          "title": "Combustible de estrella",
+          "subtitle": "5000 grados",
+          "description": [
+            "El plasma arde a &65000°&r. Llévalo al depósito de combustible de tu fundición (Smeltery o Foundry): es el único combustible lo bastante caliente para fundir el Calvar."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "calvar_fundido",
+      "etapa": 7,
+      "icono": "kubejs:molten_calvar_bucket",
+      "depende_de": [
+        "combustible"
+      ],
+      "tareas": [
+        {
+          "fluido": "kubejs:molten_calvar",
+          "cubo": "kubejs:molten_calvar_bucket",
+          "nombre": {
+            "en": "Molten Calvar",
+            "es": "Calvar fundido"
+          }
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Molten Calvar",
+          "subtitle": "Liquid metal",
+          "description": [
+            "Raw Calvar, ingots, nuggets and blocks all melt into &6Molten Calvar&r. Cast it on a Casting Table or in a Casting Basin."
+          ]
+        },
+        "es": {
+          "title": "Calvar fundido",
+          "subtitle": "Metal líquido",
+          "description": [
+            "El Calvar en bruto, los lingotes, las pepitas y los bloques se funden en &6Calvar fundido&r. Cuélalo en una mesa o en un recipiente de colada."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "ruta_buena",
+      "etapa": 7,
+      "icono": "astralgenerators:calvar_nugget",
+      "depende_de": [
+        "calvar_fundido"
+      ],
+      "tareas": [
+        {
+          "item": "astralgenerators:calvar_nugget",
+          "cantidad": 36
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "The Better Route",
+          "subtitle": "No sulfur, more metal",
+          "description": [
+            "Melting one &6Raw Calvar&r gives 12 nuggets of metal, a third more than the blast furnace, and with no sulfur. From now on, plasma is the way to refine Calvar."
+          ]
+        },
+        "es": {
+          "title": "La ruta buena",
+          "subtitle": "Sin azufre y con más metal",
+          "description": [
+            "Fundir un &6Calvar en bruto&r da 12 pepitas de metal, un tercio más que el alto horno, y sin azufre. A partir de ahora, el plasma es la forma de refinar el Calvar."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "lingotes64",
+      "etapa": 7,
+      "icono": "astralgenerators:calvar_ingot",
+      "depende_de": [
+        "ruta_buena"
+      ],
+      "tareas": [
+        {
+          "item": "astralgenerators:calvar_ingot",
+          "cantidad": 64
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "64 Ingots",
+          "subtitle": "A full stack",
+          "description": [
+            "Gather a full stack of &6Calvar Ingots&r. The fusion ring, the forge and the Jump Core will swallow hundreds."
+          ]
+        },
+        "es": {
+          "title": "64 lingotes",
+          "subtitle": "Una pila entera",
+          "description": [
+            "Reúne una pila entera de &6lingotes de Calvar&r. El anillo de fusión, la forja y el Núcleo de Salto se tragarán cientos."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "bloques",
+      "etapa": 7,
+      "icono": "astralgenerators:calvar_block",
+      "depende_de": [
+        "lingotes64"
+      ],
+      "tareas": [
+        {
+          "item": "astralgenerators:calvar_block",
+          "cantidad": 16
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Blocks in Bulk",
+          "subtitle": "Straight from the basin",
+          "description": [
+            "A Casting Basin turns a bucket of Molten Calvar straight into a &6Block of Calvar&r. Make sixteen."
+          ]
+        },
+        "es": {
+          "title": "Bloques en masa",
+          "subtitle": "Directos del recipiente",
+          "description": [
+            "Un recipiente de colada convierte un cubo de Calvar fundido directamente en un &6bloque de Calvar&r. Haz dieciséis."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "automatizar_calvar",
+      "etapa": 7,
+      "forma": "hexagon",
+      "icono": "astralgenerators:calvar_block",
+      "depende_de": [
+        "bloques"
+      ],
+      "tareas": [
+        {
+          "item": "astralgenerators:calvar_block",
+          "cantidad": 64
+        }
+      ],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
+      "tamano": 1.5,
+      "textos": {
+        "en": {
+          "title": "Automate Calvar",
+          "subtitle": "By the stack",
+          "description": [
+            "From here on, Calvar goes into everything by the stack. Automate the whole chain: ore or Growth Chamber, crushing, melting with plasma and casting."
+          ]
+        },
+        "es": {
+          "title": "Automatizar el Calvar",
+          "subtitle": "Por pilas",
+          "description": [
+            "De aquí en adelante, el Calvar va en todo por pilas. Automatiza la cadena entera: mena o Growth Chamber, trituración, fundición con plasma y colada."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "pines",
+      "etapa": 8,
+      "icono": "astralplus:calvar_pin",
+      "depende_de": [
+        "ruta_buena"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:calvar_pin",
+          "cantidad": 24
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Calvar Pins",
+          "subtitle": "Tiny and precise",
+          "description": [
+            "Roll &6Calvar Nuggets&r in a Rolling Mill to make &6Calvar Pins&r. Each processor takes twenty-four of them."
+          ]
+        },
+        "es": {
+          "title": "Pines de Calvar",
+          "subtitle": "Pequeños y precisos",
+          "description": [
+            "Pasa &6pepitas de Calvar&r por la laminadora para hacer &6pines de Calvar&r. Cada procesador lleva veinticuatro."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "procesador",
+      "etapa": 8,
+      "forma": "hexagon",
+      "icono": "astralplus:calvar_processor",
+      "depende_de": [
+        "pines",
+        "helio3"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:calvar_processor"
+        }
+      ],
+      "recompensas": [
+        {
+          "xp": 500
+        }
+      ],
+      "tamano": 1.5,
+      "textos": {
+        "en": {
+          "title": "Calvar Processor",
+          "subtitle": "Twelve loops",
+          "description": [
+            "Sequenced assembly on a &6Data Storage Chip&r, twelve loops. Each loop: two pins, 25 mB of Helium-3 and a press. It is the most precise circuit we have ever made."
+          ]
+        },
+        "es": {
+          "title": "Procesador de Calvar",
+          "subtitle": "Doce vueltas",
+          "description": [
+            "Ensamblado en secuencia sobre un &6Data Storage Chip&r, doce vueltas. Cada vuelta: dos pines, 25 mB de helio-3 y una prensa. Es el circuito más preciso que hemos hecho."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "procesadores16",
+      "etapa": 8,
+      "icono": "astralplus:calvar_processor",
+      "depende_de": [
+        "procesador"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:calvar_processor",
+          "cantidad": 16
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Sixteen Processors",
+          "subtitle": "Put it on a line",
+          "description": [
+            "The forge needs four, every Plasma Thruster needs five and the Jump Core four more. Put the processor on an automatic line."
+          ]
+        },
+        "es": {
+          "title": "16 procesadores",
+          "subtitle": "Ponlo en cadena",
+          "description": [
+            "La forja necesita cuatro, cada Propulsor de Plasma cinco y el Núcleo de Salto cuatro más. Pon el procesador en una línea automática."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "celda_helio",
+      "etapa": 8,
+      "icono": "astralplus:helium3_cell",
+      "depende_de": [
+        "helio3"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:helium3_cell"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Helium-3 Cell",
+          "subtitle": "Fusion in your pocket",
+          "description": [
+            "Fill an empty &6Cell&r with a full bucket of Helium-3 in a Spout to make a &6Helium-3 Cell&r. They are part of the Jump Core."
+          ]
+        },
+        "es": {
+          "title": "Celda de Helio-3",
+          "subtitle": "Fusión de bolsillo",
+          "description": [
+            "Llena una &6celda&r vacía con un cubo entero de helio-3 en un Spout para hacer una &6Celda de Helio-3&r. Son parte del Núcleo de Salto."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "ocho_celdas",
+      "etapa": 8,
+      "icono": "astralplus:helium3_cell",
+      "depende_de": [
+        "celda_helio"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:helium3_cell",
+          "cantidad": 8
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Eight Cells",
+          "subtitle": "Patience and Helium",
+          "description": [
+            "The Jump Core needs &6eight&r Helium-3 Cells. That is eight buckets: thirty-two reactor cycles. Start collecting now."
+          ]
+        },
+        "es": {
+          "title": "Ocho celdas",
+          "subtitle": "Paciencia y helio",
+          "description": [
+            "El Núcleo de Salto necesita &6ocho&r Celdas de Helio-3. Son ocho cubos: treinta y dos ciclos del reactor. Empieza a juntarlas ya."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "ofrenda",
+      "etapa": 9,
+      "icono": "astralplus:igneous_offering",
+      "depende_de": [
+        "lingote"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:igneous_offering"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Igneous Offering",
+          "subtitle": "Something to wake it",
+          "description": [
+            "4 &6Shimmer Blaze Rods&r, 4 Calvar Ingots and &6Ultramatter&r. Each offering summons the guardian once."
+          ]
+        },
+        "es": {
+          "title": "Ofrenda Ígnea",
+          "subtitle": "Algo para despertarlo",
+          "description": [
+            "4 &6Shimmer Blaze Rods&r, 4 lingotes de Calvar y &6Ultramatter&r. Cada ofrenda invoca al guardián una vez."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "altar",
+      "etapa": 9,
+      "icono": "astralplus:shimmer_altar",
+      "depende_de": [
+        "bloque",
+        "torres"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:shimmer_altar"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Shimmer Altar",
+          "subtitle": "Built from the towers",
+          "description": [
+            "4 Chiseled Venus Stone Bricks, 4 Blocks of Calvar and a &6Nether Star&r. The bricks come from the Pygro towers, or from a stonecutter."
+          ]
+        },
+        "es": {
+          "title": "Altar de Shimmer",
+          "subtitle": "Hecho con las torres",
+          "description": [
+            "4 ladrillos cincelados de piedra de Venus, 4 bloques de Calvar y una &6estrella del Nether&r. Los ladrillos salen de las torres Pygro o de un cortapiedras."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "ritual",
+      "etapa": 9,
+      "icono": "astralplus:shimmer_altar",
+      "depende_de": [
+        "ofrenda",
+        "altar"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "The Ritual",
+          "subtitle": "Only on Venus",
+          "description": [
+            "Place the altar &6on Venus&r and right-click it while holding the offering. Anywhere else it stays cold. Only one guardian can be awake within 64 blocks.",
+            "Get ready before you do it."
+          ]
+        },
+        "es": {
+          "title": "El ritual",
+          "subtitle": "Solo en Venus",
+          "description": [
+            "Coloca el altar &6en Venus&r y haz clic derecho sobre él con la ofrenda en la mano. En cualquier otro sitio sigue frío. Solo puede haber un guardián despierto en 64 bloques.",
+            "Prepárate antes de hacerlo."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "shimmer_blaze",
+      "etapa": 9,
+      "forma": "gear",
+      "icono": "astraladditions:shimmer_blaze_rod",
+      "depende_de": [
+        "ritual"
+      ],
+      "tareas": [
+        {
+          "matar": "astraladditions:shimmer_blaze",
+          "cantidad": 1,
+          "icono": "astraladditions:shimmer_blaze_rod"
+        }
+      ],
+      "recompensas": [
+        {
+          "item": "create:experience_nugget",
+          "cantidad": 128
+        }
+      ],
+      "tamano": 2.0,
+      "textos": {
+        "en": {
+          "title": "Shimmer Blaze",
+          "subtitle": "The guardian",
+          "description": [
+            "It rose from the altar in a storm of shimmering fire, far stronger than any blaze I had ever seen. And the signal... the signal was coming from inside it.",
+            "Bring good armor, fire resistance and your best weapon: it has &6300 health&r."
+          ]
+        },
+        "es": {
+          "title": "Shimmer Blaze",
+          "subtitle": "El guardián",
+          "description": [
+            "Surgió del altar en una tormenta de fuego brillante, mucho más fuerte que cualquier blaze que hubiera visto. Y la señal... la señal salía de dentro de él.",
+            "Lleva buena armadura, resistencia al fuego y tu mejor arma: tiene &6300 de vida&r."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "nucleo_blaze",
+      "etapa": 9,
+      "icono": "astralplus:shimmer_blaze_core",
+      "depende_de": [
+        "shimmer_blaze"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:shimmer_blaze_core"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Shimmer Blaze Core",
+          "subtitle": "Still warm",
+          "description": [
+            "The guardian drops its &6Shimmer Blaze Core&r. The Plasma Forge cannot be built without one."
+          ]
+        },
+        "es": {
+          "title": "Núcleo de Shimmer Blaze",
+          "subtitle": "Todavía caliente",
+          "description": [
+            "El guardián suelta su &6Núcleo de Shimmer Blaze&r. La Forja de Plasma no se puede construir sin uno."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "lo_que_guardaba",
+      "etapa": 9,
+      "icono": "astralplus:shimmer_blaze_core",
+      "depende_de": [
+        "nucleo_blaze"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "What It Guarded",
+          "subtitle": "Not a message",
+          "description": [
+            "Inside the core, the pulse beats louder. It is not a message. It is a &6coordinate&r, and it points far beyond Venus. Whatever is calling us has been waiting a long time."
+          ]
+        },
+        "es": {
+          "title": "Lo que guardaba",
+          "subtitle": "No es un mensaje",
+          "description": [
+            "Dentro del núcleo, el pulso late más fuerte. No es un mensaje. Es una &6coordenada&r, y apunta mucho más allá de Venus. Lo que nos llama lleva mucho tiempo esperando."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "controlador_forja",
+      "etapa": 10,
+      "icono": {
+        "maquina": "astralplus:plasma_forge"
+      },
+      "depende_de": [
+        "nucleo_blaze",
+        "procesador"
+      ],
+      "tareas": [
+        {
+          "maquina": "astralplus:plasma_forge"
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Plasma Forge Controller",
+          "subtitle": "A 5×5 recipe",
+          "description": [
+            "Mechanical Crafting on a 5×5 grid: 8 Calvar Casing, 4 Calvar Processors, 4 High Magnetic Coils and the &6Shimmer Blaze Core&r in the center."
+          ]
+        },
+        "es": {
+          "title": "Controlador de la Forja",
+          "subtitle": "Una receta de 5×5",
+          "description": [
+            "Ensamblado mecánico en una cuadrícula de 5×5: 8 Calvar Casing, 4 Procesadores de Calvar, 4 High Magnetic Coil y el &6Núcleo de Shimmer Blaze&r en el centro."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "estructura_forja",
+      "etapa": 10,
+      "icono": "astralgenerators:calvar_casing",
+      "depende_de": [
+        "controlador_forja"
+      ],
+      "tareas": [
+        {
+          "item": "astralgenerators:calvar_casing",
+          "cantidad": 62
+        },
+        {
+          "item": "astralgenerators:high_magnetic_coil",
+          "cantidad": 4
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "The Structure",
+          "subtitle": "A cage of Calvar",
+          "description": [
+            "A 5×5×5 cage: solid floor and ceiling of Calvar Casing, a pillar in each corner and a Magnetic Coil in the middle of each side of the central layer. The controller goes in the front of the second layer."
+          ]
+        },
+        "es": {
+          "title": "La estructura",
+          "subtitle": "Una jaula de Calvar",
+          "description": [
+            "Una jaula de 5×5×5: suelo y techo macizos de Calvar Casing, un pilar en cada esquina y una bobina magnética en el centro de cada lado de la capa central. El controlador va en el frente de la segunda capa."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "lingote_hiper",
+      "etapa": 10,
+      "forma": "hexagon",
+      "icono": "astralplus:hyperbaric_ingot",
+      "depende_de": [
+        "estructura_forja",
+        "catalizador",
+        "combustible"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:hyperbaric_ingot"
+        }
+      ],
+      "recompensas": [
+        {
+          "xp": 500
+        }
+      ],
+      "tamano": 1.75,
+      "textos": {
+        "en": {
+          "title": "Hyperbaric Ingot",
+          "subtitle": "Forged under a star",
+          "description": [
+            "2 &6Subatomic Ingots&r, 4 Calvar Ingots, an Acid Catalyst and 500 mB of Plasma, at 250 FE/t for 10 seconds. The &6Hyperbaric Ingot&r is the star material of this chapter."
+          ]
+        },
+        "es": {
+          "title": "Lingote Hiperbárico",
+          "subtitle": "Forjado bajo una estrella",
+          "description": [
+            "2 &6Subatomic Ingots&r, 4 lingotes de Calvar, un Catalizador Ácido y 500 mB de plasma, a 250 FE/t durante 10 segundos. El &6Lingote Hiperbárico&r es el material estrella del capítulo."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "catalizador_serie",
+      "etapa": 10,
+      "icono": "astralplus:acid_catalyst",
+      "depende_de": [
+        "lingote_hiper"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:acid_catalyst",
+          "cantidad": 16
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Catalyst on a Line",
+          "subtitle": "One per ingot",
+          "description": [
+            "Every Hyperbaric Ingot eats an &6Acid Catalyst&r. Automate the mixer so the forge never waits."
+          ]
+        },
+        "es": {
+          "title": "Catalizador en serie",
+          "subtitle": "Uno por lingote",
+          "description": [
+            "Cada Lingote Hiperbárico gasta un &6Catalizador Ácido&r. Automatiza la mezcladora para que la forja nunca espere."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "lingotes16",
+      "etapa": 10,
+      "icono": "astralplus:hyperbaric_ingot",
+      "depende_de": [
+        "lingote_hiper"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:hyperbaric_ingot",
+          "cantidad": 16
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Sixteen Ingots",
+          "subtitle": "Getting there",
+          "description": [
+            "Sixteen &6Hyperbaric Ingots&r. Keep the Subatomic Ingot line from chapter 6 running, the forge needs two per ingot."
+          ]
+        },
+        "es": {
+          "title": "16 lingotes",
+          "subtitle": "Vamos avanzando",
+          "description": [
+            "Dieciséis &6Lingotes Hiperbáricos&r. Mantén en marcha la línea de Subatomic Ingots del capítulo 6: la forja necesita dos por lingote."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "lingotes42",
+      "etapa": 10,
+      "icono": "astralplus:hyperbaric_ingot",
+      "depende_de": [
+        "lingotes16",
+        "catalizador_serie"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:hyperbaric_ingot",
+          "cantidad": 42
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Forty-Two Ingots",
+          "subtitle": "The exact count",
+          "description": [
+            "Forty-two: thirty for six Plasma Thrusters and twelve for the Jump Core. Not one more, not one less."
+          ]
+        },
+        "es": {
+          "title": "42 lingotes",
+          "subtitle": "La cuenta exacta",
+          "description": [
+            "Cuarenta y dos: treinta para seis Propulsores de Plasma y doce para el Núcleo de Salto. Ni uno más, ni uno menos."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "automatizar_forja",
+      "etapa": 10,
+      "icono": {
+        "maquina": "astralplus:plasma_forge"
+      },
+      "depende_de": [
+        "lingotes42"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Automate the Forge",
+          "subtitle": "Hands off",
+          "description": [
+            "Feed the forge with pipes, funnels and arms: plasma, catalysts, Subatomic and Calvar Ingots. Check this when it runs on its own."
+          ]
+        },
+        "es": {
+          "title": "Automatizar la Forja",
+          "subtitle": "Sin tocarla",
+          "description": [
+            "Alimenta la forja con tuberías, embudos y brazos: plasma, catalizadores y lingotes subatómicos y de Calvar. Marca esta misión cuando funcione sola."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "otra_vez",
+      "etapa": 11,
+      "icono": "astraladditions:fragile_item_3",
+      "depende_de": [
+        "lingote_hiper"
+      ],
+      "tareas": [
+        {
+          "item": "astraladditions:fragile_item_3"
+        }
+      ],
+      "recompensas": [],
+      "fragil": true,
+      "textos": {
+        "en": {
+          "title": "Chapter 5 Again",
+          "subtitle": "An old friend",
+          "description": [
+            "The &6Radiant Thruster&r from chapter 5 is the base of the new engine. Make one again, and remember: it breaks if a player carries it. Check this if it broke on you."
+          ]
+        },
+        "es": {
+          "title": "Otra vez el capítulo 5",
+          "subtitle": "Un viejo conocido",
+          "description": [
+            "El &6Radiant Thruster&r del capítulo 5 es la base del nuevo motor. Vuelve a hacer uno, y recuerda: se rompe si lo lleva un jugador. Marca esta misión si se te rompió."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "seis_radiant",
+      "etapa": 11,
+      "icono": "astraladditions:fragile_item_3",
+      "depende_de": [
+        "otra_vez"
+      ],
+      "tareas": [
+        {
+          "item": "astraladditions:fragile_item_3",
+          "cantidad": 6
+        }
+      ],
+      "recompensas": [],
+      "fragil": true,
+      "textos": {
+        "en": {
+          "title": "Six Radiant Thrusters",
+          "subtitle": "One per engine",
+          "description": [
+            "Six Plasma Thrusters means six &6Radiant Thrusters&r. Build them on a line that never passes through your hands. Check this when you have six stored."
+          ]
+        },
+        "es": {
+          "title": "Seis Radiant Thrusters",
+          "subtitle": "Uno por motor",
+          "description": [
+            "Seis Propulsores de Plasma son seis &6Radiant Thrusters&r. Fabrícalos en una línea que nunca pase por tus manos. Marca esta misión cuando tengas seis guardados."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "propulsor",
+      "etapa": 11,
+      "icono": "astralplus:plasma_thruster",
+      "depende_de": [
+        "otra_vez",
+        "procesadores16"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:plasma_thruster"
+        }
+      ],
+      "recompensas": [],
+      "fragil": true,
+      "textos": {
+        "en": {
+          "title": "Plasma Thruster",
+          "subtitle": "Five loops",
+          "description": [
+            "Sequenced assembly on the Radiant Thruster, five loops: a Hyperbaric Ingot, a Calvar Processor, 500 mB of Plasma, a Calvar Plate and a press. Check this once your first one comes off the line."
+          ]
+        },
+        "es": {
+          "title": "Propulsor de Plasma",
+          "subtitle": "Cinco vueltas",
+          "description": [
+            "Ensamblado en secuencia sobre el Radiant Thruster, cinco vueltas: un Lingote Hiperbárico, un Procesador de Calvar, 500 mB de plasma, una placa de Calvar y una prensa. Marca esta misión cuando salga el primero."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "no_lo_toques",
+      "etapa": 11,
+      "icono": "astralplus:plasma_thruster",
+      "depende_de": [
+        "propulsor"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [],
+      "textos": {
+        "en": {
+          "title": "Don't Touch It",
+          "subtitle": "Even more fragile",
+          "description": [
+            "The &6Plasma Thruster&r is even more fragile: within a second in your inventory it cracks into 4 Calvar Plates. Move it only with belts, arms, funnels and chests."
+          ]
+        },
+        "es": {
+          "title": "No lo toques",
+          "subtitle": "Todavía más frágil",
+          "description": [
+            "El &6Propulsor de Plasma&r es aún más frágil: en menos de un segundo en tu inventario se parte en 4 placas de Calvar. Muévelo solo con cintas, brazos, embudos y cofres."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "seis_propulsores",
+      "etapa": 11,
+      "forma": "hexagon",
+      "icono": "astralplus:plasma_thruster",
+      "depende_de": [
+        "no_lo_toques",
+        "seis_radiant",
+        "lingotes42"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:plasma_thruster",
+          "cantidad": 6
+        }
+      ],
+      "recompensas": [
+        {
+          "xp": 500
+        }
+      ],
+      "tamano": 1.75,
+      "fragil": true,
+      "textos": {
+        "en": {
+          "title": "Six Thrusters",
+          "subtitle": "Ready for the core",
+          "description": [
+            "Six &6Plasma Thrusters&r, stored safely in a chest next to your Mechanical Crafters. Check this when all six are there."
+          ]
+        },
+        "es": {
+          "title": "Seis propulsores",
+          "subtitle": "Listos para el núcleo",
+          "description": [
+            "Seis &6Propulsores de Plasma&r, guardados en un cofre junto a tus ensambladores mecánicos. Marca esta misión cuando estén los seis."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "corazon",
+      "etapa": 12,
+      "icono": "createastral:astral_singularity",
+      "depende_de": [
+        "seis_propulsores"
+      ],
+      "tareas": [
+        {
+          "item": "createastral:astral_singularity"
+        }
+      ],
+      "recompensas": [],
+      "y_fija": 0.0,
+      "textos": {
+        "en": {
+          "title": "Heart of the Signal",
+          "subtitle": "Yes, another one",
+          "description": [
+            "The Jump Core is built around another &6Astral Singularity&r. Yes, another one. The signal began with the first; the jump begins with the second."
+          ]
+        },
+        "es": {
+          "title": "Corazón de la señal",
+          "subtitle": "Sí, otra más",
+          "description": [
+            "El Núcleo de Salto se construye alrededor de otra &6Astral Singularity&r. Sí, otra más. La señal empezó con la primera; el salto empieza con la segunda."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "nucleo_salto",
+      "etapa": 12,
+      "forma": "gear",
+      "icono": "astralplus:jump_core",
+      "depende_de": [
+        "corazon",
+        "ocho_celdas",
+        "lingotes42",
+        "automatizar_calvar"
+      ],
+      "tareas": [
+        {
+          "item": "astralplus:jump_core"
+        }
+      ],
+      "recompensas": [
+        {
+          "xp": 1500
+        },
+        {
+          "botin": true
+        }
+      ],
+      "tamano": 5.0,
+      "x_extra": 4.0,
+      "y_fija": 0.0,
+      "textos": {
+        "en": {
+          "title": "Jump Core",
+          "subtitle": "Eighty-one crafters",
+          "description": [
+            "81 Mechanical Crafters in a 9×9 grid. The singularity goes in the center, ringed by Plasma Thrusters, Hyperbaric Ingots, Helium-3 Cells, Calvar Processors, Blocks of Calvar and Calvar Casing.",
+            "Fragile parts only by automation!"
+          ]
+        },
+        "es": {
+          "title": "Núcleo de Salto",
+          "subtitle": "Ochenta y un ensambladores",
+          "description": [
+            "81 ensambladores mecánicos en una cuadrícula de 9×9. La singularidad va en el centro, rodeada de Propulsores de Plasma, Lingotes Hiperbáricos, Celdas de Helio-3, Procesadores de Calvar, bloques de Calvar y Calvar Casing.",
+            "¡Las piezas frágiles, solo con automatización!"
+          ]
+        }
+      }
+    },
+    {
+      "clave": "rumbo",
+      "etapa": 12,
+      "icono": "minecraft:compass",
+      "depende_de": [
+        "nucleo_salto"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [],
+      "x_extra": 8.0,
+      "y_fija": -1.5,
+      "textos": {
+        "en": {
+          "title": "Course for the Belt",
+          "subtitle": "Beyond Mars",
+          "description": [
+            "With the Jump Core in hand, the coordinate from the signal finally makes sense: it points past Mars, into the &6Asteroid Belt&r. That is where the next chapter begins."
+          ]
+        },
+        "es": {
+          "title": "Rumbo al Cinturón",
+          "subtitle": "Más allá de Marte",
+          "description": [
+            "Con el Núcleo de Salto en la mano, la coordenada de la señal por fin tiene sentido: apunta más allá de Marte, al &6Cinturón de asteroides&r. Ahí empieza el próximo capítulo."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "epilogo",
+      "etapa": 12,
+      "icono": "astralplus:jump_core",
+      "depende_de": [
+        "nucleo_salto"
+      ],
+      "tareas": [
+        {
+          "marca": true
+        }
+      ],
+      "recompensas": [],
+      "x_extra": 8.0,
+      "y_fija": 1.5,
+      "textos": {
+        "en": {
+          "title": "Epilogue",
+          "subtitle": "Venus falls silent",
+          "description": [
+            "I held the Jump Core for a long time. It hums softly, like the pulse that brought me here. For the first time since the Singularity, Venus is silent.",
+            "Under the acid clouds the portal still glows. Whoever sent that signal knows we are coming now."
+          ]
+        },
+        "es": {
+          "title": "Epílogo",
+          "subtitle": "Venus se calla",
+          "description": [
+            "Sostuve el Núcleo de Salto un buen rato. Zumba bajito, como el pulso que me trajo hasta aquí. Por primera vez desde la Singularidad, Venus está en silencio.",
+            "Bajo las nubes ácidas, el portal sigue brillando. Quien envió esa señal ya sabe que vamos para allá."
+          ]
+        }
+      }
+    }
+  ]
+}

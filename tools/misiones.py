@@ -1,0 +1,368 @@
+"""Genera el capítulo 7 del libro de misiones (FTB Quests) a partir de fuente/misiones_cap7.json.
+
+Escribe:
+- overlay/config/ftbquests/quests/chapters/7.snbt (las misiones)
+- overlay/config/ftbquests/quests/reward_tables/chapter_7.snbt (la caja de botín)
+- overlay/kubejs/assets/createastral/lang/{en_us,es_es}.json (copia del pack con los textos nuevos)
+- dev/kubejs/server_scripts/astralplus_dev/95_misiones.js (autoprueba: existen los objetos usados)
+
+Los IDs de FTB Quests (16 cifras hexadecimales) se guardan en fuente/ids_cap7.json, por clave.
+Una clave que ya tiene ID lo conserva siempre: reordenar misiones no cambia ningún ID.
+
+Formato de la fuente: {"capitulo": {...}, "tabla_botin": {...}, "misiones": [misión, ...]}. Cada misión:
+  clave, etapa (1-12), forma, icono, depende_de (claves, o ENTRADA_DEP), tareas, recompensas,
+  tamano (opcional), fragil (opcional), y_fija / x_extra (opcionales, para colocarla a mano),
+  textos.en / textos.es con title, subtitle y description (lista de párrafos).
+Tareas: {"item", "cantidad"?} · {"maquina"} · {"fluido", "cubo", "nombre"} · {"alguno": [...], "nombre"}
+        · {"dimension"} · {"bioma", "icono"} · {"estructura", "icono"} · {"matar", "cantidad", "icono"}
+        · {"marca": true}
+Recompensas: {"xp"} · {"item", "cantidad"?} · {"botin": true}
+"""
+import json
+import re
+import secrets
+import sys
+from pathlib import Path
+
+from rutas import INSTANCIA, REPO
+
+ENTRADA_DEP = "0938969824F4D4CB"  # misión final del capítulo 6 (la Astral Singularity)
+ORDEN_CAPITULO = 8
+ORDEN_TABLA = 7
+SEPARACION_X = 3.0
+SEPARACION_Y = 1.75
+TRAS_CLAVE = '"ftbquests.chapter.6_raow.'
+CAP = "ftbquests.chapter.7"
+TABLA_TITULO = "ftbquests.reward_tables.chapter_7.title"
+
+
+# ---------- Escritura de SNBT con el estilo de FTB Quests ----------
+
+class D(float):
+    """Número decimal (sufijo d)."""
+
+
+class L(int):
+    """Número largo (sufijo L)."""
+
+
+class B(int):
+    """Byte (sufijo b)."""
+
+
+def _escribir(v, nivel: int) -> str:
+    sangria = "\t" * nivel
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, D):
+        return f"{float(v)}d"
+    if isinstance(v, L):
+        return f"{int(v)}L"
+    if isinstance(v, B):
+        return f"{int(v)}b"
+    if isinstance(v, int):
+        return str(v)
+    if isinstance(v, str):
+        return '"' + v.replace("\\", "\\\\").replace('"', '\\"') + '"'
+    if isinstance(v, dict):
+        if not v:
+            return "{ }"
+        dentro = "".join(f"{sangria}\t{k}: {_escribir(x, nivel + 1)}\n" for k, x in v.items())
+        return "{\n" + dentro + sangria + "}"
+    if isinstance(v, list):
+        if not v:
+            return "[ ]"
+        if len(v) == 1 and isinstance(v[0], (dict, str)):
+            return "[" + _escribir(v[0], nivel) + "]"
+        dentro = "".join(f"{sangria}\t{_escribir(x, nivel + 1)}\n" for x in v)
+        return "[\n" + dentro + sangria + "]"
+    raise TypeError(f"tipo no admitido en SNBT: {type(v)}")
+
+
+def escribir_snbt(v) -> bytes:
+    return (_escribir(v, 0) + "\n").replace("\n", "\r\n").encode("utf-8")
+
+
+# ---------- IDs ----------
+
+def ids_del_pack(pack: Path) -> set[str]:
+    ids = set()
+    for f in (pack / "config/ftbquests").rglob("*.snbt"):
+        ids |= set(re.findall(r'"([0-9A-F]{16})"', f.read_text(encoding="utf-8", errors="replace")))
+    return ids
+
+
+class Ids:
+    def __init__(self, archivo: Path, pack: Path):
+        self.archivo = archivo
+        self.por_clave = json.loads(archivo.read_text(encoding="utf-8")) if archivo.exists() else {}
+        self.ocupados = ids_del_pack(pack) | set(self.por_clave.values())
+
+    def __call__(self, clave: str) -> str:
+        if clave not in self.por_clave:
+            while True:
+                # La primera cifra va de 0 a 7: así el ID cabe en un número largo con signo
+                nuevo = f"{secrets.randbelow(8):X}" + secrets.token_hex(15)[:15].upper()
+                if nuevo not in self.ocupados:
+                    break
+            self.por_clave[clave] = nuevo
+            self.ocupados.add(nuevo)
+        return self.por_clave[clave]
+
+    def guardar(self) -> None:
+        texto = json.dumps(dict(sorted(self.por_clave.items())), indent=2, ensure_ascii=False) + "\n"
+        self.archivo.write_text(texto, encoding="utf-8")
+
+
+# ---------- Misiones ----------
+
+def _item(id_: str, tag: dict | None = None):
+    if tag is None:
+        return id_
+    return {"id": id_, "Count": B(1), "tag": tag}
+
+
+def _o(items: list) -> dict:
+    """Filtro de Item Filters que acepta cualquiera de los objetos (como hace el pack con las celdas)."""
+    return {"id": "itemfilters:or", "Count": B(1), "tag": {"items": [
+        {"id": i["id"], "Count": B(1), "tag": i["tag"]} if isinstance(i, dict) else {"id": i, "Count": B(1)}
+        for i in items]}}
+
+
+def _celda(fluido: str) -> dict:
+    return {"id": "techreborn:cell", "tag": {"fluid": fluido}}
+
+
+def _tarea(t: dict, id_: str, titulo: str | None) -> dict:
+    out = {"id": id_}
+    if "item" in t:
+        out.update(type="item", item=_item(t["item"], t.get("nbt")))
+        if t.get("nbt"):
+            out["match_nbt"] = True
+    elif "maquina" in t:
+        out.update(type="item", item=_item("custommachinery:custom_machine_item", {"machine": t["maquina"]}),
+                   match_nbt=True)
+    elif "fluido" in t:
+        out.update(type="item", title=titulo, item=_o([_celda(t["fluido"]), t["cubo"]]), match_nbt=True)
+    elif "alguno" in t:
+        out.update(type="item", title=titulo, item=_o(t["alguno"]), match_nbt=True)
+    elif "dimension" in t:
+        out.update(type="dimension", dimension=t["dimension"])
+    elif "bioma" in t:
+        out.update(type="biome", icon=t["icono"], biome=t["bioma"])
+    elif "estructura" in t:
+        out.update(type="structure", icon=t["icono"], structure=t["estructura"])
+    elif "matar" in t:
+        out.update(type="kill", icon=t["icono"], entity=t["matar"], value=L(t.get("cantidad", 1)))
+        return out
+    elif t.get("marca"):
+        out.update(type="checkmark")
+        return out
+    else:
+        raise ValueError(f"tarea desconocida: {t}")
+    if t.get("cantidad", 1) > 1:
+        out["count"] = L(t["cantidad"])
+    return out
+
+
+def _recompensa(r: dict, id_: str, tabla_id: str) -> dict:
+    if "xp" in r:
+        return {"id": id_, "type": "xp", "xp": r["xp"]}
+    if "item" in r:
+        out = {"id": id_, "type": "item", "item": r["item"]}
+        if r.get("cantidad", 1) > 1:
+            out["count"] = r["cantidad"]
+        return out
+    if r.get("botin"):
+        return {"id": id_, "type": "loot", "exclude_from_claim_all": True, "table_id": L(int(tabla_id, 16))}
+    raise ValueError(f"recompensa desconocida: {r}")
+
+
+def _titulo_tarea(t: dict, idioma: str) -> str | None:
+    if "fluido" in t:
+        return t["nombre"][idioma] + (" (cell or bucket)" if idioma == "en" else " (celda o cubo)")
+    if "alguno" in t:
+        return t["nombre"][idioma]
+    return None
+
+
+def _icono(icono):
+    if isinstance(icono, dict) and "maquina" in icono:
+        return _item("custommachinery:custom_machine_item", {"machine": icono["maquina"]})
+    return icono
+
+
+def _posiciones(misiones: list) -> list[tuple[float, float]]:
+    por_etapa: dict[int, list[int]] = {}
+    for i, q in enumerate(misiones):
+        if "y_fija" not in q:
+            por_etapa.setdefault(q["etapa"], []).append(i)
+    pos = []
+    for i, q in enumerate(misiones):
+        x = (q["etapa"] - 1) * SEPARACION_X + q.get("x_extra", 0.0)
+        if "y_fija" in q:
+            y = q["y_fija"]
+        else:
+            grupo = por_etapa[q["etapa"]]
+            y = (grupo.index(i) - (len(grupo) - 1) / 2) * SEPARACION_Y
+        pos.append((x, y))
+    return pos
+
+
+def construir(fuente: dict, ids: Ids) -> tuple[dict, dict, dict[str, dict[str, str]], list[str], list[str]]:
+    """Devuelve (capítulo, tabla, textos por idioma, objetos usados, fluidos usados)."""
+    misiones = fuente["misiones"]
+    claves = [q["clave"] for q in misiones]
+    if len(set(claves)) != len(claves):
+        raise ValueError("hay claves de misión repetidas")
+    tabla_id = ids("tabla_botin")
+    textos = {"en": {}, "es": {}}
+    objetos, fluidos = set(), set()
+
+    cap_info = fuente["capitulo"]
+    for idioma in textos:
+        textos[idioma][f"{CAP}.title"] = cap_info["titulo"][idioma]
+        textos[idioma][TABLA_TITULO] = fuente["tabla_botin"]["titulo"][idioma]
+
+    quests = []
+    for n, (q, (x, y)) in enumerate(zip(misiones, _posiciones(misiones))):
+        base = f"{CAP}.quests{n}"
+        en, es = q["textos"]["en"], q["textos"]["es"]
+        if len(en["description"]) != len(es["description"]):
+            raise ValueError(f"{q['clave']}: la descripción tiene distinto número de párrafos en en y es")
+        descripcion = []
+        for j in range(len(en["description"])):
+            if j:
+                descripcion.append("")
+            descripcion.append(f"{{{base}.description{2 * j}}}")
+            textos["en"][f"{base}.description{2 * j}"] = en["description"][j]
+            textos["es"][f"{base}.description{2 * j}"] = es["description"][j]
+        for idioma, t in (("en", en), ("es", es)):
+            textos[idioma][f"{base}.title"] = t["title"]
+            textos[idioma][f"{base}.subtitle"] = t["subtitle"]
+
+        out = {"title": f"{{{base}.title}}", "icon": _icono(q["icono"]), "x": D(x), "y": D(y)}
+        if q.get("forma"):
+            out["shape"] = q["forma"]
+        out["subtitle"] = f"{{{base}.subtitle}}"
+        out["description"] = descripcion
+        deps = []
+        for d in q["depende_de"]:
+            if d == ENTRADA_DEP:
+                deps.append(d)
+                out["hide_dependency_lines"] = True
+            elif d in claves:
+                deps.append(ids(d))
+            else:
+                raise ValueError(f"{q['clave']}: depende de una clave que no existe: {d}")
+        out["dependencies"] = deps
+        if q.get("tamano"):
+            out["size"] = D(q["tamano"])
+        tareas_fuente = list(q["tareas"]) + ([{"marca": True}] if q.get("fragil") else [])
+        if q.get("fragil"):
+            out["min_required_tasks"] = 1
+        out["id"] = ids(q["clave"])
+        tareas = []
+        for i, t in enumerate(tareas_fuente):
+            titulo = None
+            if _titulo_tarea(t, "en"):
+                titulo = f"{{{base}.tasks{i}.title}}"
+                for idioma in textos:
+                    textos[idioma][f"{base}.tasks{i}.title"] = _titulo_tarea(t, idioma)
+            tareas.append(_tarea(t, ids(f"{q['clave']}/tarea{i}"), titulo))
+            objetos.update(x for x in [t.get("item"), t.get("cubo")] + t.get("alguno", []) if x)
+            if "maquina" in t:
+                objetos.add("custommachinery:custom_machine_item")
+            if "fluido" in t:
+                fluidos.add(t["fluido"])
+                objetos.add("techreborn:cell")
+        out["tasks"] = tareas
+        if q.get("recompensas"):
+            out["rewards"] = [_recompensa(r, ids(f"{q['clave']}/recompensa{i}"), tabla_id)
+                              for i, r in enumerate(q["recompensas"])]
+            objetos.update(r["item"] for r in q["recompensas"] if "item" in r)
+        if isinstance(q["icono"], str):
+            objetos.add(q["icono"])
+        quests.append(out)
+
+    capitulo = {
+        "id": ids("capitulo"),
+        "group": "",
+        "order_index": ORDEN_CAPITULO,
+        "filename": "7",
+        "title": f"{{{CAP}.title}}",
+        "icon": {"id": cap_info["icono"], "Count": B(1), "tag": {}},
+        "default_quest_shape": "",
+        "default_hide_dependency_lines": False,
+        "quests": quests,
+    }
+    premios = []
+    for p in fuente["tabla_botin"]["premios"]:
+        premio = {"item": p["item"]}
+        if p.get("cantidad", 1) > 1:
+            premio["count"] = p["cantidad"]
+        premio["weight"] = p["peso"]
+        premios.append(premio)
+        objetos.add(p["item"])
+    tabla = {
+        "id": tabla_id,
+        "order_index": ORDEN_TABLA,
+        "title": f"{{{TABLA_TITULO}}}",
+        "loot_size": 1,
+        "use_title": True,
+        "rewards": premios,
+    }
+    objetos.add(cap_info["icono"])
+    return capitulo, tabla, textos, sorted(objetos), sorted(fluidos)
+
+
+def insertar_textos(original: bytes, nuevos: dict[str, str]) -> bytes:
+    """Copia el archivo de idioma del pack e inserta las claves nuevas tras la última del capítulo 6."""
+    lineas = original.decode("utf-8").split("\r\n")
+    ultima = max(i for i, linea in enumerate(lineas) if TRAS_CLAVE in linea)
+    extra = [f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}," for k, v in nuevos.items()]
+    return "\r\n".join(lineas[: ultima + 1] + extra + lineas[ultima + 1:]).encode("utf-8")
+
+
+def autoprueba(objetos: list[str], fluidos: list[str]) -> str:
+    lista = lambda xs: "\n".join(f'    "{x}",' for x in xs)
+    return f"""// Create: Astral Plus — capítulo 7 — autoprueba de las misiones.
+// GENERADO por tools/misiones.py: no se edita a mano.
+(function misionesCheck() {{
+  const t = global.apTest;
+  const objetos = [
+{lista(objetos)}
+  ];
+  const fluidos = [
+{lista(fluidos)}
+  ];
+  t.alCargar(() => {{
+    objetos.forEach((id) => t.check(`misiones/objeto/${{id}}`, t.item(id)));
+    fluidos.forEach((id) => t.check(`misiones/fluido/${{id}}`, t.fluid(id)));
+  }});
+}})();
+"""
+
+
+def generar(fuente: Path, ids: Path, pack: Path, salida: Path) -> None:
+    gestor = Ids(ids, pack)
+    capitulo, tabla, textos, objetos, fluidos = construir(json.loads(fuente.read_text(encoding="utf-8")), gestor)
+
+    def escribir(ruta: str, datos: bytes) -> None:
+        f = salida / ruta
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(datos)
+
+    escribir("overlay/config/ftbquests/quests/chapters/7.snbt", escribir_snbt(capitulo))
+    escribir("overlay/config/ftbquests/quests/reward_tables/chapter_7.snbt", escribir_snbt(tabla))
+    for idioma, archivo in (("en", "en_us"), ("es", "es_es")):
+        original = (pack / f"kubejs/assets/createastral/lang/{archivo}.json").read_bytes()
+        escribir(f"overlay/kubejs/assets/createastral/lang/{archivo}.json", insertar_textos(original, textos[idioma]))
+    escribir("dev/kubejs/server_scripts/astralplus_dev/95_misiones.js", autoprueba(objetos, fluidos).encode("utf-8"))
+    gestor.guardar()
+
+
+if __name__ == "__main__":
+    generar(REPO / "fuente/misiones_cap7.json", REPO / "fuente/ids_cap7.json", INSTANCIA, REPO)
+    print("misiones: capítulo 7 generado")
+    sys.exit(0)
