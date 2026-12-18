@@ -99,5 +99,44 @@ class TestRegistro(unittest.TestCase):
             self.assertTrue(any("textures/item/raw_calvar.png" in e for e in errores), errores)
             self.assertTrue(any("textures/block/veiled_stone.png" in e for e in errores), errores)
 
+class TestPortales(unittest.TestCase):
+    def _repo_portal(self, t, bloque, con_interaccion=True, faltan=()):
+        raiz, inst = Path(t) / "repo", Path(t) / "inst"
+        _repo(raiz, inst)
+        portal = {"block": bloque, "dim": "ad_astra:venus", "ignitionType": "ITEM",
+                  "ignitionSource": "createastral:astral_conduit", "returnDim": "ad_astra:mercury",
+                  "r": 217, "g": 194, "b": 122}
+        for k in faltan:
+            del portal[k]
+        d = raiz / "overlay/kubejs/data/astralportals/portals"
+        d.mkdir(parents=True)
+        (d / "venusportal.json").write_text(json.dumps(portal))
+        dp = inst / "kubejs/data/astralportals/portals"
+        dp.mkdir(parents=True)
+        (dp / "mercuryportal.json").write_text(json.dumps({"block": "createastral:mercurian_stone"}))
+        m = raiz / "overlay/kubejs/server_scripts/misc"
+        m.mkdir(parents=True)
+        (m / "interaction.js").write_text('const conduitBlocks = ["astralplus:veiled_stone"];\n' if con_interaccion else "const conduitBlocks = [];\n")
+        return raiz, inst
+
+    def test_portal_correcto(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(validar(*self._repo_portal(t, "astralplus:veiled_stone")), [])
+
+    def test_portal_bloque_repetido(self):
+        with tempfile.TemporaryDirectory() as t:
+            errores = validar(*self._repo_portal(t, "createastral:mercurian_stone"))
+            self.assertTrue(any("mercurian_stone" in e for e in errores), errores)
+
+    def test_portal_sin_campos(self):
+        with tempfile.TemporaryDirectory() as t:
+            errores = validar(*self._repo_portal(t, "astralplus:veiled_stone", faltan=("returnDim",)))
+            self.assertTrue(any("returnDim" in e for e in errores), errores)
+
+    def test_portal_sin_conduit(self):
+        with tempfile.TemporaryDirectory() as t:
+            errores = validar(*self._repo_portal(t, "astralplus:veiled_stone", con_interaccion=False))
+            self.assertTrue(any("interaction.js" in e for e in errores), errores)
+
 if __name__ == "__main__":
     unittest.main()

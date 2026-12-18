@@ -1,0 +1,10 @@
+{
+  "block": "astralplus:veiled_stone",
+  "dim": "ad_astra:venus",
+  "ignitionType": "ITEM",
+  "ignitionSource": "createastral:astral_conduit",
+  "returnDim": "ad_astra:mercury",
+  "r": 217,
+  "g": 194,
+  "b": 122
+}

@@ -103,8 +103,42 @@ def comprobar_sintaxis_js(raiz: Path, instancia: Path) -> list[str]:
     return [f"Sintaxis JS: {e}" for e in revisar_sintaxis_js(archivos)]
 
 
+CAMPOS_PORTAL = ("block", "dim", "ignitionType", "ignitionSource", "returnDim", "r", "g", "b")
+
+
+def comprobar_portales(raiz: Path, instancia: Path) -> list[str]:
+    """Los portales nuevos tienen todos los campos, un marco propio y el conduit se desgasta en él."""
+    errores = []
+    nuevos = sorted((raiz / "overlay/kubejs/data/astralportals/portals").glob("*.json"))
+    if not nuevos:
+        return errores
+    del_pack = {}
+    for f in sorted((instancia / "kubejs/data/astralportals/portals").glob("*.json")):
+        try:
+            del_pack[f.name] = json.loads(f.read_text(encoding="utf-8")).get("block")
+        except ValueError:
+            pass
+    interaccion = raiz / "overlay/kubejs/server_scripts/misc/interaction.js"
+    texto_interaccion = interaccion.read_text(encoding="utf-8") if interaccion.is_file() else ""
+    for f in nuevos:
+        try:
+            portal = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue  # ya lo informa comprobar_json
+        for campo in CAMPOS_PORTAL:
+            if campo not in portal:
+                errores.append(f"Portal {f.name}: falta el campo {campo}")
+        bloque = portal.get("block")
+        for otro, su_bloque in del_pack.items():
+            if otro != f.name and su_bloque == bloque:
+                errores.append(f"Portal {f.name}: el marco {bloque} ya lo usa {otro}")
+        if bloque and f'"{bloque}"' not in texto_interaccion:
+            errores.append(f"Portal {f.name}: {bloque} no está en conduitBlocks de interaction.js")
+    return errores
+
+
 COMPROBACIONES = [comprobar_json, comprobar_formato, comprobar_originales, comprobar_registro,
-                  comprobar_sintaxis_js]
+                  comprobar_sintaxis_js, comprobar_portales]
 
 
 def validar(raiz: Path, instancia: Path | None = None) -> list[str]:
