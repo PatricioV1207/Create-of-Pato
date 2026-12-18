@@ -28,5 +28,7 @@
   "custommachinery.astralplus.steam_turbine": "Turbina de vapor",
   "custommachinery.astralplus.steam_turbine.text": "Turbina de vapor",
   "custommachinery.astralplus.fusion_reactor": "Reactor de Fusión",
-  "custommachinery.astralplus.fusion_reactor.text": "Reactor de Fusión"
+  "custommachinery.astralplus.fusion_reactor.text": "Reactor de Fusión",
+  "custommachinery.astralplus.plasma_forge": "Forja de Plasma",
+  "custommachinery.astralplus.plasma_forge.text": "Forja de Plasma"
 }
