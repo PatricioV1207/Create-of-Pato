@@ -1,0 +1,99 @@
+{
+  "name": "custommachinery.astralplus.steam_boiler",
+  "appearance": {
+    "block": "astralgenerators:boiler_controller",
+    "running": {
+      "block": "astralgenerators:boiler_controller",
+      "lightlevel": 12
+    }
+  },
+  "gui": [
+    {
+      "type": "custommachinery:texture",
+      "texture": "custommachinery:textures/gui/base_background.png",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 50,
+      "y": 80
+    },
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 40
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 236,
+      "y": 5
+    },
+    {
+      "type": "custommachinery:text",
+      "text": "custommachinery.astralplus.steam_boiler.text",
+      "x": 7,
+      "y": 5
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "in_water",
+      "x": 30,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "in_fuel",
+      "x": 55,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "in_slot",
+      "x": 55,
+      "y": 55
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "out_steam",
+      "x": 120,
+      "y": 20
+    }
+  ],
+  "components": [
+    {
+      "type": "custommachinery:fluid",
+      "id": "in_water",
+      "capacity": 810000,
+      "maxInput": 81000,
+      "maxOutput": 0,
+      "filter": [
+        "minecraft:water"
+      ],
+      "whitelist": true
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "in_fuel",
+      "capacity": 810000,
+      "maxInput": 81000,
+      "maxOutput": 0,
+      "filter": [
+        "kubejs:hellfire"
+      ],
+      "whitelist": true
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "in_slot",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "out_steam",
+      "capacity": 810000,
+      "maxInput": 0,
+      "maxOutput": 81000
+    }
+  ]
+}

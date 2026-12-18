@@ -22,5 +22,11 @@
   "custommachinery.astralplus.atmospheric_condenser": "Atmospheric Condenser",
   "custommachinery.astralplus.atmospheric_condenser.text": "Atmospheric Condenser",
   "custommachinery.astralplus.atmospheric_fractionator": "Atmospheric Fractionator",
-  "custommachinery.astralplus.atmospheric_fractionator.text": "Atmospheric Fractionator"
+  "custommachinery.astralplus.atmospheric_fractionator.text": "Atmospheric Fractionator",
+  "custommachinery.astralplus.steam_boiler": "Steam Boiler",
+  "custommachinery.astralplus.steam_boiler.text": "Steam Boiler",
+  "custommachinery.astralplus.steam_turbine": "Steam Turbine",
+  "custommachinery.astralplus.steam_turbine.text": "Steam Turbine",
+  "custommachinery.astralplus.fusion_reactor": "Fusion Reactor",
+  "custommachinery.astralplus.fusion_reactor.text": "Fusion Reactor"
 }

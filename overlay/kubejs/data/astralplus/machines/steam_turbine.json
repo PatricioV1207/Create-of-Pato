@@ -1,0 +1,69 @@
+{
+  "name": "custommachinery.astralplus.steam_turbine",
+  "appearance": {
+    "block": "astralgenerators:steam_turbine_controller",
+    "running": {
+      "block": "astralgenerators:steam_turbine_controller",
+      "lightlevel": 8
+    }
+  },
+  "gui": [
+    {
+      "type": "custommachinery:texture",
+      "texture": "custommachinery:textures/gui/base_background.png",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 50,
+      "y": 80
+    },
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 40
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 236,
+      "y": 5
+    },
+    {
+      "type": "custommachinery:text",
+      "text": "custommachinery.astralplus.steam_turbine.text",
+      "x": 7,
+      "y": 5
+    },
+    {
+      "type": "custommachinery:energy",
+      "x": 10,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "in_steam",
+      "x": 40,
+      "y": 20
+    }
+  ],
+  "components": [
+    {
+      "type": "custommachinery:fluid",
+      "id": "in_steam",
+      "capacity": 810000,
+      "maxInput": 81000,
+      "maxOutput": 0,
+      "filter": [
+        "astralgenerators:steam"
+      ],
+      "whitelist": true
+    },
+    {
+      "type": "custommachinery:energy",
+      "capacity": 200000,
+      "maxInput": 0,
+      "maxOutput": 10000
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "name": "custommachinery.astralplus.fusion_reactor",
+  "appearance": {
+    "block": "astralgenerators:matrix_casing",
+    "running": {
+      "block": "astralgenerators:matrix_casing",
+      "lightlevel": 15
+    }
+  },
+  "gui": [
+    {
+      "type": "custommachinery:texture",
+      "texture": "custommachinery:textures/gui/base_background.png",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 50,
+      "y": 80
+    },
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 40
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 236,
+      "y": 5
+    },
+    {
+      "type": "custommachinery:text",
+      "text": "custommachinery.astralplus.fusion_reactor.text",
+      "x": 7,
+      "y": 5
+    },
+    {
+      "type": "custommachinery:energy",
+      "x": 10,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "in_deuterium",
+      "x": 30,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "in_tritium",
+      "x": 55,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "out_plasma",
+      "x": 120,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "out_helium3",
+      "x": 145,
+      "y": 20
+    }
+  ],
+  "components": [
+    {
+      "type": "custommachinery:fluid",
+      "id": "in_deuterium",
+      "capacity": 810000,
+      "maxInput": 81000,
+      "maxOutput": 0,
+      "filter": [
+        "techreborn:deuterium"
+      ],
+      "whitelist": true
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "in_tritium",
+      "capacity": 810000,
+      "maxInput": 81000,
+      "maxOutput": 0,
+      "filter": [
+        "techreborn:tritium"
+      ],
+      "whitelist": true
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "out_plasma",
+      "capacity": 810000,
+      "maxInput": 0,
+      "maxOutput": 81000
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "out_helium3",
+      "capacity": 810000,
+      "maxInput": 0,
+      "maxOutput": 81000
+    },
+    {
+      "type": "custommachinery:energy",
+      "capacity": 5000000,
+      "maxInput": 100000,
+      "maxOutput": 100000
+    }
+  ]
+}
