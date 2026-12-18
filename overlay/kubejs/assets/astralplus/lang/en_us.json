@@ -30,5 +30,8 @@
   "custommachinery.astralplus.fusion_reactor": "Fusion Reactor",
   "custommachinery.astralplus.fusion_reactor.text": "Fusion Reactor",
   "custommachinery.astralplus.plasma_forge": "Plasma Forge",
-  "custommachinery.astralplus.plasma_forge.text": "Plasma Forge"
+  "custommachinery.astralplus.plasma_forge.text": "Plasma Forge",
+  "message.astralplus.altar_fuera_de_venus": "The altar stays cold. It only answers under the skies of Venus.",
+  "message.astralplus.altar_ocupado": "A guardian is already awake nearby.",
+  "entity.astralplus.guardian": "Shimmer Blaze Guardian"
 }
