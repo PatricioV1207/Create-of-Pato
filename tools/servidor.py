@@ -56,7 +56,7 @@ def _rutas():
 
 
 def _jar_servidor(servidor: Path) -> Path:
-    for nombre in ("fabric-server-launch.jar", "fabric-server-launcher.jar"):
+    for nombre in ("fabric-server-launch.jar", "fabric-server-launcher.jar", "server.jar"):
         if (servidor / nombre).is_file():
             return servidor / nombre
     candidatos = sorted(servidor.glob("*fabric*server*.jar"))

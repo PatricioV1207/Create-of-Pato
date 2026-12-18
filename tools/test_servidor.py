@@ -34,5 +34,15 @@ class TestServidor(unittest.TestCase):
         self.assertEqual(p[12:], b"reload\x00\x00")
 
 
+class TestJarServidor(unittest.TestCase):
+    def test_jar_servidor_acepta_server_jar(self):
+        import tempfile
+        from pathlib import Path
+        from servidor import _jar_servidor
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "server.jar").write_bytes(b"")
+            self.assertEqual(_jar_servidor(Path(t)).name, "server.jar")
+
+
 if __name__ == "__main__":
     unittest.main()
