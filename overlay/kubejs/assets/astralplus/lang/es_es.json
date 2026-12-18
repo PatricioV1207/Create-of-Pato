@@ -1,0 +1,22 @@
+{
+  "item.astralplus.raw_calvar": "Calvar en bruto",
+  "item.astralplus.calvar_pin": "Pin de Calvar",
+  "item.astralplus.calvar_processor": "Procesador de Calvar",
+  "item.astralplus.incomplete_calvar_processor": "Procesador sin terminar",
+  "item.astralplus.acid_catalyst": "Catalizador Ácido",
+  "item.astralplus.helium3_cell": "Celda de Helio-3",
+  "item.astralplus.igneous_offering": "Ofrenda Ígnea",
+  "item.astralplus.shimmer_blaze_core": "Núcleo de Shimmer Blaze",
+  "item.astralplus.hyperbaric_ingot": "Lingote Hiperbárico",
+  "item.astralplus.plasma_thruster": "Propulsor de Plasma",
+  "item.astralplus.jump_core": "Núcleo de Salto",
+  "item.astralplus.incomplete_veiled_stone": "Piedra Velada sin terminar",
+  "item.astralplus.incomplete_plasma_thruster": "Propulsor sin terminar",
+  "block.astralplus.veiled_stone": "Piedra Velada",
+  "block.astralplus.venus_calvar_ore": "Mena de Calvar",
+  "block.astralplus.shimmer_altar": "Altar de Shimmer",
+  "fluid.kubejs.molten_calvar": "Calvar fundido",
+  "item.kubejs.molten_calvar_bucket": "Cubo de Calvar fundido",
+  "fluid.kubejs.venusian_atmosphere": "Atmósfera venusiana",
+  "item.kubejs.venusian_atmosphere_bucket": "Cubo de atmósfera venusiana"
+}

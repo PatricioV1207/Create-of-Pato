@@ -1,6 +1,8 @@
 """Revisión de los archivos del overlay sin abrir el juego. Sale con 0 si todo está bien."""
 import hashlib
 import json
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -44,7 +46,65 @@ def comprobar_originales(raiz: Path, instancia: Path) -> list[str]:
     return errores
 
 
-COMPROBACIONES = [comprobar_json, comprobar_formato, comprobar_originales]
+def comprobar_registro(raiz: Path, instancia: Path) -> list[str]:
+    """Cada objeto o bloque astralplus registrado tiene nombre en en_us y es_es, y textura."""
+    errores = []
+    reg = raiz / "overlay/kubejs/startup_scripts/registry/astralplus"
+    assets = raiz / "overlay/kubejs/assets/astralplus"
+    idiomas = {}
+    for idioma in ("en_us", "es_es"):
+        f = assets / "lang" / f"{idioma}.json"
+        try:
+            idiomas[idioma] = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+        except ValueError:
+            idiomas[idioma] = {}
+    for script in sorted(reg.glob("*.js")) if reg.is_dir() else []:
+        tipo = "block" if script.stem.startswith("block") else "item"
+        for nombre in re.findall(r'create\(\s*"astralplus:([a-z0-9_]+)"', script.read_text(encoding="utf-8")):
+            clave = f"{tipo}.astralplus.{nombre}"
+            for idioma, claves in idiomas.items():
+                if clave not in claves:
+                    errores.append(f"Falta el nombre {clave} en {idioma}.json")
+            textura = f"textures/{tipo}/{nombre}.png"
+            if not (assets / textura).is_file():
+                errores.append(f"Falta la textura assets/astralplus/{textura}")
+    return errores
+
+
+def _rhino() -> Path | None:
+    from rutas import INSTANCIA
+    jars = sorted((INSTANCIA / "mods").glob("rhino-*.jar"))
+    return jars[0] if jars else None
+
+
+def rhino_disponible() -> bool:
+    from rutas import JAVA17
+    return Path(JAVA17).is_file() and _rhino() is not None
+
+
+def revisar_sintaxis_js(archivos: list[Path]) -> list[str]:
+    """Analiza cada script con el Rhino del pack (sin ejecutarlo). Devuelve las líneas de error."""
+    from rutas import JAVA17
+    if not archivos:
+        return []
+    java = Path(__file__).with_name("RevisarJs.java")
+    r = subprocess.run([JAVA17, "-cp", str(_rhino()), str(java)] + [str(a) for a in archivos],
+                       capture_output=True, text=True)
+    errores = [l for l in r.stdout.splitlines() if l.startswith("ERROR")]
+    if r.returncode != 0 and not errores:
+        errores.append("RevisarJs falló: " + (r.stderr.strip().splitlines() or ["sin salida"])[-1])
+    return errores
+
+
+def comprobar_sintaxis_js(raiz: Path, instancia: Path) -> list[str]:
+    if not rhino_disponible():
+        return []
+    archivos = sorted((raiz / "overlay").rglob("*.js")) + sorted((raiz / "dev").rglob("*.js"))
+    return [f"Sintaxis JS: {e}" for e in revisar_sintaxis_js(archivos)]
+
+
+COMPROBACIONES = [comprobar_json, comprobar_formato, comprobar_originales, comprobar_registro,
+                  comprobar_sintaxis_js]
 
 
 def validar(raiz: Path, instancia: Path | None = None) -> list[str]:
