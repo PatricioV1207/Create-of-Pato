@@ -19,6 +19,20 @@
     fluid: (id) => Fluid.exists(id),
     block: (id) => !Block.getBlock(id).equals(Block.getBlock("minecraft:air")),
     recipe: (id) => estado.servidor.minecraftServer.getRecipeManager().byKey(id).isPresent(),
+    // Cuántas recetas de un tipo (p. ej. "create:crushing") aceptan ese objeto como ingrediente.
+    contarRecetas: (tipo, itemId) => {
+      const $Registry = java("net.minecraft.core.Registry");
+      const pila = Item.of(itemId).itemStack;
+      let n = 0;
+      estado.servidor.minecraftServer
+        .getRecipeManager()
+        .getRecipes()
+        .forEach((receta) => {
+          if (String($Registry.RECIPE_TYPE.getKey(receta.getType())) != tipo) return;
+          if (receta.getIngredients().stream().anyMatch((ing) => ing.test(pila))) n++;
+        });
+      return n;
+    },
     level: (dim) => {
       try {
         const nivel = estado.servidor.getLevel(dim);
