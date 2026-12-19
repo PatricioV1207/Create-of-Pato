@@ -49,9 +49,13 @@
     },
     level: level,
     // El mismo mundo envuelto por KubeJS (LevelJS), como lo reciben los scripts del capítulo.
+    // Sale de la lista que KubeJS llena al arrancar (wrapMinecraftLevel está oculto para los scripts).
     levelJS: (dim) => {
-      const nivel = level(dim);
-      return nivel ? estado.servidor.wrapMinecraftLevel(nivel) : null;
+      let hallado = null;
+      estado.servidor.getAllLevels().forEach((nivel) => {
+        if (String(nivel.getDimension()) == dim) hallado = nivel;
+      });
+      return hallado;
     },
   };
 

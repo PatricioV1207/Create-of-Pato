@@ -44,8 +44,8 @@
     t.check("viejo_mundo/dimension_orbita", t.level("astralplus:old_world_orbit") !== null);
 
     if (venus) {
-      const n = contarMena(venus);
-      t.check("calvar/mena_50_en_16_chunks", n >= 50, `menas=${n}`);
+      let menas = contarMena(venus);
+      t.check("calvar/mena_50_en_16_chunks", menas >= 50, `menas=${menas}`);
     }
   });
 })();

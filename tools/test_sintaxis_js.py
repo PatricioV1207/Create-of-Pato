@@ -16,6 +16,36 @@ class TestSintaxisJs(unittest.TestCase):
             self.assertEqual(len(errores), 1, errores)
             self.assertIn("roto.js", errores[0])
 
+    def _errores(self, texto):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "s.js"
+            f.write_text(texto, encoding="utf-8")
+            return revisar_sintaxis_js([f])
+
+    # El Rhino de KubeJS 1802 lanza "redeclaration of var" con un const dentro de un bloque
+    # cuando la función crea otra función, o cuando el bloque está al nivel principal del script.
+    def test_const_en_bloque_con_funcion_interna(self):
+        errores = self._errores("(() => {\n  const f = [1].map((x) => x);\n  if (f) {\n    const n = 1;\n  }\n})();\n")
+        self.assertEqual(len(errores), 1, errores)
+        self.assertIn("s.js:4", errores[0])
+        self.assertIn("const", errores[0])
+
+    def test_const_en_bloque_al_nivel_del_script(self):
+        errores = self._errores("if (true) {\n  const n = 1;\n}\n")
+        self.assertEqual(len(errores), 1, errores)
+        self.assertIn("s.js:2", errores[0])
+
+    def test_const_en_bloque_sin_funcion_interna(self):
+        self.assertEqual(self._errores("(() => {\n  if (true) {\n    const n = 1;\n  }\n})();\n"), [])
+
+    def test_let_en_bloque_y_const_arriba(self):
+        texto = "(() => {\n  const f = () => 1;\n  if (f) {\n    let n = 1;\n  }\n})();\n"
+        self.assertEqual(self._errores(texto), [])
+
+    def test_const_en_bloque_de_una_flecha_interna_sin_funciones(self):
+        texto = "(() => {\n  const f = () => 1;\n  [1].forEach((x) => {\n    if (x) {\n      const n = x;\n    }\n  });\n})();\n"
+        self.assertEqual(self._errores(texto), [])
+
     def test_scripts_del_pack_son_validos(self):
         scripts = sorted((INSTANCIA / "kubejs/startup_scripts/registry").rglob("*.js"))
         self.assertGreater(len(scripts), 5)
