@@ -11,8 +11,8 @@ Los IDs de FTB Quests (16 cifras hexadecimales) se guardan en fuente/ids_cap7.js
 Una clave que ya tiene ID lo conserva siempre: reordenar misiones no cambia ningún ID.
 
 Formato de la fuente: {"capitulo": {...}, "tabla_botin": {...}, "misiones": [misión, ...]}. Cada misión:
-  clave, etapa (1-12), forma, icono, depende_de (claves, o ENTRADA_DEP), tareas, recompensas,
-  tamano (opcional), fragil (opcional), y_fija / x_extra (opcionales, para colocarla a mano),
+  clave, etapa (1-12), x, y (posición en el mapa, colocada a mano), forma, icono,
+  depende_de (claves, o ENTRADA_DEP), tareas, recompensas, tamano (opcional), fragil (opcional),
   textos.en / textos.es con title, subtitle y description (lista de párrafos).
 Tareas: {"item", "cantidad"?} · {"maquina"} · {"fluido", "cubo", "nombre", "cantidad"?} · {"alguno": [...], "nombre"}
         · {"dimension"} · {"bioma", "icono"} · {"estructura", "icono"} · {"matar", "cantidad", "icono"}
@@ -30,8 +30,6 @@ from rutas import INSTANCIA, REPO
 ENTRADA_DEP = "0938969824F4D4CB"  # misión final del capítulo 6 (la Astral Singularity)
 ORDEN_CAPITULO = 8
 ORDEN_TABLA = 7
-SEPARACION_X = 3.0
-SEPARACION_Y = 1.75
 CAP = "ftbquests.chapter.7"
 TABLA_TITULO = "ftbquests.reward_tables.chapter_7.title"
 
@@ -210,23 +208,6 @@ def _icono(icono):
     return icono
 
 
-def _posiciones(misiones: list) -> list[tuple[float, float]]:
-    por_etapa: dict[int, list[int]] = {}
-    for i, q in enumerate(misiones):
-        if "y_fija" not in q:
-            por_etapa.setdefault(q["etapa"], []).append(i)
-    pos = []
-    for i, q in enumerate(misiones):
-        x = (q["etapa"] - 1) * SEPARACION_X + q.get("x_extra", 0.0)
-        if "y_fija" in q:
-            y = q["y_fija"]
-        else:
-            grupo = por_etapa[q["etapa"]]
-            y = (grupo.index(i) - (len(grupo) - 1) / 2) * SEPARACION_Y
-        pos.append((x, y))
-    return pos
-
-
 def construir(fuente: dict, ids: Ids) -> tuple[dict, dict, dict[str, dict[str, str]], list[str], list[str]]:
     """Devuelve (capítulo, tabla, textos por idioma, objetos usados, fluidos usados)."""
     misiones = fuente["misiones"]
@@ -243,7 +224,10 @@ def construir(fuente: dict, ids: Ids) -> tuple[dict, dict, dict[str, dict[str, s
         textos[idioma][TABLA_TITULO] = fuente["tabla_botin"]["titulo"][idioma]
 
     quests = []
-    for n, (q, (x, y)) in enumerate(zip(misiones, _posiciones(misiones))):
+    for n, q in enumerate(misiones):
+        if not isinstance(q.get("x"), (int, float)) or not isinstance(q.get("y"), (int, float)):
+            raise ValueError(f"{q['clave']}: falta su posición (x, y)")
+        x, y = q["x"], q["y"]
         base = f"{CAP}.quests{n}"
         en, es = q["textos"]["en"], q["textos"]["es"]
         if len(en["description"]) != len(es["description"]):

@@ -1,4 +1,5 @@
 import json
+import math
 import re
 import shutil
 import tempfile
@@ -24,6 +25,23 @@ def _generar(t: Path, fuente: Path = FUENTE) -> tuple[Path, Path]:
     shutil.copy(IDS, ids)
     generar(fuente, ids, INSTANCIA, salida)
     return salida, ids
+
+
+def _num(v) -> float:
+    return float(str(v).rstrip("dfL"))
+
+
+def _se_cortan(a, b, c, d) -> bool:
+    if len({a, b, c, d}) < 4:
+        return False
+    o = lambda p, q, r: (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    return o(a, b, c) * o(a, b, d) < 0 and o(c, d, a) * o(c, d, b) < 0
+
+
+def _distancia_a_segmento(p, a, b) -> float:
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)))
+    return math.dist(p, (a[0] + t * dx, a[1] + t * dy))
 
 
 def _misiones(salida: Path) -> list:
@@ -86,7 +104,7 @@ class TestMisiones(unittest.TestCase):
             self.assertEqual(cap["order_index"], "8")
             self.assertEqual(cap["filename"], "7")
             qs = cap["quests"]
-            self.assertEqual(len(qs), 77)
+            self.assertEqual(len(qs), 57)
             todos = {q["id"] for q in qs}
             for q in qs:
                 for d in q.get("dependencies", []):
@@ -105,13 +123,43 @@ class TestMisiones(unittest.TestCase):
             salida, _ = _generar(Path(t))
             usadas = set(re.findall(r"\{(ftbquests\.[a-z0-9_.]+)\}", (salida / CAPITULO).read_text(encoding="utf-8")))
             usadas |= set(re.findall(r"\{(ftbquests\.[a-z0-9_.]+)\}", (salida / TABLA).read_text(encoding="utf-8")))
-            self.assertGreater(len(usadas), 77 * 3)
+            self.assertGreater(len(usadas), 57 * 3)
             for idioma in ("en_us", "es_es"):
                 datos = (salida / f"{LANG}/{idioma}.json").read_bytes()
                 self.assertNotIn(b"\n", datos.replace(b"\r\n", b""), f"{idioma} debe usar CRLF")
                 lang = _lang(salida, idioma)
                 for k in usadas:
                     self.assertTrue(lang.get(k, "").strip(), f"{idioma}: falta {k}")
+
+    def test_posiciones_de_la_fuente(self):
+        fuente = json.loads(FUENTE.read_text(encoding="utf-8"))["misiones"]
+        ids = json.loads(IDS.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as t:
+            salida, _ = _generar(Path(t))
+            por_id = {q["id"]: q for q in _misiones(salida)}
+            for q in fuente:
+                hecha = por_id[ids[q["clave"]]]
+                self.assertEqual((_num(hecha["x"]), _num(hecha["y"])), (q["x"], q["y"]), q["clave"])
+
+    def test_mapa_ordenado(self):
+        """Como en los capítulos originales: sin cruces, sin líneas sobre otras misiones, sin misiones encimadas."""
+        with tempfile.TemporaryDirectory() as t:
+            salida, _ = _generar(Path(t))
+            qs = _misiones(salida)
+        centro = {q["id"]: (_num(q["x"]), _num(q["y"])) for q in qs}
+        radio = {q["id"]: _num(q.get("size", "1.0d")) / 2 for q in qs}
+        nombre = {q["id"]: q["title"] for q in qs}
+        lineas = [(d, q["id"]) for q in qs for d in q.get("dependencies", []) if d in centro]
+        cruces = [(nombre[a], nombre[b], nombre[c], nombre[d]) for i, (a, b) in enumerate(lineas)
+                  for (c, d) in lineas[i + 1:] if _se_cortan(centro[a], centro[b], centro[c], centro[d])]
+        self.assertEqual(cruces, [])
+        encima = [(nombre[a], nombre[b], nombre[k]) for a, b in lineas for k in centro if k not in (a, b)
+                  and _distancia_a_segmento(centro[k], centro[a], centro[b]) < radio[k] + 0.15]
+        self.assertEqual(encima, [])
+        ids_ = list(centro)
+        encimadas = [(nombre[a], nombre[b]) for i, a in enumerate(ids_) for b in ids_[i + 1:]
+                     if math.dist(centro[a], centro[b]) < radio[a] + radio[b] + 0.3]
+        self.assertEqual(encimadas, [])
 
     def test_biomas(self):
         with tempfile.TemporaryDirectory() as t:
