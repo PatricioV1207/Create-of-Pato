@@ -11,4 +11,11 @@
     t.check("banco/receta_inexistente", t.recipe("astralplus:no_existe") === false);
     t.check("banco/nivel_venus", t.level("ad_astra:venus") !== null);
   });
+  // Un bloque que pide repetirse: debe correr 3 veces, con intento 0, 1 y 2
+  let vistos = [];
+  t.alCargar((servidor, intento) => {
+    vistos.push(intento);
+    if (intento < 2) return t.OTRA_VEZ;
+    t.check("banco/repetir", vistos.join(",") == "0,1,2", vistos.join(","));
+  });
 })();

@@ -5,10 +5,15 @@
 // tapa el error real y corta todo sin avisar. En su lugar, cada bloque de comprobaciones corre en su propio
 // tick: si un bloque falla, KubeJS escribe el error con su línea, el bloque cuenta como FAIL y el siguiente
 // tick sigue con el resto.
+//
+// Un bloque recibe (servidor, intento). Si devuelve t.OTRA_VEZ, se repite en el tick siguiente con
+// intento + 1 (sirve para esperar a que cargue un trozo de mundo), hasta MAX_INTENTOS.
 (function harness() {
   const MARCA = "[ASTRALPLUS-TEST]";
+  const OTRA_VEZ = "__astralplus_otra_vez__";
+  const MAX_INTENTOS = 200;
   const pendientes = [];
-  const estado = { pass: 0, fail: 0, siguiente: 0, enCurso: null, servidor: null };
+  const estado = { pass: 0, fail: 0, siguiente: 0, intento: 0, enCurso: null, servidor: null };
 
   function check(nombre, ok, detalle) {
     if (ok) estado.pass++;
@@ -26,6 +31,7 @@
   }
 
   global.apTest = {
+    OTRA_VEZ: OTRA_VEZ,
     estado: estado,
     check: check,
     alCargar: (fn) => pendientes.push(fn),
@@ -63,13 +69,20 @@
     if (estado.enCurso !== null) {
       check(`bloque_cortado/${estado.enCurso}`, false, "(el error de KubeJS está justo encima)");
       estado.enCurso = null;
+      estado.siguiente++;
+      estado.intento = 0;
     }
     if (estado.siguiente >= pendientes.length) return;
     estado.servidor = event.server;
-    const n = estado.siguiente;
-    estado.siguiente++;
-    estado.enCurso = n;
-    pendientes[n](event.server);
+    estado.enCurso = estado.siguiente;
+    let resultado = pendientes[estado.siguiente](event.server, estado.intento);
     estado.enCurso = null;
+    if (resultado === OTRA_VEZ && estado.intento + 1 < MAX_INTENTOS) {
+      estado.intento++;
+      return;
+    }
+    if (resultado === OTRA_VEZ) check(`espera_agotada/${estado.siguiente}`, false, `(${MAX_INTENTOS} ticks)`);
+    estado.siguiente++;
+    estado.intento = 0;
   });
 })();

@@ -1,25 +1,51 @@
 // Create: Astral Plus — capítulo 7 — autoprueba de la tarea 8: ritual y jefe
+//
+// El trozo de Venus se fija con forceload y se espera a que esté activo: en un trozo cargado sin
+// jugador cerca, el jefe se crea pero no entra en la lista de entidades (visto el 2026-12-18).
 (function jefeCheck() {
   const t = global.apTest;
-  t.alCargar(() => {
-    t.check("jefe/receta/crafting/igneous_offering", t.recipe("astralplus:crafting/igneous_offering"));
-    t.check("jefe/receta/crafting/shimmer_altar", t.recipe("astralplus:crafting/shimmer_altar"));
+  const VENUS = "ad_astra:venus";
+  const X = 0.5;
+  const Y = 200;
+  const Z = 0.5;
 
+  function jefesCerca(level) {
+    let lista = [];
+    level.getEntities().forEach((e) => {
+      if (e.getTags().contains("astralplus_boss") && e.getDistance(X, Y, Z) < 16) lista.push(e);
+    });
+    return lista;
+  }
+
+  t.alCargar((servidor, intento) => {
     const ritual = global.astralplusRitual;
-    t.check("jefe/invocar_definido", !!ritual && typeof ritual.invocar === "function");
-    const level = t.levelJS("ad_astra:venus");
-    t.check("jefe/venus_cargado", level != null);
-    if (!ritual || level == null) return;
+    const level = t.levelJS(VENUS);
+    if (intento == 0) {
+      t.check("jefe/receta/crafting/igneous_offering", t.recipe("astralplus:crafting/igneous_offering"));
+      t.check("jefe/receta/crafting/shimmer_altar", t.recipe("astralplus:crafting/shimmer_altar"));
+      t.check("jefe/invocar_definido", !!ritual && typeof ritual.invocar === "function");
+      t.check("jefe/venus_cargado", level != null);
+      if (!ritual || level == null) return;
+      servidor.runCommandSilent(`execute in ${VENUS} run forceload add 0 0`);
+      return t.OTRA_VEZ;
+    }
 
-    // Carga el chunk (0, 0) de Venus para que el jefe aparezca en un sitio activo
-    level.minecraftLevel.getChunk(0, 0);
-    const jefe = ritual.invocar(level, 0.5, 200, 0.5);
-    t.check("jefe/aparece", jefe != null);
-    if (jefe == null) return;
-    t.check("jefe/tipo", String(jefe.type) == "astraladditions:shimmer_blaze", jefe.type);
-    t.check("jefe/vida_300", jefe.getMaxHealth() == 300 && jefe.getHealth() == 300, `${jefe.getHealth()}/${jefe.getMaxHealth()}`);
-    t.check("jefe/etiqueta", jefe.getTags().contains("astralplus_boss"));
-    // Lo quita sin matarlo, para que no suelte el núcleo
-    jefe.minecraftEntity.discard();
+    // Espera a que el trozo (0, 0) tenga sus entidades activas
+    const $BlockPos = java("net.minecraft.core.BlockPos");
+    if (!level.minecraftLevel.isPositionEntityTicking(new $BlockPos(0, Y, 0))) return t.OTRA_VEZ;
+
+    // Quita jefes de vueltas anteriores (sin matarlos, para que no suelten el núcleo)
+    jefesCerca(level).forEach((e) => e.minecraftEntity.discard());
+
+    const jefe = ritual.invocar(level, X, Y, Z);
+    t.check("jefe/aparece", jefe != null, `tras ${intento} ticks de espera`);
+    if (jefe != null) {
+      t.check("jefe/tipo", String(jefe.type) == "astraladditions:shimmer_blaze", jefe.type);
+      t.check("jefe/vida_300", jefe.getMaxHealth() == 300 && jefe.getHealth() == 300, `${jefe.getHealth()}/${jefe.getMaxHealth()}`);
+      t.check("jefe/etiqueta", jefe.getTags().contains("astralplus_boss"));
+      t.check("jefe/uno_solo", jefesCerca(level).length == 1, `jefes=${jefesCerca(level).length}`);
+      jefe.minecraftEntity.discard();
+    }
+    servidor.runCommandSilent(`execute in ${VENUS} run forceload remove 0 0`);
   });
 })();
