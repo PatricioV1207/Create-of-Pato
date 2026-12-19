@@ -1,0 +1,3 @@
+# Que git no cambie los saltos de línea al pasar el proyecto a Windows:
+# las pruebas comparan archivos byte a byte y el juego recibe copias exactas.
+* -text

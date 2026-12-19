@@ -172,12 +172,12 @@ TEXTURAS = [
 
 
 def _leer_fuente(fuente: tuple, ruta_interna: str) -> bytes:
-    from rutas import INSTANCIA
+    from rutas import INSTANCIA, MINECRAFT_JAR
     origen = fuente[0]
     if origen == "pack":
         return (INSTANCIA / ruta_interna).read_bytes()
     if origen == "minecraft":
-        jar = Path("/Users/patricio/Documents/curseforge/minecraft/Install/versions/1.18.2/1.18.2.jar")
+        jar = MINECRAFT_JAR
     else:
         jar = next(p for p in sorted((INSTANCIA / "mods").glob("*.jar")) if p.name.startswith(origen))
     with zipfile.ZipFile(jar) as z:

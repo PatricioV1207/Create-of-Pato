@@ -33,6 +33,15 @@ class TestInstalarMd(unittest.TestCase):
         originales = json.loads((REPO / "tools/originales.json").read_text(encoding="utf-8"))
         self.assertEqual(sorted(self.sustituidos), sorted(originales))
 
+    def test_numero_de_misiones(self):
+        misiones = json.loads((REPO / "fuente/misiones_cap7.json").read_text(encoding="utf-8"))["misiones"]
+        self.assertIn(f"{len(misiones)} misiones nuevas", self.texto)
+
+    def test_pasos_para_windows(self):
+        """Patricio prueba en un PC con Windows: debe poder instalarlo sin Python ni rutas de Mac."""
+        self.assertIn("Windows", self.texto)
+        self.assertIn("Abrir carpeta", self.texto.split("## 2.")[0])
+
     def test_no_sobra_ninguna_entrada(self):
         for e in self.nuevos + self.sustituidos:
             self.assertTrue(any(self._cubierto(a, [e]) for a in self.archivos), e)

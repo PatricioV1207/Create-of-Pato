@@ -8,7 +8,7 @@ Qué trae:
 - El metal **Calvar**, su mena en Venus y todas sus recetas.
 - Máquinas nuevas: Condensador y Fraccionador Atmosférico, Caldera y Turbina de vapor, Reactor de Fusión y Forja de Plasma.
 - Un jefe, el **Guardián Shimmer Blaze**, que se invoca con un ritual en un altar.
-- 77 misiones nuevas en inglés y en español, y una caja de botín.
+- 57 misiones nuevas en inglés y en español, y una caja de botín.
 
 > **Importante:** el servidor y **todos** los jugadores tienen que tener el mismo paquete instalado. Si no, el juego no deja entrar al servidor, porque los objetos nuevos no coinciden.
 
@@ -22,15 +22,21 @@ Así lo ves tú sin arriesgar nada del servidor de tus amigos.
 
 1. **Haz una copia de tu perfil en CurseForge.** En la app de CurseForge, abre el menú «⋯» del perfil *Create: Astral* y elige **«Copiar perfil»**. Llámala `Create Astral PRUEBAS`.
    - No uses tu perfil normal: después no podrías entrar al servidor de tus amigos hasta que ellos también lo instalen.
-2. **Instala el capítulo en la copia.** Desde la carpeta del proyecto, en una terminal:
+2. **Instala el capítulo en la copia.** Hay dos formas; elige una.
+   - **Solo con el zip (Windows o Mac, sin instalar nada más).** En CurseForge, menú «⋯» de la copia → **«Abrir carpeta»**. Descomprime ahí `create-astral-plus-cap7-<versión>.zip` y acepta reemplazar los archivos.
+     - En **Windows**: clic derecho en el zip → **«Extraer todo…»** → «Examinar…» y elige la carpeta que abrió CurseForge (no la que propone Windows). Si pregunta, elige **«Reemplazar los archivos en el destino»**.
+     - Comprueba que las carpetas `kubejs` y `config` del zip quedaron **directamente** dentro de la carpeta del perfil, junto a `mods`, y no dentro de una subcarpeta con el nombre del zip.
+   - **Con las herramientas del proyecto (añade la autoprueba).** Hace falta Python 3. Desde la carpeta del proyecto, en una terminal:
 
-   ```bash
-   python3 tools/instalar.py --destino "/Users/patricio/Documents/curseforge/minecraft/Instances/Create Astral PRUEBAS" --dev
-   ```
+     ```bash
+     python3 tools/instalar.py --destino "<carpeta de la copia>" --dev
+     ```
 
-   La opción `--dev` añade además una **autoprueba**: unos scripts que, al abrir el mundo, comprueban solos que existen todos los objetos, recetas y misiones nuevas.
+     - En **Windows** el comando empieza por `py` en vez de `python3`, y la carpeta suele ser `C:\Users\<tu usuario>\curseforge\minecraft\Instances\Create Astral PRUEBAS`.
+     - En **Mac** suele ser `/Users/<tu usuario>/Documents/curseforge/minecraft/Instances/Create Astral PRUEBAS`.
+     - La opción `--dev` añade una **autoprueba**: unos scripts que, al abrir el mundo, comprueban solos que existen todos los objetos, recetas y misiones nuevas.
 3. **Abre la copia y crea un mundo nuevo** en creativo, con trucos activados.
-4. Al entrar, la autoprueba escribe en el registro `logs/kubejs/server.txt` una línea `RESUMEN pass=… fail=…`. Para leerla sin buscar el archivo:
+4. Si instalaste con `--dev`, al entrar la autoprueba escribe en el registro `logs/kubejs/server.txt` una línea `RESUMEN pass=… fail=…`. Para leerla sin buscar el archivo:
 
    ```bash
    python3 tools/revisar_partida.py
@@ -76,7 +82,7 @@ Hazlo con calma y en este orden.
 Cada amigo hace lo mismo en **su** perfil de CurseForge:
 
 1. En CurseForge, menú «⋯» del perfil → **«Abrir carpeta»**.
-2. Descomprime el mismo zip encima de esa carpeta, aceptando reemplazar.
+2. Descomprime el mismo zip encima de esa carpeta, aceptando reemplazar. En Windows, sigue la nota del apartado 1, paso 2.
 3. Abre el juego y entra al servidor.
 
 ## 4. Cómo deshacerlo

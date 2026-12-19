@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -79,7 +80,7 @@ def _rhino() -> Path | None:
 
 def rhino_disponible() -> bool:
     from rutas import JAVA17
-    return Path(JAVA17).is_file() and _rhino() is not None
+    return shutil.which(JAVA17) is not None and _rhino() is not None   # vale una ruta completa o solo «java»
 
 
 def revisar_sintaxis_js(archivos: list[Path]) -> list[str]:
