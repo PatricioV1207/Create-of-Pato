@@ -44,12 +44,15 @@ Así lo ves tú sin arriesgar nada del servidor de tus amigos.
 
    Si dice `fail=0`, todo lo que se puede comprobar automáticamente está bien.
 5. Escribe `/reload` en el chat (recarga los scripts sin cerrar el juego) y vuelve a ejecutar `revisar_partida.py`. Debe seguir en `fail=0`.
-6. **Mira el menú del cohete.** Con un cohete de nivel 4, Venus **no** debe aparecer como destino. Míralo al entrar y otra vez después de `/reload`.
-7. Para ver el capítulo en el libro de misiones sin jugar los 6 anteriores, usa el modo edición de FTB Quests o completa la misión final del capítulo 6 con el comando:
+6. **Mira el menú del cohete.** Con un cohete de nivel 4, Venus **no** debe aparecer como destino. Míralo al entrar y otra vez después de `/reload`. No hace falta construir el cohete: `/planetgui @s 4` abre el mismo menú, como si fueras en uno de nivel 4. En «Dimension» deben salir Earth, Mars y Mercury, sin Venus. Ciérralo con Esc y no pulses los botones de viajar, porque te llevarían allí.
+7. Para ver el capítulo en el libro de misiones sin jugar los 6 anteriores, usa el modo edición de FTB Quests o escribe estos dos comandos:
 
    ```
+   /ftbquests change_progress @s complete 69669C2A3E16E328
    /ftbquests change_progress @s complete 0938969824F4D4CB
    ```
+
+   El segundo completa la misión final del capítulo 6, la que abre el capítulo 7. El primero hace falta porque FTB Quests solo muestra un capítulo si se ve alguna misión que lleve hasta él, y la cadena empieza en «Un cohete para romper la barrera entre realidades» (capítulo «5) Subatómico»). Con solo el segundo comando, el capítulo 7 sigue oculto (visto en la partida de prueba del 19-12-2026).
 
 8. **Si puedes, prueba también con una copia del mundo del servidor.** Pide a quien lleve el servidor la carpeta del mundo, cópiala dentro de `saves/` de la copia del perfil y ábrela en solitario. Así se ve cómo queda un mundo que ya existía antes del capítulo 7.
 

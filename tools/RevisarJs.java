@@ -4,12 +4,17 @@
 // Además de la sintaxis, busca un fallo de este Rhino (visto en la partida de prueba del 2026-12-18):
 // un const dentro de un bloque (if, else, for o { }) lanza «redeclaration of var» al ejecutarse si la
 // función que lo contiene crea otra función, o si el bloque está al nivel principal del script.
+//
+// Y otro, sin ningún mensaje (visto en la partida de prueba del 2026-12-19): un const dentro del cuerpo de
+// un bucle (for, while, do) se queda con el valor de la primera vuelta. `for (const x of lista)` sí va bien,
+// y un const dentro de una función llamada en cada vuelta también.
 import dev.latvian.mods.rhino.CompilerEnvirons;
 import dev.latvian.mods.rhino.EvaluatorException;
 import dev.latvian.mods.rhino.Parser;
 import dev.latvian.mods.rhino.ast.AstNode;
 import dev.latvian.mods.rhino.ast.AstRoot;
 import dev.latvian.mods.rhino.ast.FunctionNode;
+import dev.latvian.mods.rhino.ast.Loop;
 import dev.latvian.mods.rhino.ast.VariableDeclaration;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -40,7 +45,14 @@ public class RevisarJs {
                 System.out.println("ERROR " + nombre + ": " + e);
                 continue;
             }
+            List<Integer> enBucle = constEnBucle(raiz);
+            for (int linea : enBucle) {
+                errores++;
+                System.out.println("ERROR " + nombre + ":" + linea
+                        + ": const dentro de un bucle: este Rhino se queda con el valor de la primera vuelta; usa let");
+            }
             for (int linea : constEnBloquePeligroso(raiz)) {
+                if (enBucle.contains(linea)) continue;
                 errores++;
                 System.out.println("ERROR " + nombre + ":" + linea
                         + ": const dentro de un bloque: este Rhino falla al ejecutarlo; usa let");
@@ -71,6 +83,27 @@ public class RevisarJs {
             if (madre == null) peligroso = !(padre instanceof AstRoot);
             else peligroso = conFuncionInterna.contains(madre) && padre != madre.getBody();
             if (peligroso) lineas.add(n.getLineno());
+        }
+        Collections.sort(lineas);
+        return lineas;
+    }
+
+    // const que está dentro del cuerpo de un bucle de su misma función (subiendo de padre en padre sin
+    // cruzar otra función). La variable de `for (const x of ...)` no cuenta: no está en el cuerpo.
+    static List<Integer> constEnBucle(AstRoot raiz) throws IllegalAccessException {
+        List<AstNode> nodos = new ArrayList<>();
+        recorrer(raiz, Collections.newSetFromMap(new IdentityHashMap<>()), nodos);
+        List<Integer> lineas = new ArrayList<>();
+        for (AstNode n : nodos) {
+            if (!(n instanceof VariableDeclaration) || !((VariableDeclaration) n).isConst()) continue;
+            AstNode hijo = n;
+            for (AstNode padre = n.getParent(); padre != null && !(padre instanceof FunctionNode);
+                    hijo = padre, padre = padre.getParent()) {
+                if (padre instanceof Loop && ((Loop) padre).getBody() == hijo) {
+                    lineas.add(n.getLineno());
+                    break;
+                }
+            }
         }
         Collections.sort(lineas);
         return lineas;

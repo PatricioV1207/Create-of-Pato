@@ -12,9 +12,9 @@
       const inv = player.inventory;
       let rotos = 0;
       for (let i = 0; i < inv.size; i++) {
-        const stack = inv.get(i);
+        let stack = inv.get(i);
         if (stack.id != FRAGIL) continue;
-        const n = stack.count;
+        let n = stack.count;
         rotos += n;
         inv.set(i, Item.of(RESTO, PLACAS_POR_PROPULSOR * n).itemStack);
       }

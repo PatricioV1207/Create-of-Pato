@@ -109,7 +109,7 @@ class Ids:
 
     def guardar(self) -> None:
         texto = json.dumps(dict(sorted(self.por_clave.items())), indent=2, ensure_ascii=False) + "\n"
-        self.archivo.write_text(texto, encoding="utf-8")
+        self.archivo.write_text(texto, encoding="utf-8", newline="\n")   # LF también en Windows
 
 
 # ---------- Misiones ----------

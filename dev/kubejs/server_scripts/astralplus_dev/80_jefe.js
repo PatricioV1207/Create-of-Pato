@@ -37,8 +37,20 @@
     // Quita jefes de vueltas anteriores (sin matarlos, para que no suelten el núcleo)
     jefesCerca(level).forEach((e) => e.minecraftEntity.discard());
 
+    // Otra entidad en Venus antes que el jefe: con un const dentro del bucle, jefeCercano solo miraba la
+    // primera entidad del mundo y no encontraba al jefe (visto en la partida de prueba del 2026-12-19).
+    servidor.runCommandSilent(
+      `execute in ${VENUS} run summon minecraft:armor_stand ${X + 4} ${Y} ${Z} {Tags:["astralplus_prueba"],NoGravity:1b}`
+    );
+    let otras = 0;
+    level.getEntities().forEach((e) => {
+      if (e.getTags().contains("astralplus_prueba")) otras++;
+    });
+    t.check("jefe/hay_otra_entidad", otras > 0, `otras=${otras}`);
+
     const jefe = ritual.invocar(level, X, Y, Z);
-    t.check("jefe/aparece", jefe != null, `tras ${intento} ticks de espera`);
+    t.check("jefe/aparece", jefe != null, `tras ${intento} ticks de espera, con otra entidad antes`);
+    servidor.runCommandSilent(`execute in ${VENUS} run kill @e[tag=astralplus_prueba]`);
     if (jefe != null) {
       t.check("jefe/tipo", String(jefe.type) == "astraladditions:shimmer_blaze", jefe.type);
       t.check("jefe/vida_300", jefe.getMaxHealth() == 300 && jefe.getHealth() == 300, `${jefe.getHealth()}/${jefe.getMaxHealth()}`);

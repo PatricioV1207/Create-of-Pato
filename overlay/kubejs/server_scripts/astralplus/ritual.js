@@ -15,9 +15,9 @@
     let distMejor = radio;
     const lista = level.getEntities();
     for (let i = 0; i < lista.size(); i++) {
-      const e = lista.get(i);
+      let e = lista.get(i);
       if (!e.getTags().contains(ETIQUETA)) continue;
-      const d = e.getDistance(x, y, z);
+      let d = e.getDistance(x, y, z);
       if (d < distMejor) {
         mejor = e;
         distMejor = d;

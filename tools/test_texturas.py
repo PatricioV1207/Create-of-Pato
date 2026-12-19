@@ -76,7 +76,7 @@ class TestOrigenDeCadaTextura(unittest.TestCase):
         self.assertEqual(_nombres_plantillas(), {"item/plasma_thruster", "item/incomplete_plasma_thruster"})
 
     def test_cada_textura_tiene_un_solo_origen(self):
-        hechas = {str(p.relative_to(OVERLAY).with_suffix("")) for p in OVERLAY.rglob("*.png")}
+        hechas = {p.relative_to(OVERLAY).with_suffix("").as_posix() for p in OVERLAY.rglob("*.png")}
         a_mano, recoloreadas = _nombres_plantillas(), _nombres_recoloreadas()
         self.assertEqual(a_mano & recoloreadas, set())
         self.assertEqual(hechas, a_mano | recoloreadas)

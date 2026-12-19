@@ -46,6 +46,29 @@ class TestSintaxisJs(unittest.TestCase):
         texto = "(() => {\n  const f = () => 1;\n  [1].forEach((x) => {\n    if (x) {\n      const n = x;\n    }\n  });\n})();\n"
         self.assertEqual(self._errores(texto), [])
 
+    # Visto en la partida de prueba del 2026-12-19: un const dentro del cuerpo de un bucle se queda con el
+    # valor de la primera vuelta, sin dar ningún error (const en for: 0,0,0; let en for: 0,10,20). Así el
+    # Propulsor de Plasma solo se rompía si estaba en la primera ranura. En cambio, `for (const x of ...)`
+    # da 5,6,7 bien, y un const dentro de una flecha llamada en cada vuelta también va bien.
+    def test_const_dentro_de_un_for(self):
+        errores = self._errores("(() => {\n  for (let i = 0; i < 3; i++) {\n    const x = i;\n  }\n})();\n")
+        self.assertEqual(len(errores), 1, errores)
+        self.assertIn("s.js:3", errores[0])
+        self.assertIn("bucle", errores[0])
+
+    def test_const_dentro_de_un_if_dentro_de_un_while(self):
+        texto = "(() => {\n  let i = 0;\n  while (i < 3) {\n    if (i) {\n      const x = i;\n    }\n    i++;\n  }\n})();\n"
+        errores = self._errores(texto)
+        self.assertEqual(len(errores), 1, errores)
+        self.assertIn("s.js:5", errores[0])
+
+    def test_const_como_variable_del_for_of_es_valido(self):
+        self.assertEqual(self._errores("(() => {\n  for (const x of [1, 2]) {\n    print(x);\n  }\n})();\n"), [])
+
+    def test_const_en_una_flecha_llamada_dentro_de_un_for_es_valido(self):
+        texto = "(() => {\n  for (let i = 0; i < 3; i++) {\n    [i].forEach((x) => {\n      const y = x;\n    });\n  }\n})();\n"
+        self.assertEqual(self._errores(texto), [])
+
     def test_scripts_del_pack_son_validos(self):
         scripts = sorted((INSTANCIA / "kubejs/startup_scripts/registry").rglob("*.js"))
         self.assertGreater(len(scripts), 5)
