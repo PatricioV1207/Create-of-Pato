@@ -12,6 +12,8 @@ Qué trae:
 
 > **Importante:** el servidor y **todos** los jugadores tienen que tener el mismo paquete instalado. Si no, el juego no deja entrar al servidor, porque los objetos nuevos no coinciden.
 
+> **Venus cambia.** Hasta ahora, la «órbita» del Viejo Mundo llevaba a la órbita de Venus. Con el capítulo 7, el Viejo Mundo tiene una órbita nueva, Venus pasa a **464 °C** y solo se entra por el portal. Lo que alguien haya construido o guardado en la órbita de Venus o en Venus **se queda allí y no se podrá recoger con facilidad**.
+
 ---
 
 ## 1. Probarlo en solitario (antes de tocar el servidor)
@@ -35,11 +37,15 @@ Así lo ves tú sin arriesgar nada del servidor de tus amigos.
    ```
 
    Si dice `fail=0`, todo lo que se puede comprobar automáticamente está bien.
-5. Para ver el capítulo en el libro de misiones sin jugar los 6 anteriores, usa el modo edición de FTB Quests o completa la misión final del capítulo 6 con el comando:
+5. Escribe `/reload` en el chat (recarga los scripts sin cerrar el juego) y vuelve a ejecutar `revisar_partida.py`. Debe seguir en `fail=0`.
+6. **Mira el menú del cohete.** Con un cohete de nivel 4, Venus **no** debe aparecer como destino. Míralo al entrar y otra vez después de `/reload`.
+7. Para ver el capítulo en el libro de misiones sin jugar los 6 anteriores, usa el modo edición de FTB Quests o completa la misión final del capítulo 6 con el comando:
 
    ```
    /ftbquests change_progress @s complete 0938969824F4D4CB
    ```
+
+8. **Si puedes, prueba también con una copia del mundo del servidor.** Pide a quien lleve el servidor la carpeta del mundo, cópiala dentro de `saves/` de la copia del perfil y ábrela en solitario. Así se ve cómo queda un mundo que ya existía antes del capítulo 7.
 
 ---
 
@@ -47,19 +53,23 @@ Así lo ves tú sin arriesgar nada del servidor de tus amigos.
 
 Hazlo con calma y en este orden.
 
-1. **Avisa a todos y sácalos del servidor.** Luego apágalo.
-2. **Haz una copia de seguridad del mundo.** Copia la carpeta del mundo (normalmente `world/`) a otro sitio. Si algo sale mal, se vuelve a esa copia.
-3. **Revisa el mundo con la herramienta del proyecto:**
+1. **Avisa a todos unos días antes.** Que saquen sus cosas de Venus y de la órbita de Venus (la antigua «órbita» del Viejo Mundo), que salgan de allí y que no tengan la cama en ninguno de los dos sitios.
+2. **Sácalos del servidor y apágalo.**
+3. **Haz una copia de seguridad del mundo.** Copia la carpeta del mundo (normalmente `world/`) a otro sitio. Si algo sale mal, se vuelve a esa copia.
+4. **Revisa el mundo con la herramienta del proyecto:**
 
    ```bash
    python3 tools/revisar_mundo.py "<ruta a la carpeta del mundo del servidor>"
    ```
 
-   - Si dice que **alguien está en Venus**, esa persona tiene que salir de Venus **antes** de instalar. Con el capítulo 7, Venus pasa a estar a **464 °C** y moriría al entrar.
+   - Si dice que **alguien está en Venus o en su órbita**, esa persona tiene que salir **antes** de instalar. En Venus moriría por el calor.
+   - Si dice que **alguien tiene la cama en Venus o en su órbita**, hay que cambiarla. Un operador puede usar `/spawnpoint <jugador>` en un sitio seguro del Overworld. Si no, ese jugador reaparecería a 464 °C una y otra vez.
+   - Si avisa de que **la órbita de Venus tiene zonas construidas**, confirma que nadie dejó nada importante allí.
    - Si dice que hay **zonas de Venus ya generadas**, no pasa nada grave: en esas zonas no saldrá mena de Calvar, porque la mena solo aparece en terreno nuevo. Basta con explorar más lejos.
-4. **Descomprime el zip** `create-astral-plus-cap7-<versión>.zip` **sobre la carpeta del servidor**, aceptando reemplazar los archivos. Las carpetas `kubejs/` y `config/` del zip caen encima de las del servidor.
+   - La herramienta termina con error (código 1) mientras quede alguien en Venus, en su órbita o con la cama allí.
+5. **Descomprime el zip** `create-astral-plus-cap7-<versión>.zip` **sobre la carpeta del servidor**, aceptando reemplazar los archivos. Las carpetas `kubejs/` y `config/` del zip caen encima de las del servidor.
    - No copies `INSTALAR.md` si no quieres; no hace nada en el servidor.
-5. **Arranca el servidor** y mira el registro `logs/kubejs/server.txt`. No debe haber líneas de error que mencionen `astralplus`. Si las hay, apágalo, vuelve a la copia de seguridad y avísame con esas líneas.
+6. **Arranca el servidor** y mira el registro `logs/kubejs/server.txt`. No debe haber líneas de error que mencionen `astralplus`. Si las hay, apágalo, vuelve a la copia de seguridad y avísame con esas líneas.
 
 ## 3. Instalar en cada jugador
 
@@ -71,12 +81,47 @@ Cada amigo hace lo mismo en **su** perfil de CurseForge:
 
 ## 4. Cómo deshacerlo
 
-- **Servidor:** apágalo, restaura la copia de seguridad del mundo y vuelve a instalar el server pack original (o borra los archivos que trajo el zip).
-- **Jugadores:** en CurseForge, «Reparar» o reinstalar el perfil deja el pack como venía.
+El paquete hace dos cosas: **añade** archivos nuevos y **sustituye** 3 archivos del pack (los de la lista del apartado 6). Para deshacerlo hay que hacer las dos cosas al revés. **No basta con borrar lo que trajo el zip**: si borras los 3 sustituidos, el pack se rompe (sin la órbita del Viejo Mundo, sin el conducto del portal de la Luna y sin la limpieza de planetas).
 
-> Si se desinstala después de jugar el capítulo, los objetos y bloques nuevos **desaparecen** del mundo. Por eso la copia de seguridad del paso 2 es obligatoria.
+**En el servidor:**
+
+1. Apágalo.
+2. Restaura la copia de seguridad del mundo.
+3. Borra los archivos y carpetas **nuevos** del apartado 6.
+4. Recupera los 3 archivos **sustituidos** del server pack original, `Create-Astral-Server-v2.1.5b.zip`: están en las mismas rutas dentro del zip. También vale reinstalar el server pack entero encima.
+
+**En cada jugador:** lo más seguro es **borrar el perfil y volver a instalar el pack** desde CurseForge. «Reparar» puede no borrar los scripts nuevos, y si quedan, el juego no deja entrar al servidor restaurado. Si prefieres no reinstalar, borra los archivos nuevos y recupera los 3 sustituidos, igual que en el servidor.
+
+> Si se desinstala después de jugar el capítulo, los objetos y bloques nuevos **desaparecen** del mundo. Por eso la copia de seguridad es obligatoria.
 
 ## 5. Avisos
 
-- Este paquete está hecho para **Create: Astral 2.1.5b**. Si el pack sale en una versión nueva (se habla de una 2.2), hay que rehacer el paquete sobre esa versión antes de instalarlo.
-- El paquete reemplaza 5 archivos del pack original: los dos archivos de idioma de `createastral`, `planet_destroyer.js`, `interaction.js` y los datos del Nether de Ad Astra. Son copias del original con nuestros cambios.
+- Este paquete está hecho para **Create: Astral 2.1.5b**. Si el pack sale en una versión nueva (se habla de una 2.2), hay que rehacer el paquete sobre esa versión antes de instalarlo. `python3 tools/validar.py` avisa si los 3 archivos sustituidos han cambiado en el pack.
+- Los textos de las misiones van en un archivo de idioma propio (`astralplus_misiones`). Los archivos de idioma del pack no se tocan.
+
+## 6. Lista de archivos
+
+Rutas dentro de la carpeta del servidor o del perfil. Una ruta que acaba en `/` es una carpeta entera.
+
+**Nuevos** (se borran para deshacer la instalación):
+
+<!-- ARCHIVOS-NUEVOS-INICIO -->
+- `config/ftbquests/quests/chapters/7.snbt`
+- `config/ftbquests/quests/reward_tables/chapter_7.snbt`
+- `kubejs/assets/astralplus/`
+- `kubejs/assets/astralplus_misiones/`
+- `kubejs/data/ad_astra/planet_data/planets/venus.json`
+- `kubejs/data/astralplus/`
+- `kubejs/data/astralportals/portals/venusportal.json`
+- `kubejs/server_scripts/astralplus/`
+- `kubejs/startup_scripts/astralplus/`
+- `kubejs/startup_scripts/registry/astralplus/`
+<!-- ARCHIVOS-NUEVOS-FIN -->
+
+**Sustituidos** (se recuperan del server pack original para deshacer la instalación):
+
+<!-- ARCHIVOS-SUSTITUIDOS-INICIO -->
+- `kubejs/data/ad_astra/planet_data/planets/the_nether.json`
+- `kubejs/server_scripts/misc/interaction.js`
+- `kubejs/startup_scripts/misc/planet_destroyer.js`
+<!-- ARCHIVOS-SUSTITUIDOS-FIN -->

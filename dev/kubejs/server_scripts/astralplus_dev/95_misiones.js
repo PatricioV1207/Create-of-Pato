@@ -4,9 +4,9 @@
   const t = global.apTest;
   const objetos = [
     "ad_astra:jet_suit",
-    "ad_astra:mogler_spawn_egg",
     "ad_astra:netherite_space_suit",
     "ad_astra:raw_calorite",
+    "ad_astra:sulfur_creeper_spawn_egg",
     "ad_astra:venus_cobblestone",
     "ad_astra:venus_sand",
     "ad_astra:venus_stone",

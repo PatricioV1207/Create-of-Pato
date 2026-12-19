@@ -13,7 +13,7 @@ FUENTE = REPO / "fuente/misiones_cap7.json"
 IDS = REPO / "fuente/ids_cap7.json"
 CAPITULO = "overlay/config/ftbquests/quests/chapters/7.snbt"
 TABLA = "overlay/config/ftbquests/quests/reward_tables/chapter_7.snbt"
-LANG = "overlay/kubejs/assets/createastral/lang"
+LANG = "overlay/kubejs/assets/astralplus_misiones/lang"
 AUTOPRUEBA = "dev/kubejs/server_scripts/astralplus_dev/95_misiones.js"
 SALIDAS = [CAPITULO, TABLA, f"{LANG}/en_us.json", f"{LANG}/es_es.json", AUTOPRUEBA]
 
@@ -121,6 +121,40 @@ class TestMisiones(unittest.TestCase):
                     if tarea["type"] == "biome":
                         self.assertNotEqual(tarea["biome"], "ad_astra:infernal_venus_barrens")
 
+
+    def test_celdas_comprueban_el_fluido(self):
+        """Item Filters ignora el NBT de las celdas: una celda dentro de un filtro «o» valdría vacía."""
+        with tempfile.TemporaryDirectory() as t:
+            salida, _ = _generar(Path(t))
+            texto = (salida / CAPITULO).read_text(encoding="utf-8")
+            for q in _misiones(salida):
+                for tarea in q["tasks"]:
+                    item = tarea.get("item")
+                    if isinstance(item, dict) and item["id"] == "itemfilters:or":
+                        ids = [i["id"] for i in item["tag"]["items"]]
+                        self.assertNotIn("techreborn:cell", ids, q["id"])
+                    if isinstance(item, dict) and item["id"] == "techreborn:cell":
+                        self.assertTrue(item["tag"]["fluid"], q["id"])
+                        self.assertEqual(tarea.get("match_nbt"), "true", q["id"])
+                        self.assertEqual(q.get("min_required_tasks"), "1", q["id"])
+            self.assertIn('"techreborn:cell"', texto)
+
+    def test_fauna_del_diseno(self):
+        """El diseño pide moglers y sulfur creepers, que aparecen solos en Venus (el pygro solo sale en torres)."""
+        with tempfile.TemporaryDirectory() as t:
+            salida, _ = _generar(Path(t))
+            matar = {tarea["entity"] for q in _misiones(salida) for tarea in q["tasks"] if tarea["type"] == "kill"}
+            self.assertIn("ad_astra:mogler", matar)
+            self.assertIn("ad_astra:sulfur_creeper", matar)
+            self.assertNotIn("ad_astra:pygro", matar)
+
+    def test_no_sustituye_idiomas_del_pack(self):
+        """Los textos van en un archivo de idioma propio: el pack conserva los suyos intactos."""
+        with tempfile.TemporaryDirectory() as t:
+            salida, _ = _generar(Path(t))
+            self.assertFalse((salida / "overlay/kubejs/assets/createastral").exists())
+            en = _lang(salida, "en_us")
+            self.assertTrue(all(k.startswith("ftbquests.") for k in en), "solo textos de misiones")
 
 if __name__ == "__main__":
     unittest.main()

@@ -399,7 +399,7 @@
     {
       "clave": "fauna",
       "etapa": 2,
-      "icono": "ad_astra:mogler_spawn_egg",
+      "icono": "ad_astra:sulfur_creeper_spawn_egg",
       "depende_de": [
         "bajo_nubes"
       ],
@@ -410,9 +410,9 @@
           "icono": "ad_astra:mogler_spawn_egg"
         },
         {
-          "matar": "ad_astra:pygro",
+          "matar": "ad_astra:sulfur_creeper",
           "cantidad": 3,
-          "icono": "ad_astra:pygro_spawn_egg"
+          "icono": "ad_astra:sulfur_creeper_spawn_egg"
         }
       ],
       "recompensas": [],
@@ -421,14 +421,14 @@
           "title": "Venusian Fauna",
           "subtitle": "Everything bites",
           "description": [
-            "&6Moglers&r charge on sight and &6Pygros&r never travel alone. Hunt three of each so you learn how they fight before they learn where you live."
+            "&6Moglers&r charge on sight and &6Sulfur Creepers&r sneak up as quietly as their Overworld cousins. Hunt three of each so you learn how they fight before they learn where you live."
           ]
         },
         "es": {
           "title": "Fauna venusiana",
           "subtitle": "Aquí todo muerde",
           "description": [
-            "Los &6Moglers&r embisten nada más verte y los &6Pygros&r nunca van solos. Caza tres de cada uno para aprender cómo pelean antes de que ellos aprendan dónde vives."
+            "Los &6Moglers&r embisten nada más verte y los &6Sulfur Creepers&r se acercan tan callados como sus primos de la superficie. Caza tres de cada uno para aprender cómo pelean antes de que ellos aprendan dónde vives."
           ]
         }
       }

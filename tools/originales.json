@@ -1,7 +1,5 @@
 {
   "kubejs/data/ad_astra/planet_data/planets/the_nether.json": "516b50e28569d9d3099838bfd2a9b148e45da63e441677ce3e23b369725f2e1e",
   "kubejs/startup_scripts/misc/planet_destroyer.js": "93ed7447f0aef20d7a38dcd3999edf219545ea8ff54b417a7525eed52f8b3628",
-  "kubejs/server_scripts/misc/interaction.js": "8795033be7e5b8d766c36ec45be5499b8cf47f7065624f77298f2e7f74dbaefb",
-  "kubejs/assets/createastral/lang/en_us.json": "519cb827b7194f21162a6e697ff96a49246f7723692df0606edebda41eef8846",
-  "kubejs/assets/createastral/lang/es_es.json": "b8fe23508bb1400e3ac33b46e5b8496180d88de707e74d99137552e343494392"
+  "kubejs/server_scripts/misc/interaction.js": "8795033be7e5b8d766c36ec45be5499b8cf47f7065624f77298f2e7f74dbaefb"
 }

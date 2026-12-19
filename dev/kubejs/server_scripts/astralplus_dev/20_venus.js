@@ -28,6 +28,9 @@
     t.check("venus/existe", venus !== null);
     if (venus) t.check("venus/temperatura_464", $ModUtils.getWorldTemperature(venus) == 464);
 
+    // Ad Astra carga todas las copias de un planeta (la del mod y la nuestra): debe quedar solo la nuestra
+    const venusEnLista = $AdAstra.planets.toArray().filter((p) => String(p.world().location()) == "ad_astra:venus");
+    t.check("venus/una_sola_en_la_lista", venusEnLista.length == 1, `copias=${venusEnLista.length}`);
     const pVenus = planeta("ad_astra:venus");
     t.check("venus/en_lista_de_planetas", !!pVenus);
     if (pVenus) t.check("venus/nivel_cohete_99", pVenus.rocketTier() == 99, `nivel=${pVenus.rocketTier()}`);

@@ -15,6 +15,11 @@
     const planets = $AdAstra.planets;
     // Create: Astral Plus (capítulo 7): Venus ya no se borra. Vuelve a ser planeta (464 °C) y se
     // queda fuera del menú del cohete por su rocket_tier 99 (planet_data/planets/venus.json).
+    // Ad Astra carga también la Venus de su jar (nivel 3): esa copia sí se borra, como el Glacio de abajo.
+    planets
+      .toArray()
+      .filter((planet) => String(planet.world().location()) == "ad_astra:venus" && planet.rocketTier() != 99)
+      .forEach((planet) => planets.remove(planet));
     //DESTROY GLACIO CLONE
     const fakeGlacio = planets
       .toArray()

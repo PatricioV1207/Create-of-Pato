@@ -214,7 +214,7 @@
 		}
 		{
 			title: "{ftbquests.chapter.7.quests11.title}"
-			icon: "ad_astra:mogler_spawn_egg"
+			icon: "ad_astra:sulfur_creeper_spawn_egg"
 			x: 3.0d
 			y: 2.625d
 			subtitle: "{ftbquests.chapter.7.quests11.subtitle}"
@@ -232,8 +232,8 @@
 				{
 					id: "35DC4E5D40094A44"
 					type: "kill"
-					icon: "ad_astra:pygro_spawn_egg"
-					entity: "ad_astra:pygro"
+					icon: "ad_astra:sulfur_creeper_spawn_egg"
+					entity: "ad_astra:sulfur_creeper"
 					value: 3L
 				}
 			]
@@ -448,32 +448,28 @@
 			subtitle: "{ftbquests.chapter.7.quests22.subtitle}"
 			description: ["{ftbquests.chapter.7.quests22.description0}"]
 			dependencies: ["4E8AF8D882B62A82"]
+			min_required_tasks: 1
 			id: "017F716F9D9743AD"
-			tasks: [{
-				id: "25C5D810F1C7B7A7"
-				type: "item"
-				title: "{ftbquests.chapter.7.quests22.tasks0.title}"
-				item: {
-					id: "itemfilters:or"
-					Count: 1b
-					tag: {
-						items: [
-							{
-								id: "techreborn:cell"
-								Count: 1b
-								tag: {
-									fluid: "kubejs:venusian_atmosphere"
-								}
-							}
-							{
-								id: "kubejs:venusian_atmosphere_bucket"
-								Count: 1b
-							}
-						]
+			tasks: [
+				{
+					id: "25C5D810F1C7B7A7"
+					type: "item"
+					title: "{ftbquests.chapter.7.quests22.tasks0.title}"
+					item: {
+						id: "techreborn:cell"
+						Count: 1b
+						tag: {
+							fluid: "kubejs:venusian_atmosphere"
+						}
 					}
+					match_nbt: true
 				}
-				match_nbt: true
-			}]
+				{
+					id: "58578CB86B7762AF"
+					type: "item"
+					item: "kubejs:venusian_atmosphere_bucket"
+				}
+			]
 		}
 		{
 			title: "{ftbquests.chapter.7.quests23.title}"
@@ -511,32 +507,28 @@
 			subtitle: "{ftbquests.chapter.7.quests24.subtitle}"
 			description: ["{ftbquests.chapter.7.quests24.description0}"]
 			dependencies: ["0DB9A175CBB555A2"]
+			min_required_tasks: 1
 			id: "1421968C106CCC04"
-			tasks: [{
-				id: "40BE091851F397D4"
-				type: "item"
-				title: "{ftbquests.chapter.7.quests24.tasks0.title}"
-				item: {
-					id: "itemfilters:or"
-					Count: 1b
-					tag: {
-						items: [
-							{
-								id: "techreborn:cell"
-								Count: 1b
-								tag: {
-									fluid: "techreborn:sulfuric_acid"
-								}
-							}
-							{
-								id: "techreborn:sulfuric_acid_bucket"
-								Count: 1b
-							}
-						]
+			tasks: [
+				{
+					id: "40BE091851F397D4"
+					type: "item"
+					title: "{ftbquests.chapter.7.quests24.tasks0.title}"
+					item: {
+						id: "techreborn:cell"
+						Count: 1b
+						tag: {
+							fluid: "techreborn:sulfuric_acid"
+						}
 					}
+					match_nbt: true
 				}
-				match_nbt: true
-			}]
+				{
+					id: "5F3873BB6EF0B867"
+					type: "item"
+					item: "techreborn:sulfuric_acid_bucket"
+				}
+			]
 		}
 		{
 			title: "{ftbquests.chapter.7.quests25.title}"
@@ -546,32 +538,28 @@
 			subtitle: "{ftbquests.chapter.7.quests25.subtitle}"
 			description: ["{ftbquests.chapter.7.quests25.description0}"]
 			dependencies: ["0DB9A175CBB555A2"]
+			min_required_tasks: 1
 			id: "403D73BE0FAFB537"
-			tasks: [{
-				id: "0B1C30CD869E2D17"
-				type: "item"
-				title: "{ftbquests.chapter.7.quests25.tasks0.title}"
-				item: {
-					id: "itemfilters:or"
-					Count: 1b
-					tag: {
-						items: [
-							{
-								id: "techreborn:cell"
-								Count: 1b
-								tag: {
-									fluid: "techreborn:deuterium"
-								}
-							}
-							{
-								id: "techreborn:deuterium_bucket"
-								Count: 1b
-							}
-						]
+			tasks: [
+				{
+					id: "0B1C30CD869E2D17"
+					type: "item"
+					title: "{ftbquests.chapter.7.quests25.tasks0.title}"
+					item: {
+						id: "techreborn:cell"
+						Count: 1b
+						tag: {
+							fluid: "techreborn:deuterium"
+						}
 					}
+					match_nbt: true
 				}
-				match_nbt: true
-			}]
+				{
+					id: "5B4337360E881A51"
+					type: "item"
+					item: "techreborn:deuterium_bucket"
+				}
+			]
 		}
 		{
 			title: "{ftbquests.chapter.7.quests26.title}"
@@ -609,32 +597,28 @@
 			subtitle: "{ftbquests.chapter.7.quests27.subtitle}"
 			description: ["{ftbquests.chapter.7.quests27.description0}"]
 			dependencies: ["002584D7CEDDE179"]
+			min_required_tasks: 1
 			id: "798C9C1E4C6B87F8"
-			tasks: [{
-				id: "3F9E82CC2AFF5E61"
-				type: "item"
-				title: "{ftbquests.chapter.7.quests27.tasks0.title}"
-				item: {
-					id: "itemfilters:or"
-					Count: 1b
-					tag: {
-						items: [
-							{
-								id: "techreborn:cell"
-								Count: 1b
-								tag: {
-									fluid: "techreborn:tritium"
-								}
-							}
-							{
-								id: "techreborn:tritium_bucket"
-								Count: 1b
-							}
-						]
+			tasks: [
+				{
+					id: "3F9E82CC2AFF5E61"
+					type: "item"
+					title: "{ftbquests.chapter.7.quests27.tasks0.title}"
+					item: {
+						id: "techreborn:cell"
+						Count: 1b
+						tag: {
+							fluid: "techreborn:tritium"
+						}
 					}
+					match_nbt: true
 				}
-				match_nbt: true
-			}]
+				{
+					id: "3A37C72CC0637187"
+					type: "item"
+					item: "techreborn:tritium_bucket"
+				}
+			]
 		}
 		{
 			title: "{ftbquests.chapter.7.quests28.title}"
@@ -908,32 +892,28 @@
 			description: ["{ftbquests.chapter.7.quests41.description0}"]
 			dependencies: ["3B37E01EC6D844EA"]
 			size: 1.75d
+			min_required_tasks: 1
 			id: "16C7505502F541B1"
-			tasks: [{
-				id: "3E7AD69A68DA3ECF"
-				type: "item"
-				title: "{ftbquests.chapter.7.quests41.tasks0.title}"
-				item: {
-					id: "itemfilters:or"
-					Count: 1b
-					tag: {
-						items: [
-							{
-								id: "techreborn:cell"
-								Count: 1b
-								tag: {
-									fluid: "kubejs:plasma_fluid"
-								}
-							}
-							{
-								id: "kubejs:plasma_fluid_bucket"
-								Count: 1b
-							}
-						]
+			tasks: [
+				{
+					id: "3E7AD69A68DA3ECF"
+					type: "item"
+					title: "{ftbquests.chapter.7.quests41.tasks0.title}"
+					item: {
+						id: "techreborn:cell"
+						Count: 1b
+						tag: {
+							fluid: "kubejs:plasma_fluid"
+						}
 					}
+					match_nbt: true
 				}
-				match_nbt: true
-			}]
+				{
+					id: "2FB2CCCFC1E2A1DF"
+					type: "item"
+					item: "kubejs:plasma_fluid_bucket"
+				}
+			]
 			rewards: [{
 				id: "677C656CA1830E94"
 				type: "xp"
@@ -948,32 +928,28 @@
 			subtitle: "{ftbquests.chapter.7.quests42.subtitle}"
 			description: ["{ftbquests.chapter.7.quests42.description0}"]
 			dependencies: ["3B37E01EC6D844EA"]
+			min_required_tasks: 1
 			id: "2A0BE42AA9E1FB02"
-			tasks: [{
-				id: "0810719B1B0C53B4"
-				type: "item"
-				title: "{ftbquests.chapter.7.quests42.tasks0.title}"
-				item: {
-					id: "itemfilters:or"
-					Count: 1b
-					tag: {
-						items: [
-							{
-								id: "techreborn:cell"
-								Count: 1b
-								tag: {
-									fluid: "techreborn:helium3"
-								}
-							}
-							{
-								id: "techreborn:helium3_bucket"
-								Count: 1b
-							}
-						]
+			tasks: [
+				{
+					id: "0810719B1B0C53B4"
+					type: "item"
+					title: "{ftbquests.chapter.7.quests42.tasks0.title}"
+					item: {
+						id: "techreborn:cell"
+						Count: 1b
+						tag: {
+							fluid: "techreborn:helium3"
+						}
 					}
+					match_nbt: true
 				}
-				match_nbt: true
-			}]
+				{
+					id: "557A1F8ADE19A6CC"
+					type: "item"
+					item: "techreborn:helium3_bucket"
+				}
+			]
 		}
 		{
 			title: "{ftbquests.chapter.7.quests43.title}"
@@ -997,33 +973,30 @@
 			subtitle: "{ftbquests.chapter.7.quests44.subtitle}"
 			description: ["{ftbquests.chapter.7.quests44.description0}"]
 			dependencies: ["16C7505502F541B1"]
+			min_required_tasks: 1
 			id: "170FC167AFF129BE"
-			tasks: [{
-				id: "0586EF880D758166"
-				type: "item"
-				title: "{ftbquests.chapter.7.quests44.tasks0.title}"
-				item: {
-					id: "itemfilters:or"
-					Count: 1b
-					tag: {
-						items: [
-							{
-								id: "techreborn:cell"
-								Count: 1b
-								tag: {
-									fluid: "kubejs:plasma_fluid"
-								}
-							}
-							{
-								id: "kubejs:plasma_fluid_bucket"
-								Count: 1b
-							}
-						]
+			tasks: [
+				{
+					id: "0586EF880D758166"
+					type: "item"
+					title: "{ftbquests.chapter.7.quests44.tasks0.title}"
+					item: {
+						id: "techreborn:cell"
+						Count: 1b
+						tag: {
+							fluid: "kubejs:plasma_fluid"
+						}
 					}
+					match_nbt: true
+					count: 4L
 				}
-				match_nbt: true
-				count: 4L
-			}]
+				{
+					id: "1A35B792A5E8E0A7"
+					type: "item"
+					item: "kubejs:plasma_fluid_bucket"
+					count: 4L
+				}
+			]
 		}
 		{
 			title: "{ftbquests.chapter.7.quests45.title}"
@@ -1033,32 +1006,28 @@
 			subtitle: "{ftbquests.chapter.7.quests45.subtitle}"
 			description: ["{ftbquests.chapter.7.quests45.description0}"]
 			dependencies: ["170FC167AFF129BE"]
+			min_required_tasks: 1
 			id: "47C79E542EE02E90"
-			tasks: [{
-				id: "5F0BA549E09447EA"
-				type: "item"
-				title: "{ftbquests.chapter.7.quests45.tasks0.title}"
-				item: {
-					id: "itemfilters:or"
-					Count: 1b
-					tag: {
-						items: [
-							{
-								id: "techreborn:cell"
-								Count: 1b
-								tag: {
-									fluid: "kubejs:molten_calvar"
-								}
-							}
-							{
-								id: "kubejs:molten_calvar_bucket"
-								Count: 1b
-							}
-						]
+			tasks: [
+				{
+					id: "5F0BA549E09447EA"
+					type: "item"
+					title: "{ftbquests.chapter.7.quests45.tasks0.title}"
+					item: {
+						id: "techreborn:cell"
+						Count: 1b
+						tag: {
+							fluid: "kubejs:molten_calvar"
+						}
 					}
+					match_nbt: true
 				}
-				match_nbt: true
-			}]
+				{
+					id: "25C6475B04074FDB"
+					type: "item"
+					item: "kubejs:molten_calvar_bucket"
+				}
+			]
 		}
 		{
 			title: "{ftbquests.chapter.7.quests46.title}"

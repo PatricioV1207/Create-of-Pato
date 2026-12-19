@@ -3,7 +3,8 @@
 Escribe:
 - overlay/config/ftbquests/quests/chapters/7.snbt (las misiones)
 - overlay/config/ftbquests/quests/reward_tables/chapter_7.snbt (la caja de botín)
-- overlay/kubejs/assets/createastral/lang/{en_us,es_es}.json (copia del pack con los textos nuevos)
+- overlay/kubejs/assets/astralplus_misiones/lang/{en_us,es_es}.json (solo los textos de las misiones; Minecraft
+  junta los textos de todas las carpetas de idioma, así que no hace falta tocar los archivos del pack)
 - dev/kubejs/server_scripts/astralplus_dev/95_misiones.js (autoprueba: existen los objetos usados)
 
 Los IDs de FTB Quests (16 cifras hexadecimales) se guardan en fuente/ids_cap7.json, por clave.
@@ -13,7 +14,7 @@ Formato de la fuente: {"capitulo": {...}, "tabla_botin": {...}, "misiones": [mis
   clave, etapa (1-12), forma, icono, depende_de (claves, o ENTRADA_DEP), tareas, recompensas,
   tamano (opcional), fragil (opcional), y_fija / x_extra (opcionales, para colocarla a mano),
   textos.en / textos.es con title, subtitle y description (lista de párrafos).
-Tareas: {"item", "cantidad"?} · {"maquina"} · {"fluido", "cubo", "nombre"} · {"alguno": [...], "nombre"}
+Tareas: {"item", "cantidad"?} · {"maquina"} · {"fluido", "cubo", "nombre", "cantidad"?} · {"alguno": [...], "nombre"}
         · {"dimension"} · {"bioma", "icono"} · {"estructura", "icono"} · {"matar", "cantidad", "icono"}
         · {"marca": true}
 Recompensas: {"xp"} · {"item", "cantidad"?} · {"botin": true}
@@ -31,7 +32,6 @@ ORDEN_CAPITULO = 8
 ORDEN_TABLA = 7
 SEPARACION_X = 3.0
 SEPARACION_Y = 1.75
-TRAS_CLAVE = '"ftbquests.chapter.6_raow.'
 CAP = "ftbquests.chapter.7"
 TABLA_TITULO = "ftbquests.reward_tables.chapter_7.title"
 
@@ -129,10 +129,6 @@ def _o(items: list) -> dict:
         for i in items]}}
 
 
-def _celda(fluido: str) -> dict:
-    return {"id": "techreborn:cell", "tag": {"fluid": fluido}}
-
-
 def _tarea(t: dict, id_: str, titulo: str | None) -> dict:
     out = {"id": id_}
     if "item" in t:
@@ -142,8 +138,9 @@ def _tarea(t: dict, id_: str, titulo: str | None) -> dict:
     elif "maquina" in t:
         out.update(type="item", item=_item("custommachinery:custom_machine_item", {"machine": t["maquina"]}),
                    match_nbt=True)
-    elif "fluido" in t:
-        out.update(type="item", title=titulo, item=_o([_celda(t["fluido"]), t["cubo"]]), match_nbt=True)
+    elif "celda" in t:
+        # Tarea propia y no dentro de un filtro «o»: Item Filters no mira el NBT de las celdas
+        out.update(type="item", title=titulo, item=_item("techreborn:cell", {"fluid": t["celda"]}), match_nbt=True)
     elif "alguno" in t:
         out.update(type="item", title=titulo, item=_o(t["alguno"]), match_nbt=True)
     elif "dimension" in t:
@@ -179,11 +176,32 @@ def _recompensa(r: dict, id_: str, tabla_id: str) -> dict:
 
 
 def _titulo_tarea(t: dict, idioma: str) -> str | None:
-    if "fluido" in t:
-        return t["nombre"][idioma] + (" (cell or bucket)" if idioma == "en" else " (celda o cubo)")
+    if "celda" in t:
+        return f"{t['nombre']['en']} Cell" if idioma == "en" else f"Celda de {t['nombre']['es']}"
     if "alguno" in t:
         return t["nombre"][idioma]
     return None
+
+
+def _expandir(q: dict) -> list[dict]:
+    """Tareas de la misión tal como van al libro.
+
+    - Un fluido se pide en celda (con su fluido comprobado) o en cubo: dos tareas, basta con una.
+    - Un objeto frágil lleva además una marca, como en el pack: basta con una de las dos.
+    En ambos casos la misión no puede tener otras tareas, porque bastaría con cualquiera.
+    """
+    tareas = []
+    for t in q["tareas"]:
+        if "fluido" in t:
+            n = {"cantidad": t["cantidad"]} if t.get("cantidad", 1) > 1 else {}
+            tareas += [{"celda": t["fluido"], "nombre": t["nombre"], **n}, {"item": t["cubo"], **n}]
+        else:
+            tareas.append(t)
+    if q.get("fragil"):
+        tareas.append({"marca": True})
+    if (q.get("fragil") or any("fluido" in t for t in q["tareas"])) and len(q["tareas"]) != 1:
+        raise ValueError(f"{q['clave']}: una misión de fluido o frágil solo puede tener una tarea")
+    return tareas
 
 
 def _icono(icono):
@@ -258,8 +276,8 @@ def construir(fuente: dict, ids: Ids) -> tuple[dict, dict, dict[str, dict[str, s
         out["dependencies"] = deps
         if q.get("tamano"):
             out["size"] = D(q["tamano"])
-        tareas_fuente = list(q["tareas"]) + ([{"marca": True}] if q.get("fragil") else [])
-        if q.get("fragil"):
+        tareas_fuente = _expandir(q)
+        if q.get("fragil") or any("fluido" in t for t in q["tareas"]):
             out["min_required_tasks"] = 1
         out["id"] = ids(q["clave"])
         tareas = []
@@ -273,8 +291,8 @@ def construir(fuente: dict, ids: Ids) -> tuple[dict, dict, dict[str, dict[str, s
             objetos.update(x for x in [t.get("item"), t.get("cubo")] + t.get("alguno", []) if x)
             if "maquina" in t:
                 objetos.add("custommachinery:custom_machine_item")
-            if "fluido" in t:
-                fluidos.add(t["fluido"])
+            if "celda" in t:
+                fluidos.add(t["celda"])
                 objetos.add("techreborn:cell")
         out["tasks"] = tareas
         if q.get("recompensas"):
@@ -316,12 +334,9 @@ def construir(fuente: dict, ids: Ids) -> tuple[dict, dict, dict[str, dict[str, s
     return capitulo, tabla, textos, sorted(objetos), sorted(fluidos)
 
 
-def insertar_textos(original: bytes, nuevos: dict[str, str]) -> bytes:
-    """Copia el archivo de idioma del pack e inserta las claves nuevas tras la última del capítulo 6."""
-    lineas = original.decode("utf-8").split("\r\n")
-    ultima = max(i for i, linea in enumerate(lineas) if TRAS_CLAVE in linea)
-    extra = [f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}," for k, v in nuevos.items()]
-    return "\r\n".join(lineas[: ultima + 1] + extra + lineas[ultima + 1:]).encode("utf-8")
+def escribir_textos(textos: dict[str, str]) -> bytes:
+    """Archivo de idioma con saltos de línea CRLF, como los del pack."""
+    return (json.dumps(textos, ensure_ascii=False, indent=2) + "\n").replace("\n", "\r\n").encode("utf-8")
 
 
 def autoprueba(objetos: list[str], fluidos: list[str]) -> str:
@@ -356,8 +371,7 @@ def generar(fuente: Path, ids: Path, pack: Path, salida: Path) -> None:
     escribir("overlay/config/ftbquests/quests/chapters/7.snbt", escribir_snbt(capitulo))
     escribir("overlay/config/ftbquests/quests/reward_tables/chapter_7.snbt", escribir_snbt(tabla))
     for idioma, archivo in (("en", "en_us"), ("es", "es_es")):
-        original = (pack / f"kubejs/assets/createastral/lang/{archivo}.json").read_bytes()
-        escribir(f"overlay/kubejs/assets/createastral/lang/{archivo}.json", insertar_textos(original, textos[idioma]))
+        escribir(f"overlay/kubejs/assets/astralplus_misiones/lang/{archivo}.json", escribir_textos(textos[idioma]))
     escribir("dev/kubejs/server_scripts/astralplus_dev/95_misiones.js", autoprueba(objetos, fluidos).encode("utf-8"))
     gestor.guardar()
 
