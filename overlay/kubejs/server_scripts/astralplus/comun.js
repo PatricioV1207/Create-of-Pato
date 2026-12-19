@@ -13,7 +13,10 @@
       if (paso.tipo == "filling") return event.recipes.createFilling(t, [t, { fluid: paso.fluid, amount: paso.amount }]);
       if (paso.tipo == "pressing") return event.recipes.createPressing(t, t);
       if (paso.tipo == "cutting") return event.recipes.createCutting(t, t);
-      throw new Error(`Paso de ensamblado desconocido: ${paso.tipo}`);
+      // Sin new Error(): el Rhino de KubeJS 1802 falla al crearlo y taparía este aviso.
+      const aviso = `[astralplus] Paso de ensamblado desconocido: ${paso.tipo} (receta ${receta.id})`;
+      console.error(aviso);
+      throw aviso;
     });
     return event.recipes.create
       .sequenced_assembly(receta.outputs, receta.input, pasos)

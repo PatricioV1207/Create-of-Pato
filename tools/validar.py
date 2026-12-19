@@ -103,6 +103,25 @@ def comprobar_sintaxis_js(raiz: Path, instancia: Path) -> list[str]:
     return [f"Sintaxis JS: {e}" for e in revisar_sintaxis_js(archivos)]
 
 
+PATRON_ERROR_RHINO = re.compile(r"\bcatch\s*\(|\bnew\s+[A-Za-z]*Error\s*\(")
+
+
+def comprobar_errores_rhino(raiz: Path, instancia: Path) -> list[str]:
+    """El Rhino de KubeJS 1802 falla al crear un objeto Error (IllegalArgumentException: fileName).
+
+    Visto en la partida de prueba del 2026-12-18: un try/catch tapó el error real y cortó la autoprueba
+    sin escribir nada. Por eso los scripts no usan try/catch ni new Error(): para avisar, console.error
+    y throw de un texto.
+    """
+    errores = []
+    for archivo in sorted((raiz / "overlay").rglob("*.js")) + sorted((raiz / "dev").rglob("*.js")):
+        for n, linea in enumerate(archivo.read_text(encoding="utf-8").splitlines(), 1):
+            codigo = linea.split("//", 1)[0]
+            if PATRON_ERROR_RHINO.search(codigo):
+                errores.append(f"{archivo.relative_to(raiz)}:{n}: try/catch o new Error() rompen el Rhino de KubeJS")
+    return errores
+
+
 CAMPOS_PORTAL = ("block", "dim", "ignitionType", "ignitionSource", "returnDim", "r", "g", "b")
 
 
@@ -187,7 +206,8 @@ def comprobar_patron_nucleo(raiz: Path, instancia: Path) -> list[str]:
 
 
 COMPROBACIONES = [comprobar_json, comprobar_formato, comprobar_originales, comprobar_registro,
-                  comprobar_sintaxis_js, comprobar_portales, comprobar_maquinas, comprobar_patron_nucleo]
+                  comprobar_sintaxis_js, comprobar_errores_rhino, comprobar_portales, comprobar_maquinas,
+                  comprobar_patron_nucleo]
 
 
 def validar(raiz: Path, instancia: Path | None = None) -> list[str]:

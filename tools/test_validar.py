@@ -178,6 +178,36 @@ PATRON_BUENO = [
 ]
 
 
+class TestErroresRhino(unittest.TestCase):
+    """El Rhino de KubeJS 1802 se rompe al crear un objeto Error (IllegalArgumentException: fileName).
+    Un try/catch o un new Error() tapan el error real y cortan el script sin avisar."""
+
+    def _repo_js(self, t, carpeta, texto):
+        raiz, inst = Path(t) / "repo", Path(t) / "inst"
+        _repo(raiz, inst)
+        d = raiz / carpeta
+        d.mkdir(parents=True)
+        (d / "s.js").write_text(texto, encoding="utf-8")
+        return raiz, inst
+
+    def _errores_rhino(self, errores):
+        return [e for e in errores if "Rhino" in e]
+
+    def test_try_catch_en_overlay(self):
+        with tempfile.TemporaryDirectory() as t:
+            errores = validar(*self._repo_js(t, "overlay/kubejs/server_scripts/x", "try { a(); } catch (e) { b(); }\n"))
+            self.assertTrue(any("s.js:1" in e and "catch" in e for e in self._errores_rhino(errores)), errores)
+
+    def test_new_error_en_dev(self):
+        with tempfile.TemporaryDirectory() as t:
+            errores = validar(*self._repo_js(t, "dev/kubejs/server_scripts/x", "let a = 1;\nthrow new TypeError(\"x\");\n"))
+            self.assertTrue(any("s.js:2" in e and "Error" in e for e in self._errores_rhino(errores)), errores)
+
+    def test_script_limpio_y_comentarios(self):
+        texto = "// aquí no se usa catch (e) ni new Error()\nconsole.info(\"catch\");\n"
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(self._errores_rhino(validar(*self._repo_js(t, "overlay/kubejs/server_scripts/x", texto))), [])
+
 class TestPatronNucleo(unittest.TestCase):
     def _repo_cierre(self, t, filas, marcas=True):
         raiz, inst = Path(t) / "repo", Path(t) / "inst"

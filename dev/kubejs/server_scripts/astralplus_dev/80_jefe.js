@@ -7,7 +7,7 @@
 
     const ritual = global.astralplusRitual;
     t.check("jefe/invocar_definido", !!ritual && typeof ritual.invocar === "function");
-    const level = t.estado.servidor.getLevel("ad_astra:venus");
+    const level = t.levelJS("ad_astra:venus");
     t.check("jefe/venus_cargado", level != null);
     if (!ritual || level == null) return;
 

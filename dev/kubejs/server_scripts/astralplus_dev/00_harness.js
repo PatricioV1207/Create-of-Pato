@@ -1,14 +1,28 @@
 // priority: 1000
-// Create: Astral Plus — capítulo 7 — banco de pruebas. Solo se instala en el servidor de pruebas.
+// Create: Astral Plus — capítulo 7 — banco de pruebas. Solo se instala en la copia de pruebas (--dev).
+//
+// Sin try/catch: el Rhino de KubeJS 1802 falla al crear el objeto Error (IllegalArgumentException: fileName),
+// tapa el error real y corta todo sin avisar. En su lugar, cada bloque de comprobaciones corre en su propio
+// tick: si un bloque falla, KubeJS escribe el error con su línea, el bloque cuenta como FAIL y el siguiente
+// tick sigue con el resto.
 (function harness() {
   const MARCA = "[ASTRALPLUS-TEST]";
   const pendientes = [];
-  const estado = { pass: 0, fail: 0, ejecutado: false, servidor: null };
+  const estado = { pass: 0, fail: 0, siguiente: 0, enCurso: null, servidor: null };
 
   function check(nombre, ok, detalle) {
     if (ok) estado.pass++;
     else estado.fail++;
     console.info(`${MARCA} ${ok ? "PASS" : "FAIL"} ${nombre}${detalle ? " " + detalle : ""}`);
+  }
+
+  // Mundo de Minecraft (ServerLevel) de una dimensión, o null si no existe.
+  function level(dim) {
+    let hallado = null;
+    estado.servidor.minecraftServer.getAllLevels().forEach((nivel) => {
+      if (String(nivel.dimension().location()) == dim) hallado = nivel;
+    });
+    return hallado;
   }
 
   global.apTest = {
@@ -33,26 +47,25 @@
         });
       return n;
     },
-    level: (dim) => {
-      try {
-        const nivel = estado.servidor.getLevel(dim);
-        return nivel ? nivel.minecraftLevel : null;
-      } catch (e) {
-        return null;
-      }
+    level: level,
+    // El mismo mundo envuelto por KubeJS (LevelJS), como lo reciben los scripts del capítulo.
+    levelJS: (dim) => {
+      const nivel = level(dim);
+      return nivel ? estado.servidor.wrapMinecraftLevel(nivel) : null;
     },
   };
 
   onEvent("server.tick", (event) => {
-    if (estado.ejecutado) return;
-    estado.ejecutado = true;
+    if (estado.enCurso !== null) {
+      check(`bloque_cortado/${estado.enCurso}`, false, "(el error de KubeJS está justo encima)");
+      estado.enCurso = null;
+    }
+    if (estado.siguiente >= pendientes.length) return;
     estado.servidor = event.server;
-    pendientes.forEach((fn) => {
-      try {
-        fn(event.server);
-      } catch (e) {
-        check("excepcion", false, String(e));
-      }
-    });
+    const n = estado.siguiente;
+    estado.siguiente++;
+    estado.enCurso = n;
+    pendientes[n](event.server);
+    estado.enCurso = null;
   });
 })();
