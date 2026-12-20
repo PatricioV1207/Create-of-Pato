@@ -1,9 +1,9 @@
 {
   "name": "custommachinery.astralplus.atmospheric_condenser",
   "appearance": {
-    "block": "astralgenerators:calvar_casing",
+    "block": "astralplus:atmospheric_condenser_dummy",
     "running": {
-      "block": "astralgenerators:calvar_casing",
+      "block": "astralplus:atmospheric_condenser_dummy_on",
       "lightlevel": 8
     }
   },

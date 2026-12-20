@@ -1,9 +1,9 @@
 {
   "name": "custommachinery.astralplus.steam_turbine",
   "appearance": {
-    "block": "astralgenerators:steam_turbine_controller",
+    "block": "astralplus:steam_turbine_dummy",
     "running": {
-      "block": "astralgenerators:steam_turbine_controller",
+      "block": "astralplus:steam_turbine_dummy_on",
       "lightlevel": 8
     }
   },

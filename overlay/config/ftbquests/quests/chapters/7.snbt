@@ -11,12 +11,158 @@
 	}
 	default_quest_shape: ""
 	default_hide_dependency_lines: false
+	images: [
+		{
+			x: 8.7d
+			y: 2.2d
+			width: 8.5d
+			height: 8.5d
+			rotation: 0.0d
+			image: "ad_astra:textures/sky/venus.png"
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+		{
+			x: -3.0d
+			y: -1.0d
+			width: 2.5d
+			height: 2.5d
+			rotation: 0.0d
+			image: "ad_astra:textures/painting/mercury.png"
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+		{
+			x: 3.6d
+			y: -1.0d
+			width: 1.5d
+			height: 1.5d
+			rotation: 0.0d
+			image: "createastral:textures/item/portal.png"
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+		{
+			x: 14.2d
+			y: 20.6d
+			width: 9.5d
+			height: 9.5d
+			rotation: 0.0d
+			image: "ad_astra:textures/sky/milky_way.png"
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+		{
+			x: 3.2d
+			y: 6.4d
+			width: 0.75d
+			height: 0.75d
+			rotation: 0.0d
+			image: "farmersdelight:textures/particle/star.png"
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+		{
+			x: 17.5d
+			y: 8.0d
+			width: 0.75d
+			height: 0.75d
+			rotation: 0.0d
+			image: "farmersdelight:textures/particle/star.png"
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+		{
+			x: -1.8d
+			y: 16.6d
+			width: 0.75d
+			height: 0.75d
+			rotation: 0.0d
+			image: "farmersdelight:textures/particle/star.png"
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+		{
+			x: 14.5d
+			y: -1.4d
+			width: 1.0d
+			height: 1.0d
+			rotation: 0.0d
+			image: "minecraft:textures/particle/sga_v.png"
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+		{
+			x: 15.5d
+			y: -1.4d
+			width: 1.0d
+			height: 1.0d
+			rotation: 0.0d
+			image: "minecraft:textures/particle/sga_e.png"
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+		{
+			x: 16.5d
+			y: -1.4d
+			width: 1.0d
+			height: 1.0d
+			rotation: 0.0d
+			image: "minecraft:textures/particle/sga_n.png"
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+		{
+			x: 17.5d
+			y: -1.4d
+			width: 1.0d
+			height: 1.0d
+			rotation: 0.0d
+			image: "minecraft:textures/particle/sga_u.png"
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+		{
+			x: 18.5d
+			y: -1.4d
+			width: 1.0d
+			height: 1.0d
+			rotation: 0.0d
+			image: "minecraft:textures/particle/sga_s.png"
+			hover: [ ]
+			click: ""
+			dev: false
+			corner: false
+		}
+	]
 	quests: [
 		{
 			title: "{ftbquests.chapter.7.quests0.title}"
 			icon: "createastral:astral_singularity"
-			x: 0.0d
-			y: 0.0d
+			x: -1.0d
+			y: 1.0d
 			shape: "pentagon"
 			subtitle: "{ftbquests.chapter.7.quests0.subtitle}"
 			description: [
@@ -37,17 +183,25 @@
 				type: "item"
 				item: "createastral:astral_singularity"
 			}]
-			rewards: [{
-				id: "7065B83A7F0DFA10"
-				type: "xp"
-				xp: 500
-			}]
+			rewards: [
+				{
+					id: "7065B83A7F0DFA10"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "1A5B6189972B30B2"
+					type: "loot"
+					exclude_from_claim_all: true
+					table_id: 1747526165463332193L
+				}
+			]
 		}
 		{
 			title: "{ftbquests.chapter.7.quests1.title}"
 			icon: "astralplus:veiled_stone"
-			x: 1.6d
-			y: -1.2d
+			x: 1.5d
+			y: -0.3d
 			subtitle: "{ftbquests.chapter.7.quests1.subtitle}"
 			description: [
 				"{ftbquests.chapter.7.quests1.description0}"
@@ -62,12 +216,18 @@
 				item: "astralplus:veiled_stone"
 				count: 10L
 			}]
+			rewards: [{
+				id: "100AC3739B35B71A"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 1747526165463332193L
+			}]
 		}
 		{
 			title: "{ftbquests.chapter.7.quests2.title}"
 			icon: "ad_astra:netherite_space_suit"
-			x: 1.6d
-			y: 1.2d
+			x: 1.7d
+			y: 2.0d
 			subtitle: "{ftbquests.chapter.7.quests2.subtitle}"
 			description: ["{ftbquests.chapter.7.quests2.description0}"]
 			dependencies: ["0C71F4631B7D29D2"]
@@ -98,31 +258,40 @@
 		{
 			title: "{ftbquests.chapter.7.quests3.title}"
 			icon: "createastral:astral_conduit"
-			x: 3.2d
-			y: 0.0d
-			shape: "hexagon"
+			x: 3.6d
+			y: 0.9d
+			shape: "octagon"
 			subtitle: "{ftbquests.chapter.7.quests3.subtitle}"
 			description: ["{ftbquests.chapter.7.quests3.description0}"]
 			dependencies: [
 				"6A31579923BA2230"
 				"5FAC2F9FE28509BF"
 			]
+			size: 1.5d
 			id: "5282B40A4BAD98CE"
 			tasks: [{
 				id: "29B5A8E52655CC50"
 				type: "checkmark"
 			}]
+			rewards: [{
+				id: "32FBF5F24E9B0F97"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
 		}
 		{
 			title: "{ftbquests.chapter.7.quests4.title}"
 			icon: "minecraft:leather_helmet"
-			x: 4.8d
-			y: -1.6d
+			x: 5.8d
+			y: -1.0d
 			subtitle: "{ftbquests.chapter.7.quests4.subtitle}"
 			description: [
 				"{ftbquests.chapter.7.quests4.description0}"
 				""
 				"{ftbquests.chapter.7.quests4.description2}"
+				""
+				"{ftbquests.chapter.7.quests4.description4}"
 			]
 			dependencies: ["6ABB785DDCA66BC3"]
 			id: "6EFF918AE226944A"
@@ -133,12 +302,43 @@
 		}
 		{
 			title: "{ftbquests.chapter.7.quests5.title}"
-			icon: "ad_astra:venus_stone"
-			x: 4.8d
-			y: 0.0d
-			shape: "hexagon"
+			icon: "ad_astra:venus_stone_bricks"
+			x: 4.5d
+			y: -2.2d
 			subtitle: "{ftbquests.chapter.7.quests5.subtitle}"
 			description: ["{ftbquests.chapter.7.quests5.description0}"]
+			dependencies: ["6EFF918AE226944A"]
+			optional: true
+			id: "3E6A5D1C4D1D8DD8"
+			tasks: [
+				{
+					id: "35A3FF62075B0F73"
+					type: "item"
+					item: "ad_astra:venus_stone_bricks"
+					count: 64L
+				}
+				{
+					id: "301F3FBCF68631F6"
+					type: "item"
+					item: "ad_astra:venus_pillar"
+					count: 8L
+				}
+			]
+			rewards: [{
+				id: "618F0376CE6E29F4"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
+		}
+		{
+			title: "{ftbquests.chapter.7.quests6.title}"
+			icon: "ad_astra:venus_stone"
+			x: 6.2d
+			y: 1.2d
+			shape: "square"
+			subtitle: "{ftbquests.chapter.7.quests6.subtitle}"
+			description: ["{ftbquests.chapter.7.quests6.description0}"]
 			dependencies: ["5282B40A4BAD98CE"]
 			size: 1.5d
 			id: "6ABB785DDCA66BC3"
@@ -147,14 +347,50 @@
 				type: "dimension"
 				dimension: "ad_astra:venus"
 			}]
+			rewards: [
+				{
+					id: "0C9A0622C6BC1D1D"
+					type: "item"
+					item: "farmersdelight:melon_popsicle"
+					count: 4
+				}
+				{
+					id: "65C493250BFAF8F8"
+					type: "xp"
+					xp: 300
+				}
+			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests6.title}"
+			title: "{ftbquests.chapter.7.quests7.title}"
+			icon: "ad_astra:venus_globe"
+			x: 5.3d
+			y: 3.1d
+			shape: "heart"
+			subtitle: "{ftbquests.chapter.7.quests7.subtitle}"
+			description: ["{ftbquests.chapter.7.quests7.description0}"]
+			dependencies: ["6ABB785DDCA66BC3"]
+			optional: true
+			id: "74BE7BE08FC93970"
+			tasks: [{
+				id: "1B028FEFA43B57D1"
+				type: "item"
+				item: "ad_astra:venus_globe"
+			}]
+			rewards: [{
+				id: "6DF7640650085EB1"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
+		}
+		{
+			title: "{ftbquests.chapter.7.quests8.title}"
 			icon: "ad_astra:sulfur_creeper_spawn_egg"
-			x: 4.8d
-			y: 1.6d
-			subtitle: "{ftbquests.chapter.7.quests6.subtitle}"
-			description: ["{ftbquests.chapter.7.quests6.description0}"]
+			x: 7.7d
+			y: -0.5d
+			subtitle: "{ftbquests.chapter.7.quests8.subtitle}"
+			description: ["{ftbquests.chapter.7.quests8.description0}"]
 			dependencies: ["6ABB785DDCA66BC3"]
 			id: "631E7C69C5059C75"
 			tasks: [
@@ -173,14 +409,20 @@
 					value: 3L
 				}
 			]
+			rewards: [{
+				id: "0E6A270B29AD2FDD"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests7.title}"
-			icon: "ad_astra:venus_stone_bricks"
-			x: 6.4d
-			y: -1.6d
-			subtitle: "{ftbquests.chapter.7.quests7.subtitle}"
-			description: ["{ftbquests.chapter.7.quests7.description0}"]
+			title: "{ftbquests.chapter.7.quests9.title}"
+			icon: "minecraft:golden_sword"
+			x: 9.7d
+			y: 0.5d
+			subtitle: "{ftbquests.chapter.7.quests9.subtitle}"
+			description: ["{ftbquests.chapter.7.quests9.description0}"]
 			dependencies: ["058E6E6D51142B5A"]
 			id: "52B15AD0CD55298D"
 			tasks: [{
@@ -189,14 +431,44 @@
 				icon: "ad_astra:venus_stone_bricks"
 				structure: "ad_astra:pygro_tower"
 			}]
+			rewards: [{
+				id: "11475E5EFFD4B36A"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests8.title}"
+			title: "{ftbquests.chapter.7.quests10.title}"
+			icon: "ad_astra:pygro_spawn_egg"
+			x: 10.6d
+			y: -0.8d
+			subtitle: "{ftbquests.chapter.7.quests10.subtitle}"
+			description: ["{ftbquests.chapter.7.quests10.description0}"]
+			dependencies: ["52B15AD0CD55298D"]
+			optional: true
+			id: "5EB60655504D8EDD"
+			tasks: [{
+				id: "0241BC46A8A13FD0"
+				type: "kill"
+				icon: "ad_astra:pygro_spawn_egg"
+				entity: "ad_astra:pygro"
+				value: 4L
+			}]
+			rewards: [{
+				id: "607EC7B9163152CF"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
+		}
+		{
+			title: "{ftbquests.chapter.7.quests11.title}"
 			icon: "ad_astra:venus_sand"
-			x: 6.4d
-			y: 0.0d
-			subtitle: "{ftbquests.chapter.7.quests8.subtitle}"
-			description: ["{ftbquests.chapter.7.quests8.description0}"]
+			x: 8.4d
+			y: 2.1d
+			subtitle: "{ftbquests.chapter.7.quests11.subtitle}"
+			description: ["{ftbquests.chapter.7.quests11.description0}"]
 			dependencies: ["6ABB785DDCA66BC3"]
 			id: "058E6E6D51142B5A"
 			tasks: [{
@@ -205,18 +477,47 @@
 				icon: "ad_astra:venus_sand"
 				biome: "ad_astra:venus_wastelands"
 			}]
+			rewards: [{
+				id: "5EA42E2DCCFC427A"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 1747526165463332193L
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests9.title}"
+			title: "{ftbquests.chapter.7.quests12.title}"
+			icon: "ad_astra:tier_1_rover"
+			x: 7.6d
+			y: 3.9d
+			shape: "heart"
+			subtitle: "{ftbquests.chapter.7.quests12.subtitle}"
+			description: ["{ftbquests.chapter.7.quests12.description0}"]
+			dependencies: ["058E6E6D51142B5A"]
+			optional: true
+			id: "2DBF57197819E33C"
+			tasks: [{
+				id: "3456D0F650BA8327"
+				type: "item"
+				item: "ad_astra:tier_1_rover"
+			}]
+			rewards: [{
+				id: "090F63CEE4D99984"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
+		}
+		{
+			title: "{ftbquests.chapter.7.quests13.title}"
 			icon: "astralplus:venus_calvar_ore"
-			x: 8.0d
-			y: 0.0d
+			x: 10.4d
+			y: 3.5d
 			shape: "hexagon"
-			subtitle: "{ftbquests.chapter.7.quests9.subtitle}"
+			subtitle: "{ftbquests.chapter.7.quests13.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests9.description0}"
+				"{ftbquests.chapter.7.quests13.description0}"
 				""
-				"{ftbquests.chapter.7.quests9.description2}"
+				"{ftbquests.chapter.7.quests13.description2}"
 			]
 			dependencies: ["058E6E6D51142B5A"]
 			size: 1.5d
@@ -235,7 +536,7 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests10.title}"
+			title: "{ftbquests.chapter.7.quests14.title}"
 			icon: {
 				id: "custommachinery:custom_machine_item"
 				Count: 1b
@@ -243,10 +544,10 @@
 					machine: "createastral:stone_growth_chamber"
 				}
 			}
-			x: 8.0d
-			y: 1.6d
-			subtitle: "{ftbquests.chapter.7.quests10.subtitle}"
-			description: ["{ftbquests.chapter.7.quests10.description0}"]
+			x: 12.0d
+			y: 2.2d
+			subtitle: "{ftbquests.chapter.7.quests14.subtitle}"
+			description: ["{ftbquests.chapter.7.quests14.description0}"]
 			dependencies: ["6764F975E5E4188A"]
 			id: "57EF71D61AAE264E"
 			tasks: [{
@@ -255,14 +556,20 @@
 				item: "ad_astra:venus_cobblestone"
 				count: 256L
 			}]
+			rewards: [{
+				id: "6807B2BC5FD42425"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests11.title}"
+			title: "{ftbquests.chapter.7.quests15.title}"
 			icon: "techreborn:industrial_blast_furnace"
-			x: 9.6d
-			y: 0.0d
-			subtitle: "{ftbquests.chapter.7.quests11.subtitle}"
-			description: ["{ftbquests.chapter.7.quests11.description0}"]
+			x: 12.1d
+			y: 4.8d
+			subtitle: "{ftbquests.chapter.7.quests15.subtitle}"
+			description: ["{ftbquests.chapter.7.quests15.description0}"]
 			dependencies: ["6764F975E5E4188A"]
 			id: "45DCB4C6DE0B5FFF"
 			tasks: [{
@@ -270,14 +577,20 @@
 				type: "item"
 				item: "techreborn:industrial_blast_furnace"
 			}]
+			rewards: [{
+				id: "0190FDB2D2D05037"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 1747526165463332193L
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests12.title}"
+			title: "{ftbquests.chapter.7.quests16.title}"
 			icon: "techreborn:sulfur_dust"
-			x: 9.6d
-			y: 1.6d
-			subtitle: "{ftbquests.chapter.7.quests12.subtitle}"
-			description: ["{ftbquests.chapter.7.quests12.description0}"]
+			x: 13.4d
+			y: 1.3d
+			subtitle: "{ftbquests.chapter.7.quests16.subtitle}"
+			description: ["{ftbquests.chapter.7.quests16.description0}"]
 			dependencies: ["57EF71D61AAE264E"]
 			id: "1152F4616C6DDBF4"
 			tasks: [{
@@ -288,15 +601,15 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests13.title}"
+			title: "{ftbquests.chapter.7.quests17.title}"
 			icon: "astralgenerators:calvar_ingot"
-			x: 11.2d
-			y: 0.0d
-			subtitle: "{ftbquests.chapter.7.quests13.subtitle}"
+			x: 13.5d
+			y: 5.9d
+			subtitle: "{ftbquests.chapter.7.quests17.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests13.description0}"
+				"{ftbquests.chapter.7.quests17.description0}"
 				""
-				"{ftbquests.chapter.7.quests13.description2}"
+				"{ftbquests.chapter.7.quests17.description2}"
 			]
 			dependencies: ["45DCB4C6DE0B5FFF"]
 			id: "3FADB0E92D27551D"
@@ -305,14 +618,19 @@
 				type: "item"
 				item: "astralgenerators:calvar_ingot"
 			}]
+			rewards: [{
+				id: "36A0820F60287981"
+				type: "xp"
+				xp: 250
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests14.title}"
+			title: "{ftbquests.chapter.7.quests18.title}"
 			icon: "astralgenerators:calvar_plate"
-			x: 12.8d
-			y: 0.0d
-			subtitle: "{ftbquests.chapter.7.quests14.subtitle}"
-			description: ["{ftbquests.chapter.7.quests14.description0}"]
+			x: 13.1d
+			y: 7.6d
+			subtitle: "{ftbquests.chapter.7.quests18.subtitle}"
+			description: ["{ftbquests.chapter.7.quests18.description0}"]
 			dependencies: ["3FADB0E92D27551D"]
 			id: "34880546EA0062D6"
 			tasks: [
@@ -329,17 +647,23 @@
 					count: 4L
 				}
 			]
+			rewards: [{
+				id: "7E11EFBEEE0C04FE"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests15.title}"
+			title: "{ftbquests.chapter.7.quests19.title}"
 			icon: "astralgenerators:calvar_casing"
-			x: 14.4d
-			y: 0.0d
-			shape: "hexagon"
-			subtitle: "{ftbquests.chapter.7.quests15.subtitle}"
-			description: ["{ftbquests.chapter.7.quests15.description0}"]
+			x: 11.5d
+			y: 9.5d
+			shape: "square"
+			subtitle: "{ftbquests.chapter.7.quests19.subtitle}"
+			description: ["{ftbquests.chapter.7.quests19.description0}"]
 			dependencies: ["34880546EA0062D6"]
-			size: 1.5d
+			size: 2.0d
 			id: "6FBDE0B51364CB7D"
 			tasks: [{
 				id: "2F8A5D6365DB32D0"
@@ -347,14 +671,22 @@
 				item: "astralgenerators:calvar_casing"
 				count: 16L
 			}]
-			rewards: [{
-				id: "23F151582FEB6AD6"
-				type: "xp"
-				xp: 250
-			}]
+			rewards: [
+				{
+					id: "23F151582FEB6AD6"
+					type: "xp"
+					xp: 250
+				}
+				{
+					id: "2F3F6292B7982DE1"
+					type: "loot"
+					exclude_from_claim_all: true
+					table_id: 4099826996952180318L
+				}
+			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests16.title}"
+			title: "{ftbquests.chapter.7.quests20.title}"
 			icon: {
 				id: "custommachinery:custom_machine_item"
 				Count: 1b
@@ -362,13 +694,13 @@
 					machine: "astralplus:atmospheric_condenser"
 				}
 			}
-			x: 16.0d
-			y: -2.8d
-			subtitle: "{ftbquests.chapter.7.quests16.subtitle}"
+			x: 13.9d
+			y: 9.9d
+			subtitle: "{ftbquests.chapter.7.quests20.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests16.description0}"
+				"{ftbquests.chapter.7.quests20.description0}"
 				""
-				"{ftbquests.chapter.7.quests16.description2}"
+				"{ftbquests.chapter.7.quests20.description2}"
 			]
 			dependencies: ["6FBDE0B51364CB7D"]
 			id: "4E8AF8D882B62A82"
@@ -384,14 +716,28 @@
 				}
 				match_nbt: true
 			}]
+			rewards: [
+				{
+					id: "7EF2F1E433A4F05A"
+					type: "item"
+					item: "create:fluid_tank"
+					count: 4
+				}
+				{
+					id: "1E6A4D3D907CF040"
+					type: "loot"
+					exclude_from_claim_all: true
+					table_id: 4099826996952180318L
+				}
+			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests17.title}"
+			title: "{ftbquests.chapter.7.quests21.title}"
 			icon: "astralgenerators:high_magnetic_coil"
-			x: 16.0d
-			y: 0.7d
-			subtitle: "{ftbquests.chapter.7.quests17.subtitle}"
-			description: ["{ftbquests.chapter.7.quests17.description0}"]
+			x: 10.6d
+			y: 11.7d
+			subtitle: "{ftbquests.chapter.7.quests21.subtitle}"
+			description: ["{ftbquests.chapter.7.quests21.description0}"]
 			dependencies: ["6FBDE0B51364CB7D"]
 			id: "0F1F09F5FB1127A9"
 			tasks: [{
@@ -402,7 +748,7 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests18.title}"
+			title: "{ftbquests.chapter.7.quests22.title}"
 			icon: {
 				id: "custommachinery:custom_machine_item"
 				Count: 1b
@@ -410,10 +756,10 @@
 					machine: "astralplus:steam_boiler"
 				}
 			}
-			x: 16.0d
-			y: 2.8d
-			subtitle: "{ftbquests.chapter.7.quests18.subtitle}"
-			description: ["{ftbquests.chapter.7.quests18.description0}"]
+			x: 9.2d
+			y: 9.0d
+			subtitle: "{ftbquests.chapter.7.quests22.subtitle}"
+			description: ["{ftbquests.chapter.7.quests22.description0}"]
 			dependencies: ["6FBDE0B51364CB7D"]
 			id: "4BA4CD3B89373462"
 			tasks: [{
@@ -430,12 +776,12 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests19.title}"
+			title: "{ftbquests.chapter.7.quests23.title}"
 			icon: "astralgenerators:matrix_casing"
-			x: 16.8d
-			y: -0.9d
-			subtitle: "{ftbquests.chapter.7.quests19.subtitle}"
-			description: ["{ftbquests.chapter.7.quests19.description0}"]
+			x: 12.3d
+			y: 11.8d
+			subtitle: "{ftbquests.chapter.7.quests23.subtitle}"
+			description: ["{ftbquests.chapter.7.quests23.description0}"]
 			dependencies: ["6FBDE0B51364CB7D"]
 			id: "124DC14907D8528A"
 			tasks: [{
@@ -444,14 +790,20 @@
 				item: "astralgenerators:matrix_casing"
 				count: 20L
 			}]
+			rewards: [{
+				id: "17FCFC719C1F57CC"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests20.title}"
+			title: "{ftbquests.chapter.7.quests24.title}"
 			icon: "kubejs:venusian_atmosphere_bucket"
-			x: 17.6d
-			y: -2.8d
-			subtitle: "{ftbquests.chapter.7.quests20.subtitle}"
-			description: ["{ftbquests.chapter.7.quests20.description0}"]
+			x: 15.5d
+			y: 10.8d
+			subtitle: "{ftbquests.chapter.7.quests24.subtitle}"
+			description: ["{ftbquests.chapter.7.quests24.description0}"]
 			dependencies: ["4E8AF8D882B62A82"]
 			min_required_tasks: 1
 			id: "017F716F9D9743AD"
@@ -459,7 +811,7 @@
 				{
 					id: "25C5D810F1C7B7A7"
 					type: "item"
-					title: "{ftbquests.chapter.7.quests20.tasks0.title}"
+					title: "{ftbquests.chapter.7.quests24.tasks0.title}"
 					item: {
 						id: "techreborn:cell"
 						Count: 1b
@@ -477,12 +829,12 @@
 			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests21.title}"
+			title: "{ftbquests.chapter.7.quests25.title}"
 			icon: "techreborn:fusion_coil"
-			x: 17.6d
-			y: 0.7d
-			subtitle: "{ftbquests.chapter.7.quests21.subtitle}"
-			description: ["{ftbquests.chapter.7.quests21.description0}"]
+			x: 10.2d
+			y: 13.2d
+			subtitle: "{ftbquests.chapter.7.quests25.subtitle}"
+			description: ["{ftbquests.chapter.7.quests25.description0}"]
 			dependencies: ["0F1F09F5FB1127A9"]
 			id: "5F7D35FA53EC3111"
 			tasks: [{
@@ -491,9 +843,15 @@
 				item: "techreborn:fusion_coil"
 				count: 3L
 			}]
+			rewards: [{
+				id: "147070EF7E114E1C"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 1747526165463332193L
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests22.title}"
+			title: "{ftbquests.chapter.7.quests26.title}"
 			icon: {
 				id: "custommachinery:custom_machine_item"
 				Count: 1b
@@ -501,13 +859,13 @@
 					machine: "astralplus:steam_turbine"
 				}
 			}
-			x: 17.6d
-			y: 2.8d
-			subtitle: "{ftbquests.chapter.7.quests22.subtitle}"
+			x: 7.6d
+			y: 9.9d
+			subtitle: "{ftbquests.chapter.7.quests26.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests22.description0}"
+				"{ftbquests.chapter.7.quests26.description0}"
 				""
-				"{ftbquests.chapter.7.quests22.description2}"
+				"{ftbquests.chapter.7.quests26.description2}"
 			]
 			dependencies: ["4BA4CD3B89373462"]
 			id: "74910F17C2DF02C3"
@@ -523,14 +881,20 @@
 				}
 				match_nbt: true
 			}]
+			rewards: [{
+				id: "54B0E6F0ADDFF35C"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests23.title}"
+			title: "{ftbquests.chapter.7.quests27.title}"
 			icon: "create:hose_pulley"
-			x: 18.4d
-			y: 4.4d
-			subtitle: "{ftbquests.chapter.7.quests23.subtitle}"
-			description: ["{ftbquests.chapter.7.quests23.description0}"]
+			x: 9.0d
+			y: 10.6d
+			subtitle: "{ftbquests.chapter.7.quests27.subtitle}"
+			description: ["{ftbquests.chapter.7.quests27.description0}"]
 			dependencies: ["4BA4CD3B89373462"]
 			id: "7F247ED1F851D547"
 			tasks: [{
@@ -538,9 +902,15 @@
 				type: "item"
 				item: "create:hose_pulley"
 			}]
+			rewards: [{
+				id: "366796FC6EAF7B2D"
+				type: "item"
+				item: "create:fluid_pipe"
+				count: 32
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests24.title}"
+			title: "{ftbquests.chapter.7.quests28.title}"
 			icon: {
 				id: "custommachinery:custom_machine_item"
 				Count: 1b
@@ -548,11 +918,13 @@
 					machine: "astralplus:atmospheric_fractionator"
 				}
 			}
-			x: 19.2d
-			y: -2.8d
-			subtitle: "{ftbquests.chapter.7.quests24.subtitle}"
-			description: ["{ftbquests.chapter.7.quests24.description0}"]
+			x: 15.1d
+			y: 12.6d
+			shape: "rsquare"
+			subtitle: "{ftbquests.chapter.7.quests28.subtitle}"
+			description: ["{ftbquests.chapter.7.quests28.description0}"]
 			dependencies: ["017F716F9D9743AD"]
+			size: 1.25d
 			id: "0DB9A175CBB555A2"
 			tasks: [{
 				id: "4D8990E14478EFA0"
@@ -566,17 +938,68 @@
 				}
 				match_nbt: true
 			}]
+			rewards: [
+				{
+					id: "16BEB58877D1CC5F"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "677410E969203477"
+					type: "loot"
+					exclude_from_claim_all: true
+					table_id: 4099826996952180318L
+				}
+			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests25.title}"
-			icon: "astralgenerators:calvar_casing"
-			x: 19.2d
-			y: 0.0d
-			subtitle: "{ftbquests.chapter.7.quests25.subtitle}"
+			title: "{ftbquests.chapter.7.quests29.title}"
+			icon: "ad_astra:cryo_fuel_bucket"
+			x: 16.7d
+			y: 14.3d
+			subtitle: "{ftbquests.chapter.7.quests29.subtitle}"
+			description: ["{ftbquests.chapter.7.quests29.description0}"]
+			dependencies: ["0DB9A175CBB555A2"]
+			optional: true
+			min_required_tasks: 1
+			id: "1D45B01AB2D676A4"
+			tasks: [
+				{
+					id: "548F657F61952440"
+					type: "item"
+					title: "{ftbquests.chapter.7.quests29.tasks0.title}"
+					item: {
+						id: "techreborn:cell"
+						Count: 1b
+						tag: {
+							fluid: "ad_astra:cryo_fuel"
+						}
+					}
+					match_nbt: true
+				}
+				{
+					id: "4DE75DB647018B14"
+					type: "item"
+					item: "ad_astra:cryo_fuel_bucket"
+				}
+			]
+			rewards: [{
+				id: "504E71DA3F9428AB"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
+		}
+		{
+			title: "{ftbquests.chapter.7.quests30.title}"
+			icon: "techreborn:superconductor"
+			x: 11.6d
+			y: 13.7d
+			subtitle: "{ftbquests.chapter.7.quests30.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests25.description0}"
+				"{ftbquests.chapter.7.quests30.description0}"
 				""
-				"{ftbquests.chapter.7.quests25.description2}"
+				"{ftbquests.chapter.7.quests30.description2}"
 			]
 			dependencies: [
 				"124DC14907D8528A"
@@ -589,14 +1012,20 @@
 				item: "astralgenerators:calvar_casing"
 				count: 80L
 			}]
+			rewards: [{
+				id: "5519D6C73E7613C9"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests26.title}"
+			title: "{ftbquests.chapter.7.quests31.title}"
 			icon: "techreborn:high_voltage_su"
-			x: 19.2d
-			y: 2.8d
-			subtitle: "{ftbquests.chapter.7.quests26.subtitle}"
-			description: ["{ftbquests.chapter.7.quests26.description0}"]
+			x: 6.6d
+			y: 11.2d
+			subtitle: "{ftbquests.chapter.7.quests31.subtitle}"
+			description: ["{ftbquests.chapter.7.quests31.description0}"]
 			dependencies: ["74910F17C2DF02C3"]
 			id: "4ED8BC7D0D0D9363"
 			tasks: [{
@@ -606,12 +1035,12 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests27.title}"
+			title: "{ftbquests.chapter.7.quests32.title}"
 			icon: "techreborn:sulfuric_acid_bucket"
-			x: 20.8d
-			y: -4.4d
-			subtitle: "{ftbquests.chapter.7.quests27.subtitle}"
-			description: ["{ftbquests.chapter.7.quests27.description0}"]
+			x: 17.0d
+			y: 12.8d
+			subtitle: "{ftbquests.chapter.7.quests32.subtitle}"
+			description: ["{ftbquests.chapter.7.quests32.description0}"]
 			dependencies: ["0DB9A175CBB555A2"]
 			min_required_tasks: 1
 			id: "1421968C106CCC04"
@@ -619,7 +1048,7 @@
 				{
 					id: "40BE091851F397D4"
 					type: "item"
-					title: "{ftbquests.chapter.7.quests27.tasks0.title}"
+					title: "{ftbquests.chapter.7.quests32.tasks0.title}"
 					item: {
 						id: "techreborn:cell"
 						Count: 1b
@@ -637,12 +1066,12 @@
 			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests28.title}"
+			title: "{ftbquests.chapter.7.quests33.title}"
 			icon: "techreborn:deuterium_bucket"
-			x: 20.8d
-			y: -2.8d
-			subtitle: "{ftbquests.chapter.7.quests28.subtitle}"
-			description: ["{ftbquests.chapter.7.quests28.description0}"]
+			x: 14.1d
+			y: 14.2d
+			subtitle: "{ftbquests.chapter.7.quests33.subtitle}"
+			description: ["{ftbquests.chapter.7.quests33.description0}"]
 			dependencies: ["0DB9A175CBB555A2"]
 			min_required_tasks: 1
 			id: "403D73BE0FAFB537"
@@ -650,7 +1079,7 @@
 				{
 					id: "0B1C30CD869E2D17"
 					type: "item"
-					title: "{ftbquests.chapter.7.quests28.tasks0.title}"
+					title: "{ftbquests.chapter.7.quests33.tasks0.title}"
 					item: {
 						id: "techreborn:cell"
 						Count: 1b
@@ -668,7 +1097,7 @@
 			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests29.title}"
+			title: "{ftbquests.chapter.7.quests34.title}"
 			icon: {
 				id: "custommachinery:custom_machine_item"
 				Count: 1b
@@ -676,10 +1105,10 @@
 					machine: "astralplus:fusion_reactor"
 				}
 			}
-			x: 20.8d
-			y: 0.0d
-			subtitle: "{ftbquests.chapter.7.quests29.subtitle}"
-			description: ["{ftbquests.chapter.7.quests29.description0}"]
+			x: 11.3d
+			y: 15.1d
+			subtitle: "{ftbquests.chapter.7.quests34.subtitle}"
+			description: ["{ftbquests.chapter.7.quests34.description0}"]
 			dependencies: ["681919513EC609C6"]
 			id: "3B0064BC1C84F493"
 			tasks: [{
@@ -694,15 +1123,21 @@
 				}
 				match_nbt: true
 			}]
+			rewards: [{
+				id: "630F2E6F11DA097F"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests30.title}"
+			title: "{ftbquests.chapter.7.quests35.title}"
 			icon: "astralgenerators:steam_turbine_vent"
-			x: 20.8d
-			y: 2.8d
+			x: 7.6d
+			y: 12.8d
 			shape: "square"
-			subtitle: "{ftbquests.chapter.7.quests30.subtitle}"
-			description: ["{ftbquests.chapter.7.quests30.description0}"]
+			subtitle: "{ftbquests.chapter.7.quests35.subtitle}"
+			description: ["{ftbquests.chapter.7.quests35.description0}"]
 			dependencies: [
 				"4ED8BC7D0D0D9363"
 				"7F247ED1F851D547"
@@ -713,14 +1148,22 @@
 				id: "01DF819D2E8845E3"
 				type: "checkmark"
 			}]
-			rewards: [{
-				id: "378DB832918EC79B"
-				type: "xp"
-				xp: 250
-			}]
+			rewards: [
+				{
+					id: "378DB832918EC79B"
+					type: "xp"
+					xp: 250
+				}
+				{
+					id: "171949B41821F11B"
+					type: "loot"
+					exclude_from_claim_all: true
+					table_id: 4099826996952180318L
+				}
+			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests31.title}"
+			title: "{ftbquests.chapter.7.quests36.title}"
 			icon: {
 				id: "custommachinery:custom_machine_item"
 				Count: 1b
@@ -728,10 +1171,10 @@
 					machine: "createastral:gas_mixer"
 				}
 			}
-			x: 22.4d
-			y: -2.8d
-			subtitle: "{ftbquests.chapter.7.quests31.subtitle}"
-			description: ["{ftbquests.chapter.7.quests31.description0}"]
+			x: 13.3d
+			y: 15.6d
+			subtitle: "{ftbquests.chapter.7.quests36.subtitle}"
+			description: ["{ftbquests.chapter.7.quests36.description0}"]
 			dependencies: ["403D73BE0FAFB537"]
 			id: "002584D7CEDDE179"
 			tasks: [{
@@ -748,12 +1191,12 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests32.title}"
+			title: "{ftbquests.chapter.7.quests37.title}"
 			icon: "techreborn:tritium_bucket"
-			x: 24.0d
-			y: -2.8d
-			subtitle: "{ftbquests.chapter.7.quests32.subtitle}"
-			description: ["{ftbquests.chapter.7.quests32.description0}"]
+			x: 12.4d
+			y: 17.0d
+			subtitle: "{ftbquests.chapter.7.quests37.subtitle}"
+			description: ["{ftbquests.chapter.7.quests37.description0}"]
 			dependencies: ["002584D7CEDDE179"]
 			min_required_tasks: 1
 			id: "798C9C1E4C6B87F8"
@@ -761,7 +1204,7 @@
 				{
 					id: "3F9E82CC2AFF5E61"
 					type: "item"
-					title: "{ftbquests.chapter.7.quests32.tasks0.title}"
+					title: "{ftbquests.chapter.7.quests37.tasks0.title}"
 					item: {
 						id: "techreborn:cell"
 						Count: 1b
@@ -779,13 +1222,13 @@
 			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests33.title}"
+			title: "{ftbquests.chapter.7.quests38.title}"
 			icon: "minecraft:flint_and_steel"
-			x: 24.0d
-			y: 0.0d
+			x: 10.0d
+			y: 16.5d
 			shape: "hexagon"
-			subtitle: "{ftbquests.chapter.7.quests33.subtitle}"
-			description: ["{ftbquests.chapter.7.quests33.description0}"]
+			subtitle: "{ftbquests.chapter.7.quests38.subtitle}"
+			description: ["{ftbquests.chapter.7.quests38.description0}"]
 			dependencies: [
 				"3B0064BC1C84F493"
 				"3FBD5C67D25F314D"
@@ -797,18 +1240,30 @@
 				id: "6DC906C96C5EF71B"
 				type: "checkmark"
 			}]
+			rewards: [
+				{
+					id: "67C6CBEDF3649E58"
+					type: "xp"
+					xp: 1000
+				}
+				{
+					id: "03CA3A4987D85831"
+					type: "loot"
+					exclude_from_claim_all: true
+					table_id: 4099826996952180318L
+				}
+			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests34.title}"
+			title: "{ftbquests.chapter.7.quests39.title}"
 			icon: "kubejs:plasma_fluid_bucket"
-			x: 26.0d
-			y: -1.3d
-			shape: "hexagon"
-			subtitle: "{ftbquests.chapter.7.quests34.subtitle}"
+			x: 7.8d
+			y: 17.8d
+			subtitle: "{ftbquests.chapter.7.quests39.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests34.description0}"
+				"{ftbquests.chapter.7.quests39.description0}"
 				""
-				"{ftbquests.chapter.7.quests34.description2}"
+				"{ftbquests.chapter.7.quests39.description2}"
 			]
 			dependencies: ["3B37E01EC6D844EA"]
 			size: 1.5d
@@ -818,7 +1273,7 @@
 				{
 					id: "3E7AD69A68DA3ECF"
 					type: "item"
-					title: "{ftbquests.chapter.7.quests34.tasks0.title}"
+					title: "{ftbquests.chapter.7.quests39.tasks0.title}"
 					item: {
 						id: "techreborn:cell"
 						Count: 1b
@@ -841,12 +1296,12 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests35.title}"
+			title: "{ftbquests.chapter.7.quests40.title}"
 			icon: "techreborn:helium3_bucket"
-			x: 26.0d
-			y: 1.3d
-			subtitle: "{ftbquests.chapter.7.quests35.subtitle}"
-			description: ["{ftbquests.chapter.7.quests35.description0}"]
+			x: 7.8d
+			y: 14.8d
+			subtitle: "{ftbquests.chapter.7.quests40.subtitle}"
+			description: ["{ftbquests.chapter.7.quests40.description0}"]
 			dependencies: ["3B37E01EC6D844EA"]
 			min_required_tasks: 1
 			id: "2A0BE42AA9E1FB02"
@@ -854,7 +1309,7 @@
 				{
 					id: "0810719B1B0C53B4"
 					type: "item"
-					title: "{ftbquests.chapter.7.quests35.tasks0.title}"
+					title: "{ftbquests.chapter.7.quests40.tasks0.title}"
 					item: {
 						id: "techreborn:cell"
 						Count: 1b
@@ -872,15 +1327,15 @@
 			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests36.title}"
+			title: "{ftbquests.chapter.7.quests41.title}"
 			icon: "kubejs:molten_calvar_bucket"
-			x: 27.6d
-			y: -1.3d
-			subtitle: "{ftbquests.chapter.7.quests36.subtitle}"
+			x: 5.8d
+			y: 18.0d
+			subtitle: "{ftbquests.chapter.7.quests41.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests36.description0}"
+				"{ftbquests.chapter.7.quests41.description0}"
 				""
-				"{ftbquests.chapter.7.quests36.description2}"
+				"{ftbquests.chapter.7.quests41.description2}"
 			]
 			dependencies: ["16C7505502F541B1"]
 			min_required_tasks: 1
@@ -889,7 +1344,7 @@
 				{
 					id: "5F0BA549E09447EA"
 					type: "item"
-					title: "{ftbquests.chapter.7.quests36.tasks0.title}"
+					title: "{ftbquests.chapter.7.quests41.tasks0.title}"
 					item: {
 						id: "techreborn:cell"
 						Count: 1b
@@ -907,12 +1362,12 @@
 			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests37.title}"
+			title: "{ftbquests.chapter.7.quests42.title}"
 			icon: "astralgenerators:calvar_nugget"
-			x: 29.2d
-			y: -1.3d
-			subtitle: "{ftbquests.chapter.7.quests37.subtitle}"
-			description: ["{ftbquests.chapter.7.quests37.description0}"]
+			x: 4.2d
+			y: 17.0d
+			subtitle: "{ftbquests.chapter.7.quests42.subtitle}"
+			description: ["{ftbquests.chapter.7.quests42.description0}"]
 			dependencies: ["47C79E542EE02E90"]
 			id: "3D0AE0AC0F2855C0"
 			tasks: [{
@@ -923,21 +1378,21 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests38.title}"
+			title: "{ftbquests.chapter.7.quests43.title}"
 			icon: "astralgenerators:calvar_block"
-			x: 30.8d
-			y: -3.0d
-			shape: "hexagon"
-			subtitle: "{ftbquests.chapter.7.quests38.subtitle}"
+			x: 4.0d
+			y: 18.8d
+			shape: "diamond"
+			subtitle: "{ftbquests.chapter.7.quests43.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests38.description0}"
+				"{ftbquests.chapter.7.quests43.description0}"
 				""
-				"{ftbquests.chapter.7.quests38.description2}"
+				"{ftbquests.chapter.7.quests43.description2}"
 				""
-				"{ftbquests.chapter.7.quests38.description4}"
+				"{ftbquests.chapter.7.quests43.description4}"
 			]
 			dependencies: ["3D0AE0AC0F2855C0"]
-			size: 1.5d
+			size: 1.25d
 			id: "62E8386A6A99A4D8"
 			tasks: [{
 				id: "128E52EC12E2C8A9"
@@ -953,12 +1408,12 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests39.title}"
+			title: "{ftbquests.chapter.7.quests44.title}"
 			icon: "astralplus:calvar_pin"
-			x: 30.8d
-			y: -1.3d
-			subtitle: "{ftbquests.chapter.7.quests39.subtitle}"
-			description: ["{ftbquests.chapter.7.quests39.description0}"]
+			x: 3.6d
+			y: 15.2d
+			subtitle: "{ftbquests.chapter.7.quests44.subtitle}"
+			description: ["{ftbquests.chapter.7.quests44.description0}"]
 			dependencies: ["3D0AE0AC0F2855C0"]
 			id: "5D9D81DF5316B5ED"
 			tasks: [{
@@ -969,16 +1424,16 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests40.title}"
+			title: "{ftbquests.chapter.7.quests45.title}"
 			icon: "astralplus:calvar_processor"
-			x: 32.4d
-			y: 0.0d
-			shape: "hexagon"
-			subtitle: "{ftbquests.chapter.7.quests40.subtitle}"
+			x: 3.3d
+			y: 11.8d
+			shape: "rsquare"
+			subtitle: "{ftbquests.chapter.7.quests45.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests40.description0}"
+				"{ftbquests.chapter.7.quests45.description0}"
 				""
-				"{ftbquests.chapter.7.quests40.description2}"
+				"{ftbquests.chapter.7.quests45.description2}"
 			]
 			dependencies: [
 				"5D9D81DF5316B5ED"
@@ -991,19 +1446,27 @@
 				type: "item"
 				item: "astralplus:calvar_processor"
 			}]
-			rewards: [{
-				id: "0CFF3A006C52438A"
-				type: "xp"
-				xp: 500
-			}]
+			rewards: [
+				{
+					id: "0CFF3A006C52438A"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "3E6EB19A738F35CA"
+					type: "loot"
+					exclude_from_claim_all: true
+					table_id: 4099826996952180318L
+				}
+			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests41.title}"
+			title: "{ftbquests.chapter.7.quests46.title}"
 			icon: "astralplus:igneous_offering"
-			x: 32.4d
-			y: 1.7d
-			subtitle: "{ftbquests.chapter.7.quests41.subtitle}"
-			description: ["{ftbquests.chapter.7.quests41.description0}"]
+			x: 1.7d
+			y: 9.4d
+			subtitle: "{ftbquests.chapter.7.quests46.subtitle}"
+			description: ["{ftbquests.chapter.7.quests46.description0}"]
 			dependencies: ["0BADA4A144C05EF7"]
 			id: "3596AE70BBEF0EEC"
 			tasks: [{
@@ -1013,17 +1476,17 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests42.title}"
+			title: "{ftbquests.chapter.7.quests47.title}"
 			icon: "astralplus:shimmer_altar"
-			x: 34.0d
-			y: 1.7d
-			subtitle: "{ftbquests.chapter.7.quests42.subtitle}"
+			x: 0.7d
+			y: 11.5d
+			subtitle: "{ftbquests.chapter.7.quests47.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests42.description0}"
+				"{ftbquests.chapter.7.quests47.description0}"
 				""
-				"{ftbquests.chapter.7.quests42.description2}"
+				"{ftbquests.chapter.7.quests47.description2}"
 				""
-				"{ftbquests.chapter.7.quests42.description4}"
+				"{ftbquests.chapter.7.quests47.description4}"
 			]
 			dependencies: ["0BADA4A144C05EF7"]
 			id: "26DC2D6108FE701F"
@@ -1034,22 +1497,22 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests43.title}"
+			title: "{ftbquests.chapter.7.quests48.title}"
 			icon: "astraladditions:shimmer_blaze_rod"
-			x: 34.0d
-			y: 3.5d
+			x: -0.6d
+			y: 8.9d
 			shape: "gear"
-			subtitle: "{ftbquests.chapter.7.quests43.subtitle}"
+			subtitle: "{ftbquests.chapter.7.quests48.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests43.description0}"
+				"{ftbquests.chapter.7.quests48.description0}"
 				""
-				"{ftbquests.chapter.7.quests43.description2}"
+				"{ftbquests.chapter.7.quests48.description2}"
 			]
 			dependencies: [
 				"3596AE70BBEF0EEC"
 				"26DC2D6108FE701F"
 			]
-			size: 1.5d
+			size: 2.0d
 			id: "0A901F5855B1BE3D"
 			tasks: [{
 				id: "08D89393923D8007"
@@ -1058,15 +1521,23 @@
 				entity: "astraladditions:shimmer_blaze"
 				value: 1L
 			}]
-			rewards: [{
-				id: "51C4A98B51F93E15"
-				type: "item"
-				item: "create:experience_nugget"
-				count: 128
-			}]
+			rewards: [
+				{
+					id: "51C4A98B51F93E15"
+					type: "item"
+					item: "create:experience_nugget"
+					count: 128
+				}
+				{
+					id: "25CC6A07589AFCEF"
+					type: "loot"
+					exclude_from_claim_all: true
+					table_id: 4099826996952180318L
+				}
+			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests44.title}"
+			title: "{ftbquests.chapter.7.quests49.title}"
 			icon: {
 				id: "custommachinery:custom_machine_item"
 				Count: 1b
@@ -1074,10 +1545,10 @@
 					machine: "astralplus:plasma_forge"
 				}
 			}
-			x: 35.6d
-			y: 0.0d
-			subtitle: "{ftbquests.chapter.7.quests44.subtitle}"
-			description: ["{ftbquests.chapter.7.quests44.description0}"]
+			x: 0.2d
+			y: 13.4d
+			subtitle: "{ftbquests.chapter.7.quests49.subtitle}"
+			description: ["{ftbquests.chapter.7.quests49.description0}"]
 			dependencies: [
 				"11452B9750FFA046"
 				"0BADA4A144C05EF7"
@@ -1095,17 +1566,23 @@
 				}
 				match_nbt: true
 			}]
+			rewards: [{
+				id: "612691F2420165FB"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests45.title}"
+			title: "{ftbquests.chapter.7.quests50.title}"
 			icon: "astralplus:shimmer_blaze_core"
-			x: 35.6d
-			y: 3.5d
-			subtitle: "{ftbquests.chapter.7.quests45.subtitle}"
+			x: -1.9d
+			y: 11.0d
+			subtitle: "{ftbquests.chapter.7.quests50.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests45.description0}"
+				"{ftbquests.chapter.7.quests50.description0}"
 				""
-				"{ftbquests.chapter.7.quests45.description2}"
+				"{ftbquests.chapter.7.quests50.description2}"
 			]
 			dependencies: ["0A901F5855B1BE3D"]
 			id: "11452B9750FFA046"
@@ -1116,12 +1593,12 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests46.title}"
-			icon: "astralgenerators:calvar_casing"
-			x: 37.2d
-			y: 0.0d
-			subtitle: "{ftbquests.chapter.7.quests46.subtitle}"
-			description: ["{ftbquests.chapter.7.quests46.description0}"]
+			title: "{ftbquests.chapter.7.quests51.title}"
+			icon: "minecraft:anvil"
+			x: 1.8d
+			y: 18.6d
+			subtitle: "{ftbquests.chapter.7.quests51.subtitle}"
+			description: ["{ftbquests.chapter.7.quests51.description0}"]
 			dependencies: [
 				"79CFAA3A65515D5E"
 				"62E8386A6A99A4D8"
@@ -1143,12 +1620,12 @@
 			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests47.title}"
+			title: "{ftbquests.chapter.7.quests52.title}"
 			icon: "astralplus:acid_catalyst"
-			x: 38.8d
-			y: -1.6d
-			subtitle: "{ftbquests.chapter.7.quests47.subtitle}"
-			description: ["{ftbquests.chapter.7.quests47.description0}"]
+			x: 1.0d
+			y: 20.3d
+			subtitle: "{ftbquests.chapter.7.quests52.subtitle}"
+			description: ["{ftbquests.chapter.7.quests52.description0}"]
 			dependencies: ["66A69A7E1DDB4AA1"]
 			id: "3B5042889A8623BB"
 			tasks: [{
@@ -1163,40 +1640,48 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests48.title}"
+			title: "{ftbquests.chapter.7.quests53.title}"
 			icon: "astralplus:hyperbaric_ingot"
-			x: 40.4d
-			y: 0.0d
+			x: 3.4d
+			y: 20.9d
 			shape: "hexagon"
-			subtitle: "{ftbquests.chapter.7.quests48.subtitle}"
-			description: ["{ftbquests.chapter.7.quests48.description0}"]
+			subtitle: "{ftbquests.chapter.7.quests53.subtitle}"
+			description: ["{ftbquests.chapter.7.quests53.description0}"]
 			dependencies: [
 				"66A69A7E1DDB4AA1"
 				"3B5042889A8623BB"
 			]
-			size: 1.75d
+			size: 1.5d
 			id: "17796E61F3441445"
 			tasks: [{
 				id: "4D51AE09C6206C8C"
 				type: "item"
 				item: "astralplus:hyperbaric_ingot"
 			}]
-			rewards: [{
-				id: "70FC922862A2583B"
-				type: "xp"
-				xp: 500
-			}]
+			rewards: [
+				{
+					id: "70FC922862A2583B"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "5FE3703DA0B2431C"
+					type: "loot"
+					exclude_from_claim_all: true
+					table_id: 4099826996952180318L
+				}
+			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests49.title}"
+			title: "{ftbquests.chapter.7.quests54.title}"
 			icon: "astraladditions:fragile_item_3"
-			x: 42.2d
-			y: 0.0d
-			subtitle: "{ftbquests.chapter.7.quests49.subtitle}"
+			x: 5.5d
+			y: 21.3d
+			subtitle: "{ftbquests.chapter.7.quests54.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests49.description0}"
+				"{ftbquests.chapter.7.quests54.description0}"
 				""
-				"{ftbquests.chapter.7.quests49.description2}"
+				"{ftbquests.chapter.7.quests54.description2}"
 			]
 			dependencies: ["17796E61F3441445"]
 			min_required_tasks: 1
@@ -1214,19 +1699,19 @@
 			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests50.title}"
+			title: "{ftbquests.chapter.7.quests55.title}"
 			icon: "astralplus:hyperbaric_ingot"
-			x: 43.0d
-			y: -2.0d
-			subtitle: "{ftbquests.chapter.7.quests50.subtitle}"
+			x: 5.7d
+			y: 19.7d
+			subtitle: "{ftbquests.chapter.7.quests55.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests50.description0}"
+				"{ftbquests.chapter.7.quests55.description0}"
 				""
-				"{ftbquests.chapter.7.quests50.description2}"
+				"{ftbquests.chapter.7.quests55.description2}"
 				""
-				"{ftbquests.chapter.7.quests50.description4}"
+				"{ftbquests.chapter.7.quests55.description4}"
 				""
-				"{ftbquests.chapter.7.quests50.description6}"
+				"{ftbquests.chapter.7.quests55.description6}"
 			]
 			dependencies: ["17796E61F3441445"]
 			id: "70C76DFF44CA79B5"
@@ -1236,17 +1721,23 @@
 				item: "astralplus:hyperbaric_ingot"
 				count: 42L
 			}]
+			rewards: [{
+				id: "65A6F2FC5EAA2059"
+				type: "loot"
+				exclude_from_claim_all: true
+				table_id: 4099826996952180318L
+			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests51.title}"
+			title: "{ftbquests.chapter.7.quests56.title}"
 			icon: "astralplus:plasma_thruster"
-			x: 43.8d
-			y: 0.0d
-			subtitle: "{ftbquests.chapter.7.quests51.subtitle}"
+			x: 7.3d
+			y: 20.9d
+			subtitle: "{ftbquests.chapter.7.quests56.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests51.description0}"
+				"{ftbquests.chapter.7.quests56.description0}"
 				""
-				"{ftbquests.chapter.7.quests51.description2}"
+				"{ftbquests.chapter.7.quests56.description2}"
 			]
 			dependencies: ["5FD925F2539358BC"]
 			min_required_tasks: 1
@@ -1264,18 +1755,18 @@
 			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests52.title}"
+			title: "{ftbquests.chapter.7.quests57.title}"
 			icon: "astralplus:plasma_thruster"
-			x: 45.6d
-			y: 0.0d
-			shape: "hexagon"
-			subtitle: "{ftbquests.chapter.7.quests52.subtitle}"
-			description: ["{ftbquests.chapter.7.quests52.description0}"]
+			x: 9.0d
+			y: 20.2d
+			shape: "square"
+			subtitle: "{ftbquests.chapter.7.quests57.subtitle}"
+			description: ["{ftbquests.chapter.7.quests57.description0}"]
 			dependencies: [
 				"4D11965850A594A7"
 				"70C76DFF44CA79B5"
 			]
-			size: 1.75d
+			size: 1.5d
 			min_required_tasks: 1
 			id: "4745A21E974BFC5F"
 			tasks: [
@@ -1290,37 +1781,30 @@
 					type: "checkmark"
 				}
 			]
-			rewards: [{
-				id: "236188EE4444E2DF"
-				type: "xp"
-				xp: 500
-			}]
+			rewards: [
+				{
+					id: "236188EE4444E2DF"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "3BF5420050E63F23"
+					type: "loot"
+					exclude_from_claim_all: true
+					table_id: 4099826996952180318L
+				}
+			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests53.title}"
-			icon: "createastral:astral_singularity"
-			x: 47.4d
-			y: -1.3d
-			subtitle: "{ftbquests.chapter.7.quests53.subtitle}"
-			description: ["{ftbquests.chapter.7.quests53.description0}"]
-			dependencies: ["4745A21E974BFC5F"]
-			id: "4EE0A8D3DBDD9552"
-			tasks: [{
-				id: "1F65F26099F24103"
-				type: "item"
-				item: "createastral:astral_singularity"
-			}]
-		}
-		{
-			title: "{ftbquests.chapter.7.quests54.title}"
+			title: "{ftbquests.chapter.7.quests58.title}"
 			icon: "astralplus:helium3_cell"
-			x: 47.4d
-			y: 1.3d
-			subtitle: "{ftbquests.chapter.7.quests54.subtitle}"
+			x: 10.9d
+			y: 21.7d
+			subtitle: "{ftbquests.chapter.7.quests58.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests54.description0}"
+				"{ftbquests.chapter.7.quests58.description0}"
 				""
-				"{ftbquests.chapter.7.quests54.description2}"
+				"{ftbquests.chapter.7.quests58.description2}"
 			]
 			dependencies: ["4745A21E974BFC5F"]
 			id: "248B76841E624E64"
@@ -1332,19 +1816,19 @@
 			}]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests55.title}"
+			title: "{ftbquests.chapter.7.quests59.title}"
 			icon: "astralplus:jump_core"
-			x: 51.0d
-			y: 0.0d
+			x: 14.2d
+			y: 20.6d
 			shape: "gear"
-			subtitle: "{ftbquests.chapter.7.quests55.subtitle}"
+			subtitle: "{ftbquests.chapter.7.quests59.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests55.description0}"
+				"{ftbquests.chapter.7.quests59.description0}"
 				""
-				"{ftbquests.chapter.7.quests55.description2}"
+				"{ftbquests.chapter.7.quests59.description2}"
 			]
 			dependencies: [
-				"4EE0A8D3DBDD9552"
+				"4745A21E974BFC5F"
 				"248B76841E624E64"
 			]
 			size: 5.0d
@@ -1369,23 +1853,28 @@
 			]
 		}
 		{
-			title: "{ftbquests.chapter.7.quests56.title}"
-			icon: "astralplus:jump_core"
-			x: 54.6d
-			y: 0.0d
-			subtitle: "{ftbquests.chapter.7.quests56.subtitle}"
+			title: "{ftbquests.chapter.7.quests60.title}"
+			icon: "minecraft:spyglass"
+			x: 17.6d
+			y: 19.0d
+			subtitle: "{ftbquests.chapter.7.quests60.subtitle}"
 			description: [
-				"{ftbquests.chapter.7.quests56.description0}"
+				"{ftbquests.chapter.7.quests60.description0}"
 				""
-				"{ftbquests.chapter.7.quests56.description2}"
+				"{ftbquests.chapter.7.quests60.description2}"
 				""
-				"{ftbquests.chapter.7.quests56.description4}"
+				"{ftbquests.chapter.7.quests60.description4}"
 			]
 			dependencies: ["1F987F5ADEA8E7D2"]
 			id: "33FDE6A5FA7A66F8"
 			tasks: [{
 				id: "393B6BE08179CF3E"
 				type: "checkmark"
+			}]
+			rewards: [{
+				id: "6672F17FCD4659C6"
+				type: "xp"
+				xp: 500
 			}]
 		}
 	]

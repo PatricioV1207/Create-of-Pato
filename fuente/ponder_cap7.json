@@ -1,0 +1,66 @@
+{
+  "_comentario": "Textos de las escenas de Ponder (tecla W) de las máquinas del capítulo 7. «sobre» es la letra del patrón de la receta que se señala; «m» es el controlador. Lo usa tools/ponder.py.",
+  "steam_boiler": {
+    "titulo": {"en": "Steam Boiler", "es": "Caldera de vapor"},
+    "textos": [
+      {"sobre": "m", "en": "The controller goes in the middle of the front, on the second layer", "es": "El controlador va en el centro del frente, en la segunda capa"},
+      {"sobre": "f", "en": "The bottom layer is Firebox Casing", "es": "La capa de abajo es de Firebox Casing"},
+      {"sobre": "b", "en": "The rest is Boiler Casing", "es": "El resto es de Boiler Casing"},
+      {"sobre": "m", "en": "Give it water and a Coal Block or Hellfire: each bucket of water becomes a bucket of steam", "es": "Dale agua y un bloque de carbón o Hellfire: cada cubo de agua se vuelve un cubo de vapor"}
+    ]
+  },
+  "steam_turbine": {
+    "titulo": {"en": "Calvar Steam Turbine", "es": "Turbina de vapor de Calvar"},
+    "textos": [
+      {"sobre": "m", "en": "The controller goes at the bottom, in the middle of the front", "es": "El controlador va abajo, en el centro del frente"},
+      {"sobre": "c", "en": "A 3×3 tower, 5 blocks tall, of Steam Turbine Casing", "es": "Una torre de 3×3 y 5 bloques de alto de Steam Turbine Casing"},
+      {"sobre": "v", "en": "The Steam Turbine Vent goes in the middle of the top", "es": "La Steam Turbine Vent va en el centro de arriba"},
+      {"sobre": "m", "en": "Each bucket of steam gives 51,200 FE", "es": "Cada cubo de vapor da 51 200 FE"}
+    ]
+  },
+  "fusion_reactor": {
+    "titulo": {"en": "Fusion Reactor", "es": "Reactor de fusión"},
+    "textos": [
+      {"sobre": "m", "en": "The controller goes in the middle of the front, on the middle layer", "es": "El controlador va en el centro del frente, en la capa del medio"},
+      {"sobre": "c", "en": "An 11×11 ring: the top and bottom layers are Calvar Casing", "es": "Un anillo de 11×11: las capas de arriba y de abajo son de Calvar Casing"},
+      {"sobre": "h", "en": "On the middle layer, High Magnetic Coils take turns with Matrix Casing", "es": "En la capa del medio se turnan High Magnetic Coils y Matrix Casing"},
+      {"sobre": "f", "en": "with a Fusion Coil in the middle of the other three sides", "es": "con una Fusion Coil en el centro de los otros tres lados"},
+      {"sobre": "m", "en": "Starting a fusion costs 1,000,000 FE and gives back 4,000,000. It burns deuterium and tritium, and makes plasma and helium-3", "es": "Arrancar una fusión cuesta 1 000 000 FE y devuelve 4 000 000. Gasta deuterio y tritio, y da plasma y helio-3"}
+    ]
+  },
+  "plasma_forge": {
+    "titulo": {"en": "Plasma Forge", "es": "Forja de Plasma"},
+    "textos": [
+      {"sobre": "m", "en": "The controller goes in the middle of the front, on the second layer", "es": "El controlador va en el centro del frente, en la segunda capa"},
+      {"sobre": "c", "en": "A 5×5×5 cage of Calvar Casing: full floor and ceiling, and a pillar in each corner", "es": "Una jaula de 5×5×5 de Calvar Casing: suelo y techo llenos, y un pilar en cada esquina"},
+      {"sobre": "h", "en": "A High Magnetic Coil goes in the middle of each side, on the middle layer", "es": "Una High Magnetic Coil va en el centro de cada lado, en la capa del medio"},
+      {"sobre": "m", "en": "Feed it plasma and the ingredients of each recipe", "es": "Dale plasma y los ingredientes de cada receta"}
+    ]
+  },
+  "atmospheric_condenser": {
+    "titulo": {"en": "Atmospheric Condenser", "es": "Condensador Atmosférico"},
+    "textos": [
+      {"sobre": "c", "en": "A 3×3 tower of Calvar Casing, 3 blocks tall", "es": "Una torre de 3×3 y 3 bloques de alto de Calvar Casing"},
+      {"sobre": "b", "en": "On top, Iron Bars around a Calvar Casing", "es": "Arriba, barrotes de hierro alrededor de un Calvar Casing"},
+      {"sobre": "m", "en": "The controller goes on top, at the front, where it can see the sky", "es": "El controlador va arriba, en el frente, donde vea el cielo"},
+      {"sobre": "m", "en": "It only works on Venus, under the open sky. It turns energy into Venusian Atmosphere", "es": "Solo funciona en Venus y a cielo abierto. Convierte energía en atmósfera venusiana"}
+    ]
+  },
+  "atmospheric_fractionator": {
+    "titulo": {"en": "Atmospheric Fractionator", "es": "Fraccionador Atmosférico"},
+    "textos": [
+      {"sobre": "m", "en": "It needs no structure: the block on its own is enough", "es": "No necesita estructura: basta con el bloque solo"},
+      {"sobre": "m", "en": "Pipe in Venusian Atmosphere: it gives sulfuric acid, nitrogen, deuterium and sulfur dust", "es": "Mete atmósfera venusiana por tubería: da ácido sulfúrico, nitrógeno, deuterio y polvo de azufre"}
+    ]
+  },
+  "gas_mixer": {
+    "titulo": {"en": "Gas Mixer", "es": "Mezclador de gases (Gas Mixer)"},
+    "textos": [
+      {"sobre": "m", "en": "The Gas Mixer controller goes at the bottom", "es": "El controlador del Gas Mixer va abajo"},
+      {"sobre": "a", "en": "Reinforced Glass goes on top of it", "es": "Encima va vidrio reforzado"},
+      {"sobre": "b", "en": "and a Diesel Smokestack on top of the glass", "es": "y una chimenea diésel encima del vidrio"},
+      {"sobre": "e", "en": "Spin it with a shaft from below: the faster it turns, the quicker it mixes", "es": "Hazlo girar con un eje desde abajo: cuanto más rápido gire, antes mezcla"},
+      {"sobre": "m", "en": "For fusion it makes tritium: a Lithium Cell and 500 mB of deuterium give a bucket of tritium and the empty cell", "es": "Para la fusión hace tritio: una celda de litio y 500 mB de deuterio dan un cubo de tritio y la celda vacía"}
+    ]
+  }
+}

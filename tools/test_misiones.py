@@ -4,10 +4,11 @@ import re
 import shutil
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 from misiones import ENTRADA_DEP, generar
-from rutas import INSTANCIA, REPO
+from rutas import INSTANCIA, MINECRAFT_JAR, REPO
 from snbt import parse
 
 FUENTE = REPO / "fuente/misiones_cap7.json"
@@ -17,6 +18,7 @@ TABLA = "overlay/config/ftbquests/quests/reward_tables/chapter_7.snbt"
 LANG = "overlay/kubejs/assets/astralplus_misiones/lang"
 AUTOPRUEBA = "dev/kubejs/server_scripts/astralplus_dev/95_misiones.js"
 SALIDAS = [CAPITULO, TABLA, f"{LANG}/en_us.json", f"{LANG}/es_es.json", AUTOPRUEBA]
+TABLA_CAP_5_6 = "184075C9E8247561"  # «Loot Crate: Chapter 5-6» del pack
 
 
 def _generar(t: Path, fuente: Path = FUENTE) -> tuple[Path, Path]:
@@ -104,7 +106,7 @@ class TestMisiones(unittest.TestCase):
             self.assertEqual(cap["order_index"], "8")
             self.assertEqual(cap["filename"], "7")
             qs = cap["quests"]
-            self.assertEqual(len(qs), 57)
+            self.assertEqual(len(qs), 61)
             todos = {q["id"] for q in qs}
             for q in qs:
                 for d in q.get("dependencies", []):
@@ -161,6 +163,60 @@ class TestMisiones(unittest.TestCase):
                      if math.dist(centro[a], centro[b]) < radio[a] + radio[b] + 0.3]
         self.assertEqual(encimadas, [])
 
+    def test_mapa_compacto(self):
+        """Patricio vio el mapa «muy lineal de izquierda a derecha» (55 de ancho por 9 de alto).
+
+        Los capítulos 2 a 6 del pack son bloques compactos: de ancho a alto miden entre 0,7 y 2,3 veces.
+        """
+        with tempfile.TemporaryDirectory() as t:
+            salida, _ = _generar(Path(t))
+            qs = _misiones(salida)
+        xs = [_num(q["x"]) for q in qs]
+        ys = [_num(q["y"]) for q in qs]
+        ancho, alto = max(xs) - min(xs), max(ys) - min(ys)
+        self.assertLessEqual(ancho, 30, "el capítulo 5 del pack, uno de los grandes, mide 32 de ancho")
+        self.assertLessEqual(ancho / alto, 2.0, f"{ancho:.1f} de ancho por {alto:.1f} de alto")
+        self.assertGreaterEqual(ancho / alto, 0.5, f"{ancho:.1f} de ancho por {alto:.1f} de alto")
+
+    def test_misiones_opcionales(self):
+        """Misiones secundarias, como en el pack: se marcan opcionales, dan premio y nada obligatorio depende de ellas."""
+        with tempfile.TemporaryDirectory() as t:
+            salida, _ = _generar(Path(t))
+            qs = _misiones(salida)
+        opcionales = {q["id"] for q in qs if q.get("optional") == "true"}
+        self.assertGreaterEqual(len(opcionales), 5)
+        for q in qs:
+            if q["id"] in opcionales:
+                self.assertTrue(q.get("rewards"), f"{q['title']}: una opcional sin premio no la hace nadie")
+            else:
+                self.assertFalse(set(q.get("dependencies", [])) & opcionales,
+                                 f"{q['title']}: una misión obligatoria no puede depender de una opcional")
+
+    def test_imagenes_del_capitulo(self):
+        """Como los capítulos del pack, el mapa lleva imágenes de fondo, y todas existen en el juego."""
+        with tempfile.TemporaryDirectory() as t:
+            salida, _ = _generar(Path(t))
+            cap = parse((salida / CAPITULO).read_text(encoding="utf-8"))
+        imagenes = cap.get("images", [])
+        self.assertTrue(any("venus" in im["image"] for im in imagenes), "falta una imagen de Venus")
+        jars = sorted((INSTANCIA / "mods").glob("*.jar"))
+        if MINECRAFT_JAR.exists():
+            jars.append(MINECRAFT_JAR)
+        contenidos = set()
+        for j in jars:
+            with zipfile.ZipFile(j) as z:
+                contenidos.update(n for n in z.namelist() if "/textures/" in n)
+        # el pack también trae texturas propias en kubejs/assets (por ejemplo, el dibujo del portal)
+        for base in (INSTANCIA / "kubejs", REPO / "overlay" / "kubejs"):
+            contenidos.update(p.relative_to(base).as_posix() for p in (base / "assets").rglob("*.png"))
+        for im in imagenes:
+            ns, ruta = im["image"].split(":", 1)
+            if ns == "minecraft" and not MINECRAFT_JAR.exists():
+                continue
+            self.assertIn(f"assets/{ns}/{ruta}", contenidos, im["image"])
+            for campo in ("x", "y", "width", "height"):
+                self.assertIn(campo, im)
+
     def test_biomas(self):
         with tempfile.TemporaryDirectory() as t:
             salida, _ = _generar(Path(t))
@@ -188,13 +244,68 @@ class TestMisiones(unittest.TestCase):
             self.assertIn('"techreborn:cell"', texto)
 
     def test_fauna_del_diseno(self):
-        """El diseño pide moglers y sulfur creepers, que aparecen solos en Venus (el pygro solo sale en torres)."""
+        """El diseño pide moglers y sulfur creepers, que aparecen solos en Venus (el pygro solo sale en torres).
+
+        Solo cuenta en las misiones obligatorias: la opcional «Asalto a la torre» sí pide pygros, en su torre.
+        """
         with tempfile.TemporaryDirectory() as t:
             salida, _ = _generar(Path(t))
-            matar = {tarea["entity"] for q in _misiones(salida) for tarea in q["tasks"] if tarea["type"] == "kill"}
+            matar = {tarea["entity"] for q in _misiones(salida) if q.get("optional") != "true"
+                     for tarea in q["tasks"] if tarea["type"] == "kill"}
             self.assertIn("ad_astra:mogler", matar)
             self.assertIn("ad_astra:sulfur_creeper", matar)
             self.assertNotIn("ad_astra:pygro", matar)
+
+    def test_premios_como_el_pack(self):
+        """Como los capítulos 3 a 6 del pack (19-12-2026, Patricio): más de la mitad de las misiones dan premio,
+        también con la caja del capítulo anterior, y la llegada al planeta da comida y experiencia."""
+        with tempfile.TemporaryDirectory() as t:
+            salida, _ = _generar(Path(t))
+            qs = _misiones(salida)
+        con_premio = [q for q in qs if q.get("rewards")]
+        self.assertGreaterEqual(len(con_premio) / len(qs), 0.55)
+        tablas = [r["table_id"] for q in qs for r in q.get("rewards", []) if r["type"] == "loot"]
+        anterior = str(int(TABLA_CAP_5_6, 16))
+        self.assertGreaterEqual(sum(str(x).rstrip("L") == anterior for x in tablas), 3,
+                                "la caja del capítulo 5-6 también sale, como hacen los capítulos 3 y 4")
+        llegada = next(q for q in qs if any(t["type"] == "dimension" for t in q["tasks"]))
+        tipos = {r["type"] for r in llegada.get("rewards", [])}
+        self.assertEqual(tipos, {"item", "xp"}, "llegar a Venus da comida y experiencia, como llegar a Marte")
+
+    def test_caja_de_botin_variada(self):
+        """La caja del capítulo es una mezcla amplia, como las del pack, y no solo materiales del capítulo 7."""
+        with tempfile.TemporaryDirectory() as t:
+            salida, _ = _generar(Path(t))
+            tabla = parse((salida / TABLA).read_text(encoding="utf-8"))
+        premios = [p["item"] if isinstance(p["item"], str) else p["item"]["id"] for p in tabla["rewards"]]
+        self.assertGreaterEqual(len(premios), 50)
+        del_capitulo = [p for p in premios if p.startswith("astralplus:") or "calvar" in p]
+        self.assertLessEqual(len(del_capitulo) / len(premios), 0.15)
+        self.assertEqual(len(premios), len(set(premios)), "cada objeto una sola vez")
+        self.assertEqual(tabla.get("icon"), "ad_astra:venus_globe", "como el globo lunar y el marciano del pack")
+        self.assertEqual(tabla["loot_crate"]["string_id"], "chapter_7")
+
+    def test_iconos_poco_repetidos(self):
+        """El pack repite pocas veces un icono en un capítulo; aquí, como mucho dos misiones con el mismo."""
+        fuente = json.loads(FUENTE.read_text(encoding="utf-8"))
+        iconos = [q["icono"] for q in fuente["misiones"] if isinstance(q["icono"], str)]
+        repetidos = {i: iconos.count(i) for i in set(iconos) if iconos.count(i) > 1}
+        self.assertLessEqual(max(repetidos.values(), default=1), 2, repetidos)
+        self.assertLessEqual(len(repetidos), 2, repetidos)
+
+    def test_la_singularidad_abre_el_capitulo(self):
+        """19-12-2026, Patricio: la primera misión, la de la señal, lleva de icono la Astral Singularity, y ninguna
+        otra la vuelve a pedir: el crafteo del Núcleo de Salto ya enseña que hace falta otra."""
+        with tempfile.TemporaryDirectory() as t:
+            salida, _ = _generar(Path(t))
+            qs = _misiones(salida)
+        propias = {q["id"] for q in qs}
+        primeras = [q for q in qs if not set(q.get("dependencies", [])) & propias]
+        self.assertEqual(len(primeras), 1, [q["title"] for q in primeras])
+        self.assertEqual(primeras[0].get("icon"), "createastral:astral_singularity")
+        piden = [q["title"] for q in qs for tarea in q["tasks"]
+                 if tarea.get("item") == "createastral:astral_singularity"]
+        self.assertEqual(piden, [primeras[0]["title"]])
 
     def test_no_sustituye_idiomas_del_pack(self):
         """Los textos van en un archivo de idioma propio: el pack conserva los suyos intactos."""

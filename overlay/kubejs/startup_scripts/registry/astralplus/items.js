@@ -5,7 +5,7 @@
     event.create("astralplus:calvar_pin").displayName("Calvar Pin");
     event.create("astralplus:calvar_processor").rarity("uncommon").displayName("Calvar Processor");
     event.create("astralplus:acid_catalyst").displayName("Acid Catalyst");
-    event.create("astralplus:helium3_cell").maxStackSize(16).displayName("Helium-3 Cell");
+    event.create("astralplus:helium3_cell").maxStackSize(16).displayName("Helium-3 Tank");
     event.create("astralplus:igneous_offering").rarity("rare").displayName("Igneous Offering");
     event.create("astralplus:shimmer_blaze_core").rarity("epic").glow(true).displayName("Shimmer Blaze Core");
     event.create("astralplus:hyperbaric_ingot").rarity("rare").displayName("Hyperbaric Ingot");

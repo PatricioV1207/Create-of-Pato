@@ -1,9 +1,9 @@
 {
   "name": "custommachinery.astralplus.atmospheric_fractionator",
   "appearance": {
-    "block": "createastral:distillery_dummy",
+    "block": "astralplus:atmospheric_fractionator_dummy",
     "running": {
-      "block": "createastral:distillery_dummy_on",
+      "block": "astralplus:atmospheric_fractionator_dummy_on",
       "lightlevel": 15
     }
   },

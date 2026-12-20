@@ -82,7 +82,7 @@
               pattern: [["m"], ["a"], ["b"]],
               keys: { a: "techreborn:reinforced_glass", b: "railways:smokestack_diesel" },
             },
-            { type: "custommachinerycreate:contraption", mode: "input", speed: speed, stress: MIXER_IMPACT },
+            { type: "custommachinery:contraption", mode: "input", speed: speed, stress: MIXER_IMPACT },
             { type: "custommachinery:fluid", mode: "input", fluid: "techreborn:deuterium", amount: 500 * mB, tank: "in_fluid" },
             {
               type: "custommachinery:item",

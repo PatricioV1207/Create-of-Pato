@@ -2,35 +2,367 @@
 	id: "38E582EE91E4265E"
 	order_index: 7
 	title: "{ftbquests.reward_tables.chapter_7.title}"
+	icon: "ad_astra:venus_globe"
 	loot_size: 1
 	use_title: true
 	rewards: [
 		{
-			item: "astralgenerators:calvar_ingot"
+			item: "ad_astra:calorite_ingot"
 			count: 8
-			weight: 10
-		}
-		{
-			item: "astralgenerators:calvar_plate"
-			count: 6
-			weight: 10
-		}
-		{
-			item: "astralplus:acid_catalyst"
-			count: 2
-			weight: 6
-		}
-		{
-			item: "astralplus:helium3_cell"
-			weight: 4
-		}
-		{
-			item: "astralplus:calvar_processor"
 			weight: 2
 		}
 		{
-			item: "astralplus:hyperbaric_ingot"
+			item: "ad_astra:ostrum_ingot"
+			count: 8
+			weight: 2
+		}
+		{
+			item: "techreborn:lead_ingot"
+			count: 16
+			weight: 2
+		}
+		{
+			item: "minecraft:gold_block"
+			count: 8
+			weight: 2
+		}
+		{
+			item: "passivepiglins:piglin_coin"
+			count: 4
+			weight: 2
+		}
+		{
+			item: "passivepiglins:piglin_fortune"
+			count: 4
+			weight: 2
+		}
+		{
+			item: "techreborn:sulfur_dust"
+			count: 16
+			weight: 2
+		}
+		{
+			item: "techreborn:steel_dust"
+			count: 8
+			weight: 2
+		}
+		{
+			item: "minecraft:ancient_debris"
+			count: 4
+			weight: 2
+		}
+		{
+			item: "ae2:certus_quartz_crystal"
+			count: 32
+			weight: 2
+		}
+		{
+			item: "ae2:fluix_crystal"
+			count: 32
+			weight: 2
+		}
+		{
+			item: "techreborn:advanced_machine_frame"
+			count: 4
+			weight: 2
+		}
+		{
+			item: "techreborn:advanced_machine_casing"
+			count: 8
+			weight: 2
+		}
+		{
+			item: "create:blaze_burner"
+			count: 4
+			weight: 2
+		}
+		{
+			item: "create:integrated_circuit"
+			count: 16
+			weight: 2
+		}
+		{
+			item: "astralgenerators:calvar_ingot"
+			count: 4
+			weight: 2
+		}
+		{
+			item: "astralgenerators:calvar_nugget"
+			count: 12
+			weight: 2
+		}
+		{
+			item: "techreborn:industrial_machine_casing"
+			count: 4
+			weight: 1
+		}
+		{
+			item: "techreborn:industrial_circuit"
+			count: 2
+			weight: 1
+		}
+		{
+			item: "techreborn:electronic_circuit"
+			count: 4
+			weight: 1
+		}
+		{
+			item: "techreborn:advanced_circuit"
+			count: 2
+			weight: 1
+		}
+		{
+			item: "techreborn:overclocker_upgrade"
+			count: 2
+			weight: 1
+		}
+		{
+			item: "techreborn:energy_storage_upgrade"
+			count: 2
+			weight: 1
+		}
+		{
+			item: "create:precision_mechanism"
+			count: 2
+			weight: 1
+		}
+		{
+			item: "create:electron_tube"
+			count: 6
+			weight: 1
+		}
+		{
+			item: "create:fluid_tank"
+			count: 4
+			weight: 1
+		}
+		{
+			item: "create:smart_fluid_pipe"
+			count: 2
+			weight: 1
+		}
+		{
+			item: "create:mechanical_pump"
+			count: 2
+			weight: 1
+		}
+		{
+			item: "create:fluid_pipe"
+			count: 16
+			weight: 1
+		}
+		{
+			item: "create:hose_pulley"
+			weight: 1
+		}
+		{
+			item: "create:spout"
+			weight: 1
+		}
+		{
+			item: "create:item_drain"
+			weight: 1
+		}
+		{
+			item: "create:steam_engine"
+			count: 2
+			weight: 1
+		}
+		{
+			item: "create:fluid_valve"
+			count: 2
+			weight: 1
+		}
+		{
+			item: "minecraft:blaze_rod"
+			count: 4
+			weight: 1
+		}
+		{
+			item: "minecraft:blaze_powder"
+			count: 8
+			weight: 1
+		}
+		{
+			item: "create:experience_nugget"
+			count: 12
+			weight: 1
+		}
+		{
+			item: "copycats:copycat_block"
+			count: 12
+			weight: 1
+		}
+		{
+			item: "createbigcannons:he_shell"
+			weight: 1
+		}
+		{
+			item: "createbigcannons:solid_shot"
+			count: 2
+			weight: 1
+		}
+		{
+			item: "createbigcannons:machine_gun_round"
+			count: 8
+			weight: 1
+		}
+		{
+			item: "createaddition:copper_spool"
+			count: 4
+			weight: 1
+		}
+		{
+			item: "createaddition:gold_spool"
+			count: 2
+			weight: 1
+		}
+		{
+			item: "create:brass_ingot"
+			count: 8
+			weight: 1
+		}
+		{
+			item: "create:brass_casing"
+			count: 6
+			weight: 1
+		}
+		{
+			item: "create:copper_casing"
+			count: 8
+			weight: 1
+		}
+		{
+			item: "create:railway_casing"
+			count: 6
+			weight: 1
+		}
+		{
+			item: "create:sturdy_sheet"
+			count: 4
+			weight: 1
+		}
+		{
+			item: "create:rotation_speed_controller"
+			weight: 1
+		}
+		{
+			item: "create:mechanical_crafter"
+			count: 2
+			weight: 1
+		}
+		{
+			item: "create:sequenced_gearshift"
+			weight: 1
+		}
+		{
+			item: "create:large_cogwheel"
+			count: 3
+			weight: 1
+		}
+		{
+			item: "create:cogwheel"
+			count: 4
+			weight: 1
+		}
+		{
+			item: "ad_astra:venus_stone_bricks"
+			count: 32
+			weight: 1
+		}
+		{
+			item: "ad_astra:polished_venus_stone"
+			count: 16
+			weight: 1
+		}
+		{
+			item: "ad_astra:venus_pillar"
+			count: 8
+			weight: 1
+		}
+		{
+			item: "ad_astra:infernal_spire_block"
+			count: 8
+			weight: 1
+		}
+		{
+			item: "ad_astra:venus_sandstone"
+			count: 16
+			weight: 1
+		}
+		{
+			item: "ad_astra:cryo_fuel_bucket"
+			weight: 1
+		}
+		{
+			item: "ad_astra:calorite_plate"
+			count: 4
+			weight: 1
+		}
+		{
+			item: "ad_astra:calorite_nugget"
+			count: 18
+			weight: 1
+		}
+		{
+			item: "minecraft:golden_carrot"
+			count: 8
+			weight: 1
+		}
+		{
+			item: "farmersdelight:melon_popsicle"
+			count: 4
+			weight: 1
+		}
+		{
+			item: "astralsignals:parallel_processor"
+			weight: 1
+		}
+		{
+			item: "astralsignals:polyvinyl_sheet"
+			count: 2
+			weight: 1
+		}
+		{
+			item: "createastral:quadrocopter_blueprint"
+			weight: 1
+		}
+		{
+			item: "createastral:biplane_blueprint"
+			weight: 1
+		}
+		{
+			item: "createastral:airship_blueprint"
+			weight: 1
+		}
+		{
+			item: "createastral:gyrodyne_blueprint"
+			weight: 1
+		}
+		{
+			item: "astralgenerators:calvar_plate"
+			count: 4
+			weight: 1
+		}
+		{
+			item: "astralplus:raw_calvar"
+			count: 6
+			weight: 1
+		}
+		{
+			item: "astralplus:acid_catalyst"
 			weight: 1
 		}
 	]
+	loot_crate: {
+		drops: {
+			boss: 0
+			passive: 0
+			monster: 0
+		}
+		color: 14263361
+		item_name: "Chapter 7 Loot Crate"
+		glow: 1b
+		string_id: "chapter_7"
+	}
 }

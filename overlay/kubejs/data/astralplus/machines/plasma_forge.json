@@ -1,9 +1,9 @@
 {
   "name": "custommachinery.astralplus.plasma_forge",
   "appearance": {
-    "block": "astralgenerators:calvar_block",
+    "block": "astralplus:plasma_forge_dummy",
     "running": {
-      "block": "astralgenerators:calvar_block",
+      "block": "astralplus:plasma_forge_dummy_on",
       "lightlevel": 15
     }
   },

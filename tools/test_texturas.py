@@ -1,12 +1,15 @@
+import json
+import re
 import struct
 import tempfile
 import unittest
+import zipfile
 import zlib
 from pathlib import Path
 
-from rutas import INSTANCIA, REPO
-from texturas import (FUENTE, TEXTURAS, escribir_png, generar_plantillas, generar_recoloreadas, leer_plantilla,
-                      leer_png, paleta, recolorear)
+from rutas import INSTANCIA, MINECRAFT_JAR, REPO
+from texturas import (FUENTE, TEXTURAS, _leer_fuente, color_medio, delta_e, distancia, escribir_png, generar_plantillas,
+                      generar_recoloreadas, leer_plantilla, leer_png, paleta, recolorear)
 
 OVERLAY = REPO / "overlay/kubejs/assets/astralplus/textures"
 
@@ -107,11 +110,97 @@ class TestPlantillas(unittest.TestCase):
 @unittest.skipUnless((INSTANCIA / "mods").is_dir(), "hace falta la instancia original para leer las texturas base")
 class TestRecoloreadasComoAntes(unittest.TestCase):
     def test_recoloreadas_al_dia(self):
-        """Las 14 recoloreadas salen idénticas a las del repositorio."""
+        """Las 26 recoloreadas (y las animaciones de las máquinas encendidas) salen idénticas a las del repositorio."""
         with tempfile.TemporaryDirectory() as t:
             escritos = generar_recoloreadas(Path(t))
-            self.assertEqual(len(escritos), 14)
+            self.assertEqual(len([p for p in escritos if p.suffix == ".png"]), 26)
             _comparar(self, escritos, t)
+
+
+MAQUINAS = ["atmospheric_condenser", "atmospheric_fractionator", "fusion_reactor", "plasma_forge", "steam_boiler",
+            "steam_turbine"]
+# Texturas del pack con las que se confundían las nuestras (medido el 19-12-2026 contra las 21.303 del pack)
+CONFUSIONES = {
+    "item/hyperbaric_ingot": [("minecraft", "assets/minecraft/textures/item/brick.png"),
+                              ("TechReborn", "assets/techreborn/textures/item/ingot/bronze_ingot.png")],
+    "item/igneous_offering": [("minecraft", "assets/minecraft/textures/item/fire_charge.png")],
+    "item/jump_core": [("minecraft", "assets/minecraft/textures/item/heart_of_the_sea.png")],
+    "item/acid_catalyst": [("TechReborn", "assets/techreborn/textures/item/dust/sulfur_dust.png")],
+    "item/helium3_cell": [("TechReborn", "assets/techreborn/textures/item/cell_base.png")],
+    "block/venus_calvar_ore": [("ad_astra", "assets/ad_astra/textures/block/venus_diamond_ore.png")],
+    "block/steam_turbine_dummy": [("ad_astra", "assets/ad_astra/textures/block/compressor_front.png")],
+}
+
+
+def _overlay(nombre: str) -> bytes:
+    return (OVERLAY / f"{nombre}.png").read_bytes()
+
+
+class TestAspectoPropio(unittest.TestCase):
+    """Patricio (19-12-2026): «objetos diferentes tienen la misma skin», p. ej. la carcasa de Calvar y el condensador."""
+
+    def test_maquinas_con_aspecto_propio(self):
+        """Cada máquina tiene su bloque de aspecto, como las del pack (createastral:distillery_dummy), oculto en REI."""
+        bloques = (REPO / "overlay/kubejs/startup_scripts/registry/astralplus/blocks.js").read_text(encoding="utf-8")
+        rei = (REPO / "overlay/kubejs/client_scripts/astralplus/ocultar.js").read_text(encoding="utf-8")
+        for m in MAQUINAS:
+            aspecto = json.loads((REPO / f"overlay/kubejs/data/astralplus/machines/{m}.json")
+                                 .read_text(encoding="utf-8"))["appearance"]
+            self.assertEqual(aspecto["block"], f"astralplus:{m}_dummy")
+            self.assertEqual(aspecto["running"]["block"], f"astralplus:{m}_dummy_on")
+            for bloque in (aspecto["block"], aspecto["running"]["block"]):
+                self.assertIn(f'"{bloque}"', bloques, "registrado")
+                self.assertIn(f'"{bloque}"', rei, "oculto en REI")
+
+    def test_helio3_no_se_llama_como_la_celda_de_techreborn(self):
+        """TechReborn ya tiene «Helium3 Cell» (su celda con helio-3)."""
+        en = json.loads((REPO / "overlay/kubejs/assets/astralplus/lang/en_us.json").read_text(encoding="utf-8"))
+        es = json.loads((REPO / "overlay/kubejs/assets/astralplus/lang/es_es.json").read_text(encoding="utf-8"))
+        self.assertNotIn("Cell", en["item.astralplus.helium3_cell"])
+        self.assertNotIn("Celda", es["item.astralplus.helium3_cell"])
+
+
+@unittest.skipUnless((INSTANCIA / "mods").is_dir(), "hace falta la instancia original para leer las texturas base")
+class TestNadaSeConfunde(unittest.TestCase):
+    def test_lejos_de_las_que_se_confundian(self):
+        for nuestra, del_pack in CONFUSIONES.items():
+            for fuente, ruta in del_pack:
+                d = distancia(_overlay(nuestra), _leer_fuente((fuente,), ruta))
+                self.assertGreaterEqual(d, 25, f"{nuestra} se parece a {ruta} ({d:.1f})")
+
+    def test_lingotes_de_otro_color(self):
+        """Un lingote se reconoce por su color más que por su forma: el hiperbárico verde azulado parecía itrio
+        (Patricio, 19-12-2026), aunque píxel a píxel daba 79. Se compara el color medio con los del pack."""
+        del_pack = {}
+        for jar in [MINECRAFT_JAR] + sorted((INSTANCIA / "mods").glob("*.jar")):
+            with zipfile.ZipFile(jar) as z:
+                for n in z.namelist():
+                    if re.search(r"/textures/item/.*(ingot|yttrium)[^/]*\.png$", n):
+                        del_pack[n] = color_medio(z.read(n))
+        for f in (INSTANCIA / "kubejs/assets").rglob("*.png"):
+            if re.search(r"/textures/item/.*(ingot|yttrium)[^/]*\.png$", f.as_posix()):
+                del_pack[f.as_posix()] = color_medio(f.read_bytes())
+        self.assertGreater(len(del_pack), 50)
+        for nuestro in OVERLAY.glob("item/*ingot*.png"):
+            color = color_medio(nuestro.read_bytes())
+            for nombre, suyo in del_pack.items():
+                self.assertGreaterEqual(delta_e(color, suyo), 20, f"{nuestro.name} se parece a {nombre}")
+
+    def test_lejos_de_su_textura_de_origen(self):
+        """Recolorear con un color parecido al original no cambia nada (la turbina con el compresor daba 11,5)."""
+        for carpeta, nombre, fuente, funcion, color in TEXTURAS:
+            d = distancia(_overlay(f"{carpeta}/{nombre}"), _leer_fuente(fuente, fuente[-1]))
+            self.assertGreaterEqual(d, 25, f"{nombre} ({d:.1f})")
+
+    def test_distintas_entre_si(self):
+        """Ninguna de las nuestras se confunde con otra (salvo una máquina apagada y encendida)."""
+        nombres = sorted(_nombres_recoloreadas() | _nombres_plantillas())
+        for i, a in enumerate(nombres):
+            for b in nombres[i + 1:]:
+                if b == f"{a}_on":
+                    continue
+                d = distancia(_overlay(a), _overlay(b))
+                self.assertGreaterEqual(d, 20, f"{a} y {b} se parecen ({d:.1f})")
 
 
 if __name__ == "__main__":

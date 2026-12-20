@@ -10,14 +10,19 @@ Escribe:
 Los IDs de FTB Quests (16 cifras hexadecimales) se guardan en fuente/ids_cap7.json, por clave.
 Una clave que ya tiene ID lo conserva siempre: reordenar misiones no cambia ningún ID.
 
-Formato de la fuente: {"capitulo": {...}, "tabla_botin": {...}, "misiones": [misión, ...]}. Cada misión:
+Formato de la fuente: {"capitulo": {...}, "tabla_botin": {...}, "misiones": [misión, ...]}.
+El capítulo lleva titulo, icono e imagenes (lista de {imagen, x, y, ancho, alto}: dibujos de fondo del mapa,
+como los planetas de los capítulos del pack). Cada misión:
   clave, etapa (1-12), x, y (posición en el mapa, colocada a mano), forma, icono,
   depende_de (claves, o ENTRADA_DEP), tareas, recompensas, tamano (opcional), fragil (opcional),
+  opcional (true: misión secundaria, no cuenta para terminar el capítulo),
   textos.en / textos.es con title, subtitle y description (lista de párrafos).
 Tareas: {"item", "cantidad"?} · {"maquina"} · {"fluido", "cubo", "nombre", "cantidad"?} · {"alguno": [...], "nombre"}
         · {"dimension"} · {"bioma", "icono"} · {"estructura", "icono"} · {"matar", "cantidad", "icono"}
         · {"marca": true}
-Recompensas: {"xp"} · {"item", "cantidad"?} · {"botin": true}
+Recompensas: {"xp"} · {"item", "cantidad"?} · {"botin": true} (caja del capítulo 7)
+             · {"botin": "capitulo_5_6"} (caja de un capítulo anterior del pack, ver TABLAS_DEL_PACK)
+La tabla de botín lleva titulo, icono, caja ({id, nombre, color}) y premios ({item, cantidad?, peso}).
 """
 import json
 import re
@@ -32,6 +37,8 @@ ORDEN_CAPITULO = 8
 ORDEN_TABLA = 7
 CAP = "ftbquests.chapter.7"
 TABLA_TITULO = "ftbquests.reward_tables.chapter_7.title"
+# Cajas de botín del pack que el capítulo 7 también reparte, como los capítulos 3 y 4 reparten las anteriores.
+TABLAS_DEL_PACK = {"capitulo_5_6": "184075C9E8247561"}  # «Loot Crate: Chapter 5-6»
 
 
 # ---------- Escritura de SNBT con el estilo de FTB Quests ----------
@@ -169,7 +176,8 @@ def _recompensa(r: dict, id_: str, tabla_id: str) -> dict:
             out["count"] = r["cantidad"]
         return out
     if r.get("botin"):
-        return {"id": id_, "type": "loot", "exclude_from_claim_all": True, "table_id": L(int(tabla_id, 16))}
+        tabla = tabla_id if r["botin"] is True else TABLAS_DEL_PACK[r["botin"]]
+        return {"id": id_, "type": "loot", "exclude_from_claim_all": True, "table_id": L(int(tabla, 16))}
     raise ValueError(f"recompensa desconocida: {r}")
 
 
@@ -258,6 +266,8 @@ def construir(fuente: dict, ids: Ids) -> tuple[dict, dict, dict[str, dict[str, s
             else:
                 raise ValueError(f"{q['clave']}: depende de una clave que no existe: {d}")
         out["dependencies"] = deps
+        if q.get("opcional"):
+            out["optional"] = True
         if q.get("tamano"):
             out["size"] = D(q["tamano"])
         tareas_fuente = _expandir(q)
@@ -296,6 +306,9 @@ def construir(fuente: dict, ids: Ids) -> tuple[dict, dict, dict[str, dict[str, s
         "icon": {"id": cap_info["icono"], "Count": B(1), "tag": {}},
         "default_quest_shape": "",
         "default_hide_dependency_lines": False,
+        "images": [{"x": D(im["x"]), "y": D(im["y"]), "width": D(im["ancho"]), "height": D(im["alto"]),
+                    "rotation": D(0.0), "image": im["imagen"], "hover": [], "click": "", "dev": False,
+                    "corner": False} for im in cap_info.get("imagenes", [])],
         "quests": quests,
     }
     premios = []
@@ -306,14 +319,20 @@ def construir(fuente: dict, ids: Ids) -> tuple[dict, dict, dict[str, dict[str, s
         premio["weight"] = p["peso"]
         premios.append(premio)
         objetos.add(p["item"])
+    info_tabla = fuente["tabla_botin"]
     tabla = {
         "id": tabla_id,
         "order_index": ORDEN_TABLA,
         "title": f"{{{TABLA_TITULO}}}",
+        "icon": info_tabla["icono"],
         "loot_size": 1,
         "use_title": True,
         "rewards": premios,
+        # Como las cajas del pack: nombre y color propios; no cae de ningún bicho (drops a 0)
+        "loot_crate": {"drops": {"boss": 0, "passive": 0, "monster": 0}, "color": info_tabla["caja"]["color"],
+                       "item_name": info_tabla["caja"]["nombre"], "glow": B(1), "string_id": info_tabla["caja"]["id"]},
     }
+    objetos.add(info_tabla["icono"])
     objetos.add(cap_info["icono"])
     return capitulo, tabla, textos, sorted(objetos), sorted(fluidos)
 

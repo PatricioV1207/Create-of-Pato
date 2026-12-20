@@ -4,42 +4,451 @@
       "en": "7) The Veiled Planet",
       "es": "7) El planeta velado"
     },
-    "icono": "astralplus:jump_core"
+    "icono": "astralplus:jump_core",
+    "imagenes": [
+      {
+        "imagen": "ad_astra:textures/sky/venus.png",
+        "x": 8.7,
+        "y": 2.2,
+        "ancho": 8.5,
+        "alto": 8.5
+      },
+      {
+        "imagen": "ad_astra:textures/painting/mercury.png",
+        "x": -3.0,
+        "y": -1.0,
+        "ancho": 2.5,
+        "alto": 2.5
+      },
+      {
+        "imagen": "createastral:textures/item/portal.png",
+        "x": 3.6,
+        "y": -1.0,
+        "ancho": 1.5,
+        "alto": 1.5
+      },
+      {
+        "imagen": "ad_astra:textures/sky/milky_way.png",
+        "x": 14.2,
+        "y": 20.6,
+        "ancho": 9.5,
+        "alto": 9.5
+      },
+      {
+        "imagen": "farmersdelight:textures/particle/star.png",
+        "x": 3.2,
+        "y": 6.4,
+        "ancho": 0.75,
+        "alto": 0.75
+      },
+      {
+        "imagen": "farmersdelight:textures/particle/star.png",
+        "x": 17.5,
+        "y": 8.0,
+        "ancho": 0.75,
+        "alto": 0.75
+      },
+      {
+        "imagen": "farmersdelight:textures/particle/star.png",
+        "x": -1.8,
+        "y": 16.6,
+        "ancho": 0.75,
+        "alto": 0.75
+      },
+      {
+        "imagen": "minecraft:textures/particle/sga_v.png",
+        "x": 14.5,
+        "y": -1.4,
+        "ancho": 1.0,
+        "alto": 1.0
+      },
+      {
+        "imagen": "minecraft:textures/particle/sga_e.png",
+        "x": 15.5,
+        "y": -1.4,
+        "ancho": 1.0,
+        "alto": 1.0
+      },
+      {
+        "imagen": "minecraft:textures/particle/sga_n.png",
+        "x": 16.5,
+        "y": -1.4,
+        "ancho": 1.0,
+        "alto": 1.0
+      },
+      {
+        "imagen": "minecraft:textures/particle/sga_u.png",
+        "x": 17.5,
+        "y": -1.4,
+        "ancho": 1.0,
+        "alto": 1.0
+      },
+      {
+        "imagen": "minecraft:textures/particle/sga_s.png",
+        "x": 18.5,
+        "y": -1.4,
+        "ancho": 1.0,
+        "alto": 1.0
+      }
+    ]
   },
   "tabla_botin": {
     "titulo": {
-      "en": "Chapter 7",
-      "es": "Capítulo 7"
+      "en": "Loot Crate: Chapter 7",
+      "es": "Caja de botín: Capítulo 7"
+    },
+    "icono": "ad_astra:venus_globe",
+    "caja": {
+      "id": "chapter_7",
+      "nombre": "Chapter 7 Loot Crate",
+      "color": 14263361
     },
     "premios": [
       {
-        "item": "astralgenerators:calvar_ingot",
+        "item": "ad_astra:calorite_ingot",
         "cantidad": 8,
-        "peso": 10
-      },
-      {
-        "item": "astralgenerators:calvar_plate",
-        "cantidad": 6,
-        "peso": 10
-      },
-      {
-        "item": "astralplus:acid_catalyst",
-        "cantidad": 2,
-        "peso": 6
-      },
-      {
-        "item": "astralplus:helium3_cell",
-        "cantidad": 1,
-        "peso": 4
-      },
-      {
-        "item": "astralplus:calvar_processor",
-        "cantidad": 1,
         "peso": 2
       },
       {
-        "item": "astralplus:hyperbaric_ingot",
-        "cantidad": 1,
+        "item": "ad_astra:ostrum_ingot",
+        "cantidad": 8,
+        "peso": 2
+      },
+      {
+        "item": "techreborn:lead_ingot",
+        "cantidad": 16,
+        "peso": 2
+      },
+      {
+        "item": "minecraft:gold_block",
+        "cantidad": 8,
+        "peso": 2
+      },
+      {
+        "item": "passivepiglins:piglin_coin",
+        "cantidad": 4,
+        "peso": 2
+      },
+      {
+        "item": "passivepiglins:piglin_fortune",
+        "cantidad": 4,
+        "peso": 2
+      },
+      {
+        "item": "techreborn:sulfur_dust",
+        "cantidad": 16,
+        "peso": 2
+      },
+      {
+        "item": "techreborn:steel_dust",
+        "cantidad": 8,
+        "peso": 2
+      },
+      {
+        "item": "minecraft:ancient_debris",
+        "cantidad": 4,
+        "peso": 2
+      },
+      {
+        "item": "ae2:certus_quartz_crystal",
+        "cantidad": 32,
+        "peso": 2
+      },
+      {
+        "item": "ae2:fluix_crystal",
+        "cantidad": 32,
+        "peso": 2
+      },
+      {
+        "item": "techreborn:advanced_machine_frame",
+        "cantidad": 4,
+        "peso": 2
+      },
+      {
+        "item": "techreborn:advanced_machine_casing",
+        "cantidad": 8,
+        "peso": 2
+      },
+      {
+        "item": "create:blaze_burner",
+        "cantidad": 4,
+        "peso": 2
+      },
+      {
+        "item": "create:integrated_circuit",
+        "cantidad": 16,
+        "peso": 2
+      },
+      {
+        "item": "astralgenerators:calvar_ingot",
+        "cantidad": 4,
+        "peso": 2
+      },
+      {
+        "item": "astralgenerators:calvar_nugget",
+        "cantidad": 12,
+        "peso": 2
+      },
+      {
+        "item": "techreborn:industrial_machine_casing",
+        "cantidad": 4,
+        "peso": 1
+      },
+      {
+        "item": "techreborn:industrial_circuit",
+        "cantidad": 2,
+        "peso": 1
+      },
+      {
+        "item": "techreborn:electronic_circuit",
+        "cantidad": 4,
+        "peso": 1
+      },
+      {
+        "item": "techreborn:advanced_circuit",
+        "cantidad": 2,
+        "peso": 1
+      },
+      {
+        "item": "techreborn:overclocker_upgrade",
+        "cantidad": 2,
+        "peso": 1
+      },
+      {
+        "item": "techreborn:energy_storage_upgrade",
+        "cantidad": 2,
+        "peso": 1
+      },
+      {
+        "item": "create:precision_mechanism",
+        "cantidad": 2,
+        "peso": 1
+      },
+      {
+        "item": "create:electron_tube",
+        "cantidad": 6,
+        "peso": 1
+      },
+      {
+        "item": "create:fluid_tank",
+        "cantidad": 4,
+        "peso": 1
+      },
+      {
+        "item": "create:smart_fluid_pipe",
+        "cantidad": 2,
+        "peso": 1
+      },
+      {
+        "item": "create:mechanical_pump",
+        "cantidad": 2,
+        "peso": 1
+      },
+      {
+        "item": "create:fluid_pipe",
+        "cantidad": 16,
+        "peso": 1
+      },
+      {
+        "item": "create:hose_pulley",
+        "peso": 1
+      },
+      {
+        "item": "create:spout",
+        "peso": 1
+      },
+      {
+        "item": "create:item_drain",
+        "peso": 1
+      },
+      {
+        "item": "create:steam_engine",
+        "cantidad": 2,
+        "peso": 1
+      },
+      {
+        "item": "create:fluid_valve",
+        "cantidad": 2,
+        "peso": 1
+      },
+      {
+        "item": "minecraft:blaze_rod",
+        "cantidad": 4,
+        "peso": 1
+      },
+      {
+        "item": "minecraft:blaze_powder",
+        "cantidad": 8,
+        "peso": 1
+      },
+      {
+        "item": "create:experience_nugget",
+        "cantidad": 12,
+        "peso": 1
+      },
+      {
+        "item": "copycats:copycat_block",
+        "cantidad": 12,
+        "peso": 1
+      },
+      {
+        "item": "createbigcannons:he_shell",
+        "peso": 1
+      },
+      {
+        "item": "createbigcannons:solid_shot",
+        "cantidad": 2,
+        "peso": 1
+      },
+      {
+        "item": "createbigcannons:machine_gun_round",
+        "cantidad": 8,
+        "peso": 1
+      },
+      {
+        "item": "createaddition:copper_spool",
+        "cantidad": 4,
+        "peso": 1
+      },
+      {
+        "item": "createaddition:gold_spool",
+        "cantidad": 2,
+        "peso": 1
+      },
+      {
+        "item": "create:brass_ingot",
+        "cantidad": 8,
+        "peso": 1
+      },
+      {
+        "item": "create:brass_casing",
+        "cantidad": 6,
+        "peso": 1
+      },
+      {
+        "item": "create:copper_casing",
+        "cantidad": 8,
+        "peso": 1
+      },
+      {
+        "item": "create:railway_casing",
+        "cantidad": 6,
+        "peso": 1
+      },
+      {
+        "item": "create:sturdy_sheet",
+        "cantidad": 4,
+        "peso": 1
+      },
+      {
+        "item": "create:rotation_speed_controller",
+        "peso": 1
+      },
+      {
+        "item": "create:mechanical_crafter",
+        "cantidad": 2,
+        "peso": 1
+      },
+      {
+        "item": "create:sequenced_gearshift",
+        "peso": 1
+      },
+      {
+        "item": "create:large_cogwheel",
+        "cantidad": 3,
+        "peso": 1
+      },
+      {
+        "item": "create:cogwheel",
+        "cantidad": 4,
+        "peso": 1
+      },
+      {
+        "item": "ad_astra:venus_stone_bricks",
+        "cantidad": 32,
+        "peso": 1
+      },
+      {
+        "item": "ad_astra:polished_venus_stone",
+        "cantidad": 16,
+        "peso": 1
+      },
+      {
+        "item": "ad_astra:venus_pillar",
+        "cantidad": 8,
+        "peso": 1
+      },
+      {
+        "item": "ad_astra:infernal_spire_block",
+        "cantidad": 8,
+        "peso": 1
+      },
+      {
+        "item": "ad_astra:venus_sandstone",
+        "cantidad": 16,
+        "peso": 1
+      },
+      {
+        "item": "ad_astra:cryo_fuel_bucket",
+        "peso": 1
+      },
+      {
+        "item": "ad_astra:calorite_plate",
+        "cantidad": 4,
+        "peso": 1
+      },
+      {
+        "item": "ad_astra:calorite_nugget",
+        "cantidad": 18,
+        "peso": 1
+      },
+      {
+        "item": "minecraft:golden_carrot",
+        "cantidad": 8,
+        "peso": 1
+      },
+      {
+        "item": "farmersdelight:melon_popsicle",
+        "cantidad": 4,
+        "peso": 1
+      },
+      {
+        "item": "astralsignals:parallel_processor",
+        "peso": 1
+      },
+      {
+        "item": "astralsignals:polyvinyl_sheet",
+        "cantidad": 2,
+        "peso": 1
+      },
+      {
+        "item": "createastral:quadrocopter_blueprint",
+        "peso": 1
+      },
+      {
+        "item": "createastral:biplane_blueprint",
+        "peso": 1
+      },
+      {
+        "item": "createastral:airship_blueprint",
+        "peso": 1
+      },
+      {
+        "item": "createastral:gyrodyne_blueprint",
+        "peso": 1
+      },
+      {
+        "item": "astralgenerators:calvar_plate",
+        "cantidad": 4,
+        "peso": 1
+      },
+      {
+        "item": "astralplus:raw_calvar",
+        "cantidad": 6,
+        "peso": 1
+      },
+      {
+        "item": "astralplus:acid_catalyst",
         "peso": 1
       }
     ]
@@ -48,8 +457,8 @@
     {
       "clave": "senal",
       "etapa": 1,
-      "x": 0.0,
-      "y": 0.0,
+      "x": -1.0,
+      "y": 1.0,
       "tamano": 2.0,
       "forma": "pentagon",
       "icono": "createastral:astral_singularity",
@@ -64,6 +473,9 @@
       "recompensas": [
         {
           "xp": 500
+        },
+        {
+          "botin": "capitulo_5_6"
         }
       ],
       "textos": {
@@ -92,8 +504,8 @@
     {
       "clave": "piedra_velada",
       "etapa": 1,
-      "x": 1.6,
-      "y": -1.2,
+      "x": 1.5,
+      "y": -0.3,
       "icono": "astralplus:veiled_stone",
       "depende_de": [
         "senal"
@@ -104,7 +516,11 @@
           "cantidad": 10
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": "capitulo_5_6"
+        }
+      ],
       "textos": {
         "en": {
           "title": "Veiled Stone",
@@ -127,8 +543,8 @@
     {
       "clave": "traje",
       "etapa": 1,
-      "x": 1.6,
-      "y": 1.2,
+      "x": 1.7,
+      "y": 2.0,
       "icono": "ad_astra:netherite_space_suit",
       "depende_de": [
         "senal"
@@ -166,9 +582,10 @@
     {
       "clave": "velo_se_abre",
       "etapa": 1,
-      "x": 3.2,
-      "y": 0.0,
-      "forma": "hexagon",
+      "x": 3.6,
+      "y": 0.9,
+      "tamano": 1.5,
+      "forma": "octagon",
       "icono": "createastral:astral_conduit",
       "depende_de": [
         "piedra_velada",
@@ -179,7 +596,11 @@
           "marca": true
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
           "title": "The Veil Opens",
@@ -200,8 +621,8 @@
     {
       "clave": "lluvia",
       "etapa": 2,
-      "x": 4.8,
-      "y": -1.6,
+      "x": 5.8,
+      "y": -1.0,
       "icono": "minecraft:leather_helmet",
       "depende_de": [
         "bajo_nubes"
@@ -218,7 +639,8 @@
           "subtitle": "Burning rain, vanishing water",
           "description": [
             "When Venus rains, it rains &cacid&r. It burns through anything that stands in the open. Build a roof over your base and wait out the storms indoors.",
-            "Water evaporates the instant it touches Venus, just like in the Nether. Anything that needs water, like the &6Steam Boiler&r you will build soon, is better placed back home."
+            "Water evaporates the instant it touches Venus, just like in the Nether. Anything that needs water, like the &6Steam Boiler&r you will build soon, is better placed back home.",
+            "One thing does feel like home: gravity. Venus is almost as big as Earth, so you weigh nearly the same here. Don't expect the long jumps of the Moon or Mars."
           ]
         },
         "es": {
@@ -226,7 +648,50 @@
           "subtitle": "Lluvia que quema, agua que se evapora",
           "description": [
             "Cuando llueve en Venus, llueve &cácido&r. Quema todo lo que esté a cielo abierto. Pon techo a tu base y espera a cubierto a que pasen las tormentas.",
-            "El agua se evapora en cuanto toca Venus, igual que en el Nether. Todo lo que necesite agua, como la &6Caldera de vapor&r que construirás pronto, mejor ponlo en casa."
+            "El agua se evapora en cuanto toca Venus, igual que en el Nether. Todo lo que necesite agua, como la &6Caldera de vapor&r que construirás pronto, mejor ponlo en casa.",
+            "Una cosa sí se siente como en casa: la gravedad. Venus es casi tan grande como la Tierra, así que aquí pesas casi lo mismo. No esperes los saltos largos de la Luna o de Marte."
+          ]
+        }
+      }
+    },
+    {
+      "clave": "arquitectura",
+      "etapa": 2,
+      "x": 4.5,
+      "y": -2.2,
+      "opcional": true,
+      "icono": "ad_astra:venus_stone_bricks",
+      "depende_de": [
+        "lluvia"
+      ],
+      "tareas": [
+        {
+          "item": "ad_astra:venus_stone_bricks",
+          "cantidad": 64
+        },
+        {
+          "item": "ad_astra:venus_pillar",
+          "cantidad": 8
+        }
+      ],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
+      "textos": {
+        "en": {
+          "title": "A Roof Against the Rain",
+          "subtitle": "Venusian architecture",
+          "description": [
+            "The acid rain only hurts what it can reach. Cut &6Venus Stone Bricks&r and pillars from the planet's own rock and give your base a proper roof."
+          ]
+        },
+        "es": {
+          "title": "Un techo contra la lluvia",
+          "subtitle": "Arquitectura venusiana",
+          "description": [
+            "La lluvia ácida solo daña lo que alcanza. Corta &6ladrillos de piedra de Venus&r y pilares de la roca del propio planeta y ponle a tu base un techo como es debido."
           ]
         }
       }
@@ -234,10 +699,10 @@
     {
       "clave": "bajo_nubes",
       "etapa": 2,
-      "x": 4.8,
-      "y": 0.0,
+      "x": 6.2,
+      "y": 1.2,
       "tamano": 1.5,
-      "forma": "hexagon",
+      "forma": "square",
       "icono": "ad_astra:venus_stone",
       "depende_de": [
         "velo_se_abre"
@@ -247,7 +712,15 @@
           "dimension": "ad_astra:venus"
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "item": "farmersdelight:melon_popsicle",
+          "cantidad": 4
+        },
+        {
+          "xp": 300
+        }
+      ],
       "textos": {
         "en": {
           "title": "Beneath the Acid Clouds",
@@ -266,10 +739,48 @@
       }
     },
     {
+      "clave": "globo_venus",
+      "etapa": 2,
+      "x": 5.3,
+      "y": 3.1,
+      "forma": "heart",
+      "opcional": true,
+      "icono": "ad_astra:venus_globe",
+      "depende_de": [
+        "bajo_nubes"
+      ],
+      "tareas": [
+        {
+          "item": "ad_astra:venus_globe"
+        }
+      ],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
+      "textos": {
+        "en": {
+          "title": "A Globe of Venus",
+          "subtitle": "For the collection",
+          "description": [
+            "You already keep globes of the Earth and the Moon. Add the &6Venus Globe&r: it takes Venus stone, gold rods and a pressure plate, just like the others."
+          ]
+        },
+        "es": {
+          "title": "Un globo de Venus",
+          "subtitle": "Para la colección",
+          "description": [
+            "Ya tienes los globos de la Tierra y la Luna. Suma el &6Globo de Venus&r: se hace con piedra de Venus, varillas de oro y una placa de presión, igual que los otros."
+          ]
+        }
+      }
+    },
+    {
       "clave": "fauna",
       "etapa": 2,
-      "x": 4.8,
-      "y": 1.6,
+      "x": 7.7,
+      "y": -0.5,
       "icono": "ad_astra:sulfur_creeper_spawn_egg",
       "depende_de": [
         "bajo_nubes"
@@ -286,7 +797,11 @@
           "icono": "ad_astra:sulfur_creeper_spawn_egg"
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
           "title": "Venusian Fauna",
@@ -307,9 +822,9 @@
     {
       "clave": "torres",
       "etapa": 2,
-      "x": 6.4,
-      "y": -1.6,
-      "icono": "ad_astra:venus_stone_bricks",
+      "x": 9.7,
+      "y": 0.5,
+      "icono": "minecraft:golden_sword",
       "depende_de": [
         "viajero"
       ],
@@ -319,7 +834,11 @@
           "icono": "ad_astra:venus_stone_bricks"
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
           "title": "Pygro Towers",
@@ -338,10 +857,49 @@
       }
     },
     {
+      "clave": "asalto_torre",
+      "etapa": 2,
+      "x": 10.6,
+      "y": -0.8,
+      "opcional": true,
+      "icono": "ad_astra:pygro_spawn_egg",
+      "depende_de": [
+        "torres"
+      ],
+      "tareas": [
+        {
+          "matar": "ad_astra:pygro",
+          "cantidad": 4,
+          "icono": "ad_astra:pygro_spawn_egg"
+        }
+      ],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
+      "textos": {
+        "en": {
+          "title": "Storming the Tower",
+          "subtitle": "Mind the guards",
+          "description": [
+            "&6Pygros&r defend their towers and do not welcome visitors. Defeat four of them, then help yourself to the chests they were guarding."
+          ]
+        },
+        "es": {
+          "title": "Asalto a la torre",
+          "subtitle": "Cuidado con los guardias",
+          "description": [
+            "Los &6Pygros&r defienden sus torres y no quieren visitas. Derrota a cuatro y quédate con los cofres que guardaban."
+          ]
+        }
+      }
+    },
+    {
       "clave": "viajero",
       "etapa": 2,
-      "x": 6.4,
-      "y": 0.0,
+      "x": 8.4,
+      "y": 2.1,
       "icono": "ad_astra:venus_sand",
       "depende_de": [
         "bajo_nubes"
@@ -352,7 +910,11 @@
           "icono": "ad_astra:venus_sand"
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": "capitulo_5_6"
+        }
+      ],
       "textos": {
         "en": {
           "title": "Venus Wanderer",
@@ -371,10 +933,48 @@
       }
     },
     {
+      "clave": "rover",
+      "etapa": 2,
+      "x": 7.6,
+      "y": 3.9,
+      "forma": "heart",
+      "opcional": true,
+      "icono": "ad_astra:tier_1_rover",
+      "depende_de": [
+        "viajero"
+      ],
+      "tareas": [
+        {
+          "item": "ad_astra:tier_1_rover"
+        }
+      ],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
+      "textos": {
+        "en": {
+          "title": "Four Wheels on Venus",
+          "subtitle": "Faster than walking",
+          "description": [
+            "The wastelands are wide and Calvar ore is spread thin. Build a &6Tier 1 Rover&r and drive across the plains instead of walking them. Do not forget to fuel it."
+          ]
+        },
+        "es": {
+          "title": "Cuatro ruedas en Venus",
+          "subtitle": "Más rápido que a pie",
+          "description": [
+            "Las tierras baldías son enormes y la mena de Calvar está repartida. Fabrica un &6Rover de nivel 1&r y cruza las llanuras en él en vez de a pie. No olvides llenarle el depósito."
+          ]
+        }
+      }
+    },
+    {
       "clave": "mena_calvar",
       "etapa": 2,
-      "x": 8.0,
-      "y": 0.0,
+      "x": 10.4,
+      "y": 3.5,
       "tamano": 1.5,
       "forma": "hexagon",
       "icono": "astralplus:venus_calvar_ore",
@@ -414,8 +1014,8 @@
     {
       "clave": "piedra_infinita",
       "etapa": 3,
-      "x": 8.0,
-      "y": 1.6,
+      "x": 12.0,
+      "y": 2.2,
       "icono": {
         "maquina": "createastral:stone_growth_chamber"
       },
@@ -428,7 +1028,11 @@
           "cantidad": 256
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
           "title": "Endless Venus Stone",
@@ -449,8 +1053,8 @@
     {
       "clave": "alto_horno",
       "etapa": 3,
-      "x": 9.6,
-      "y": 0.0,
+      "x": 12.1,
+      "y": 4.8,
       "icono": "techreborn:industrial_blast_furnace",
       "depende_de": [
         "mena_calvar"
@@ -460,7 +1064,11 @@
           "item": "techreborn:industrial_blast_furnace"
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": "capitulo_5_6"
+        }
+      ],
       "textos": {
         "en": {
           "title": "Blast Furnace at the Limit",
@@ -481,8 +1089,8 @@
     {
       "clave": "triturar",
       "etapa": 3,
-      "x": 9.6,
-      "y": 1.6,
+      "x": 13.4,
+      "y": 1.3,
       "icono": "techreborn:sulfur_dust",
       "depende_de": [
         "piedra_infinita"
@@ -514,8 +1122,8 @@
     {
       "clave": "lingote",
       "etapa": 3,
-      "x": 11.2,
-      "y": 0.0,
+      "x": 13.5,
+      "y": 5.9,
       "icono": "astralgenerators:calvar_ingot",
       "depende_de": [
         "alto_horno"
@@ -525,7 +1133,11 @@
           "item": "astralgenerators:calvar_ingot"
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "xp": 250
+        }
+      ],
       "textos": {
         "en": {
           "title": "Calvar Ingot",
@@ -548,8 +1160,8 @@
     {
       "clave": "placas_varillas",
       "etapa": 3,
-      "x": 12.8,
-      "y": 0.0,
+      "x": 13.1,
+      "y": 7.6,
       "icono": "astralgenerators:calvar_plate",
       "depende_de": [
         "lingote"
@@ -564,7 +1176,11 @@
           "cantidad": 4
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
           "title": "Plates and Rods",
@@ -585,10 +1201,10 @@
     {
       "clave": "calvar_casing",
       "etapa": 3,
-      "x": 14.4,
-      "y": 0.0,
-      "tamano": 1.5,
-      "forma": "hexagon",
+      "x": 11.5,
+      "y": 9.5,
+      "tamano": 2.0,
+      "forma": "square",
       "icono": "astralgenerators:calvar_casing",
       "depende_de": [
         "placas_varillas"
@@ -602,6 +1218,9 @@
       "recompensas": [
         {
           "xp": 250
+        },
+        {
+          "botin": true
         }
       ],
       "textos": {
@@ -624,8 +1243,8 @@
     {
       "clave": "condensador",
       "etapa": 4,
-      "x": 16.0,
-      "y": -2.8,
+      "x": 13.9,
+      "y": 9.9,
       "icono": {
         "maquina": "astralplus:atmospheric_condenser"
       },
@@ -637,7 +1256,15 @@
           "maquina": "astralplus:atmospheric_condenser"
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "item": "create:fluid_tank",
+          "cantidad": 4
+        },
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
           "title": "Atmospheric Condenser",
@@ -660,8 +1287,8 @@
     {
       "clave": "bobinas",
       "etapa": 6,
-      "x": 16.0,
-      "y": 0.7,
+      "x": 10.6,
+      "y": 11.7,
       "icono": "astralgenerators:high_magnetic_coil",
       "depende_de": [
         "calvar_casing"
@@ -693,8 +1320,8 @@
     {
       "clave": "caldera",
       "etapa": 5,
-      "x": 16.0,
-      "y": 2.8,
+      "x": 9.2,
+      "y": 9.0,
       "icono": {
         "maquina": "astralplus:steam_boiler"
       },
@@ -727,8 +1354,8 @@
     {
       "clave": "matrix",
       "etapa": 6,
-      "x": 16.8,
-      "y": -0.9,
+      "x": 12.3,
+      "y": 11.8,
       "icono": "astralgenerators:matrix_casing",
       "depende_de": [
         "calvar_casing"
@@ -739,7 +1366,11 @@
           "cantidad": 20
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
           "title": "Matrix Casing",
@@ -760,8 +1391,8 @@
     {
       "clave": "cielo_embotellado",
       "etapa": 4,
-      "x": 17.6,
-      "y": -2.8,
+      "x": 15.5,
+      "y": 10.8,
       "icono": "kubejs:venusian_atmosphere_bucket",
       "depende_de": [
         "condensador"
@@ -797,8 +1428,8 @@
     {
       "clave": "fusion_coil",
       "etapa": 6,
-      "x": 17.6,
-      "y": 0.7,
+      "x": 10.2,
+      "y": 13.2,
       "icono": "techreborn:fusion_coil",
       "depende_de": [
         "bobinas"
@@ -809,7 +1440,11 @@
           "cantidad": 3
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": "capitulo_5_6"
+        }
+      ],
       "textos": {
         "en": {
           "title": "Fusion Coil",
@@ -830,8 +1465,8 @@
     {
       "clave": "turbina",
       "etapa": 5,
-      "x": 17.6,
-      "y": 2.8,
+      "x": 7.6,
+      "y": 9.9,
       "icono": {
         "maquina": "astralplus:steam_turbine"
       },
@@ -843,10 +1478,14 @@
           "maquina": "astralplus:steam_turbine"
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
-          "title": "Steam Turbine",
+          "title": "Calvar Steam Turbine",
           "subtitle": "Steam into power",
           "description": [
             "A 3×3×5 column of &6Steam Turbine Casing&r, with a &6Steam Turbine Vent&r in the center of the top and the controller in the front of the bottom layer. Each bucket of steam gives 51,200 FE.",
@@ -854,7 +1493,7 @@
           ]
         },
         "es": {
-          "title": "Turbina de vapor",
+          "title": "Turbina de vapor de Calvar",
           "subtitle": "Del vapor a la energía",
           "description": [
             "Una columna de 3×3×5 de &6Steam Turbine Casing&r, con un &6Steam Turbine Vent&r en el centro de arriba y el controlador en el frente de la capa de abajo. Cada cubo de vapor da 51.200 FE.",
@@ -866,8 +1505,8 @@
     {
       "clave": "agua",
       "etapa": 5,
-      "x": 18.4,
-      "y": 4.4,
+      "x": 9.0,
+      "y": 10.6,
       "icono": "create:hose_pulley",
       "depende_de": [
         "caldera"
@@ -877,7 +1516,12 @@
           "item": "create:hose_pulley"
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "item": "create:fluid_pipe",
+          "cantidad": 32
+        }
+      ],
       "textos": {
         "en": {
           "title": "Water Without Sources",
@@ -898,8 +1542,10 @@
     {
       "clave": "fraccionar",
       "etapa": 4,
-      "x": 19.2,
-      "y": -2.8,
+      "x": 15.1,
+      "y": 12.6,
+      "tamano": 1.25,
+      "forma": "rsquare",
       "icono": {
         "maquina": "astralplus:atmospheric_fractionator"
       },
@@ -911,7 +1557,14 @@
           "maquina": "astralplus:atmospheric_fractionator"
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "xp": 500
+        },
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
           "title": "Fractionating the Clouds",
@@ -930,11 +1583,53 @@
       }
     },
     {
+      "clave": "criogenico",
+      "etapa": 4,
+      "x": 16.7,
+      "y": 14.3,
+      "opcional": true,
+      "icono": "ad_astra:cryo_fuel_bucket",
+      "depende_de": [
+        "fraccionar"
+      ],
+      "tareas": [
+        {
+          "fluido": "ad_astra:cryo_fuel",
+          "cubo": "ad_astra:cryo_fuel_bucket",
+          "nombre": {
+            "en": "Cryo Fuel",
+            "es": "Combustible criogénico"
+          }
+        }
+      ],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
+      "textos": {
+        "en": {
+          "title": "Fuel from the Clouds",
+          "subtitle": "A use for the nitrogen",
+          "description": [
+            "Every bucket you fractionate leaves &6Nitrogen&r behind. Mix 1 bucket of it with 1 bucket of &6Aurorite&r in a Create mixer to get &6Cryo Fuel&r."
+          ]
+        },
+        "es": {
+          "title": "Combustible de las nubes",
+          "subtitle": "Un uso para el nitrógeno",
+          "description": [
+            "Cada cubo que fraccionas deja &6nitrógeno&r. Mezcla 1 cubo con 1 cubo de &6aurorita&r en una mezcladora de Create y obtendrás &6combustible criogénico&r."
+          ]
+        }
+      }
+    },
+    {
       "clave": "anillo",
       "etapa": 6,
-      "x": 19.2,
-      "y": 0.0,
-      "icono": "astralgenerators:calvar_casing",
+      "x": 11.6,
+      "y": 13.7,
+      "icono": "techreborn:superconductor",
       "depende_de": [
         "matrix",
         "fusion_coil"
@@ -945,7 +1640,11 @@
           "cantidad": 80
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
           "title": "The Ring",
@@ -968,8 +1667,8 @@
     {
       "clave": "baterias",
       "etapa": 5,
-      "x": 19.2,
-      "y": 2.8,
+      "x": 6.6,
+      "y": 11.2,
       "icono": "techreborn:high_voltage_su",
       "depende_de": [
         "turbina"
@@ -1000,8 +1699,8 @@
     {
       "clave": "acido",
       "etapa": 4,
-      "x": 20.8,
-      "y": -4.4,
+      "x": 17.0,
+      "y": 12.8,
       "icono": "techreborn:sulfuric_acid_bucket",
       "depende_de": [
         "fraccionar"
@@ -1037,8 +1736,8 @@
     {
       "clave": "deuterio",
       "etapa": 4,
-      "x": 20.8,
-      "y": -2.8,
+      "x": 14.1,
+      "y": 14.2,
       "icono": "techreborn:deuterium_bucket",
       "depende_de": [
         "fraccionar"
@@ -1074,8 +1773,8 @@
     {
       "clave": "controlador",
       "etapa": 6,
-      "x": 20.8,
-      "y": 0.0,
+      "x": 11.3,
+      "y": 15.1,
       "icono": {
         "maquina": "astralplus:fusion_reactor"
       },
@@ -1087,7 +1786,11 @@
           "maquina": "astralplus:fusion_reactor"
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
           "title": "Controller",
@@ -1108,8 +1811,8 @@
     {
       "clave": "vapor_serie",
       "etapa": 5,
-      "x": 20.8,
-      "y": 2.8,
+      "x": 7.6,
+      "y": 12.8,
       "tamano": 1.25,
       "forma": "square",
       "icono": "astralgenerators:steam_turbine_vent",
@@ -1125,6 +1828,9 @@
       "recompensas": [
         {
           "xp": 250
+        },
+        {
+          "botin": true
         }
       ],
       "textos": {
@@ -1147,8 +1853,8 @@
     {
       "clave": "gas_mixer",
       "etapa": 4,
-      "x": 22.4,
-      "y": -2.8,
+      "x": 13.3,
+      "y": 15.6,
       "icono": {
         "maquina": "createastral:gas_mixer"
       },
@@ -1181,8 +1887,8 @@
     {
       "clave": "tritio",
       "etapa": 4,
-      "x": 24.0,
-      "y": -2.8,
+      "x": 12.4,
+      "y": 17.0,
       "icono": "techreborn:tritium_bucket",
       "depende_de": [
         "gas_mixer"
@@ -1218,8 +1924,8 @@
     {
       "clave": "encendido",
       "etapa": 6,
-      "x": 24.0,
-      "y": 0.0,
+      "x": 10.0,
+      "y": 16.5,
       "tamano": 2.0,
       "forma": "hexagon",
       "icono": "minecraft:flint_and_steel",
@@ -1233,7 +1939,14 @@
           "marca": true
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "xp": 1000
+        },
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
           "title": "Ignition",
@@ -1254,10 +1967,9 @@
     {
       "clave": "plasma",
       "etapa": 6,
-      "x": 26.0,
-      "y": -1.3,
+      "x": 7.8,
+      "y": 17.8,
       "tamano": 1.5,
-      "forma": "hexagon",
       "icono": "kubejs:plasma_fluid_bucket",
       "depende_de": [
         "encendido"
@@ -1299,8 +2011,8 @@
     {
       "clave": "helio3",
       "etapa": 6,
-      "x": 26.0,
-      "y": 1.3,
+      "x": 7.8,
+      "y": 14.8,
       "icono": "techreborn:helium3_bucket",
       "depende_de": [
         "encendido"
@@ -1321,14 +2033,14 @@
           "title": "Helium-3",
           "subtitle": "The ash of fusion",
           "description": [
-            "Each cycle also leaves 250 mB of &6Helium-3&r. Do not waste it: the Calvar Processor and the Helium-3 Cells are made with it."
+            "Each cycle also leaves 250 mB of &6Helium-3&r. Do not waste it: the Calvar Processor and the Helium-3 Tanks are made with it."
           ]
         },
         "es": {
           "title": "Helio-3",
           "subtitle": "La ceniza de la fusión",
           "description": [
-            "Cada ciclo deja también 250 mB de &6helio-3&r. No lo desperdicies: el Procesador de Calvar y las Celdas de Helio-3 se hacen con él."
+            "Cada ciclo deja también 250 mB de &6helio-3&r. No lo desperdicies: el Procesador de Calvar y los Tanques de Helio-3 se hacen con él."
           ]
         }
       }
@@ -1336,8 +2048,8 @@
     {
       "clave": "calvar_fundido",
       "etapa": 7,
-      "x": 27.6,
-      "y": -1.3,
+      "x": 5.8,
+      "y": 18.0,
       "icono": "kubejs:molten_calvar_bucket",
       "depende_de": [
         "plasma"
@@ -1375,8 +2087,8 @@
     {
       "clave": "ruta_buena",
       "etapa": 7,
-      "x": 29.2,
-      "y": -1.3,
+      "x": 4.2,
+      "y": 17.0,
       "icono": "astralgenerators:calvar_nugget",
       "depende_de": [
         "calvar_fundido"
@@ -1408,10 +2120,10 @@
     {
       "clave": "automatizar_calvar",
       "etapa": 7,
-      "x": 30.8,
-      "y": -3.0,
-      "tamano": 1.5,
-      "forma": "hexagon",
+      "x": 4.0,
+      "y": 18.8,
+      "tamano": 1.25,
+      "forma": "diamond",
       "icono": "astralgenerators:calvar_block",
       "depende_de": [
         "ruta_buena"
@@ -1451,8 +2163,8 @@
     {
       "clave": "pines",
       "etapa": 8,
-      "x": 30.8,
-      "y": -1.3,
+      "x": 3.6,
+      "y": 15.2,
       "icono": "astralplus:calvar_pin",
       "depende_de": [
         "ruta_buena"
@@ -1484,10 +2196,10 @@
     {
       "clave": "procesador",
       "etapa": 8,
-      "x": 32.4,
-      "y": 0.0,
+      "x": 3.3,
+      "y": 11.8,
       "tamano": 1.5,
-      "forma": "hexagon",
+      "forma": "rsquare",
       "icono": "astralplus:calvar_processor",
       "depende_de": [
         "pines",
@@ -1501,6 +2213,9 @@
       "recompensas": [
         {
           "xp": 500
+        },
+        {
+          "botin": true
         }
       ],
       "textos": {
@@ -1525,8 +2240,8 @@
     {
       "clave": "ofrenda",
       "etapa": 9,
-      "x": 32.4,
-      "y": 1.7,
+      "x": 1.7,
+      "y": 9.4,
       "icono": "astralplus:igneous_offering",
       "depende_de": [
         "procesador"
@@ -1557,8 +2272,8 @@
     {
       "clave": "altar",
       "etapa": 9,
-      "x": 34.0,
-      "y": 1.7,
+      "x": 0.7,
+      "y": 11.5,
       "icono": "astralplus:shimmer_altar",
       "depende_de": [
         "procesador"
@@ -1593,9 +2308,9 @@
     {
       "clave": "shimmer_blaze",
       "etapa": 9,
-      "x": 34.0,
-      "y": 3.5,
-      "tamano": 1.5,
+      "x": -0.6,
+      "y": 8.9,
+      "tamano": 2.0,
       "forma": "gear",
       "icono": "astraladditions:shimmer_blaze_rod",
       "depende_de": [
@@ -1613,6 +2328,9 @@
         {
           "item": "create:experience_nugget",
           "cantidad": 128
+        },
+        {
+          "botin": true
         }
       ],
       "textos": {
@@ -1637,8 +2355,8 @@
     {
       "clave": "controlador_forja",
       "etapa": 10,
-      "x": 35.6,
-      "y": 0.0,
+      "x": 0.2,
+      "y": 13.4,
       "icono": {
         "maquina": "astralplus:plasma_forge"
       },
@@ -1651,7 +2369,11 @@
           "maquina": "astralplus:plasma_forge"
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
           "title": "Plasma Forge Controller",
@@ -1672,8 +2394,8 @@
     {
       "clave": "nucleo_blaze",
       "etapa": 9,
-      "x": 35.6,
-      "y": 3.5,
+      "x": -1.9,
+      "y": 11.0,
       "icono": "astralplus:shimmer_blaze_core",
       "depende_de": [
         "shimmer_blaze"
@@ -1706,9 +2428,9 @@
     {
       "clave": "estructura_forja",
       "etapa": 10,
-      "x": 37.2,
-      "y": 0.0,
-      "icono": "astralgenerators:calvar_casing",
+      "x": 1.8,
+      "y": 18.6,
+      "icono": "minecraft:anvil",
       "depende_de": [
         "controlador_forja",
         "automatizar_calvar"
@@ -1744,8 +2466,8 @@
     {
       "clave": "catalizador",
       "etapa": 4,
-      "x": 38.8,
-      "y": -1.6,
+      "x": 1.0,
+      "y": 20.3,
       "icono": "astralplus:acid_catalyst",
       "depende_de": [
         "estructura_forja"
@@ -1780,9 +2502,9 @@
     {
       "clave": "lingote_hiper",
       "etapa": 10,
-      "x": 40.4,
-      "y": 0.0,
-      "tamano": 1.75,
+      "x": 3.4,
+      "y": 20.9,
+      "tamano": 1.5,
       "forma": "hexagon",
       "icono": "astralplus:hyperbaric_ingot",
       "depende_de": [
@@ -1797,6 +2519,9 @@
       "recompensas": [
         {
           "xp": 500
+        },
+        {
+          "botin": true
         }
       ],
       "textos": {
@@ -1819,8 +2544,8 @@
     {
       "clave": "otra_vez",
       "etapa": 11,
-      "x": 42.2,
-      "y": 0.0,
+      "x": 5.5,
+      "y": 21.3,
       "fragil": true,
       "icono": "astraladditions:fragile_item_3",
       "depende_de": [
@@ -1854,8 +2579,8 @@
     {
       "clave": "lingotes42",
       "etapa": 10,
-      "x": 43.0,
-      "y": -2.0,
+      "x": 5.7,
+      "y": 19.7,
       "icono": "astralplus:hyperbaric_ingot",
       "depende_de": [
         "lingote_hiper"
@@ -1866,7 +2591,11 @@
           "cantidad": 42
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "botin": true
+        }
+      ],
       "textos": {
         "en": {
           "title": "Forty-Two Ingots",
@@ -1893,8 +2622,8 @@
     {
       "clave": "propulsor",
       "etapa": 11,
-      "x": 43.8,
-      "y": 0.0,
+      "x": 7.3,
+      "y": 20.9,
       "fragil": true,
       "icono": "astralplus:plasma_thruster",
       "depende_de": [
@@ -1928,10 +2657,10 @@
     {
       "clave": "seis_propulsores",
       "etapa": 11,
-      "x": 45.6,
-      "y": 0.0,
-      "tamano": 1.75,
-      "forma": "hexagon",
+      "x": 9.0,
+      "y": 20.2,
+      "tamano": 1.5,
+      "forma": "square",
       "fragil": true,
       "icono": "astralplus:plasma_thruster",
       "depende_de": [
@@ -1947,6 +2676,9 @@
       "recompensas": [
         {
           "xp": 500
+        },
+        {
+          "botin": true
         }
       ],
       "textos": {
@@ -1967,42 +2699,10 @@
       }
     },
     {
-      "clave": "corazon",
-      "etapa": 12,
-      "x": 47.4,
-      "y": -1.3,
-      "icono": "createastral:astral_singularity",
-      "depende_de": [
-        "seis_propulsores"
-      ],
-      "tareas": [
-        {
-          "item": "createastral:astral_singularity"
-        }
-      ],
-      "recompensas": [],
-      "textos": {
-        "en": {
-          "title": "Heart of the Signal",
-          "subtitle": "Yes, another one",
-          "description": [
-            "The Jump Core is built around another &6Astral Singularity&r. Yes, another one. The signal began with the first; the jump begins with the second."
-          ]
-        },
-        "es": {
-          "title": "Corazón de la señal",
-          "subtitle": "Sí, otra más",
-          "description": [
-            "El Núcleo de Salto se construye alrededor de otra &6Astral Singularity&r. Sí, otra más. La señal empezó con la primera; el salto empieza con la segunda."
-          ]
-        }
-      }
-    },
-    {
       "clave": "celda_helio",
       "etapa": 8,
-      "x": 47.4,
-      "y": 1.3,
+      "x": 10.9,
+      "y": 21.7,
       "icono": "astralplus:helium3_cell",
       "depende_de": [
         "seis_propulsores"
@@ -2016,19 +2716,19 @@
       "recompensas": [],
       "textos": {
         "en": {
-          "title": "Helium-3 Cell",
+          "title": "Helium-3 Tank",
           "subtitle": "Fusion in your pocket",
           "description": [
-            "Fill an empty &6Cell&r with a full bucket of Helium-3 in a Spout to make a &6Helium-3 Cell&r. They are part of the Jump Core.",
-            "The Jump Core needs &6eight&r Helium-3 Cells. That is eight buckets: thirty-two reactor cycles. Start collecting now."
+            "Fill an empty &6Cell&r with a full bucket of Helium-3 in a Spout to make a &6Helium-3 Tank&r. They are part of the Jump Core.",
+            "The Jump Core needs &6eight&r Helium-3 Tanks. That is eight buckets: thirty-two reactor cycles. Start collecting now."
           ]
         },
         "es": {
-          "title": "Celda de Helio-3",
+          "title": "Tanque de Helio-3",
           "subtitle": "Fusión de bolsillo",
           "description": [
-            "Llena una &6celda&r vacía con un cubo entero de helio-3 en un Spout para hacer una &6Celda de Helio-3&r. Son parte del Núcleo de Salto.",
-            "El Núcleo de Salto necesita &6ocho&r Celdas de Helio-3. Son ocho cubos: treinta y dos ciclos del reactor. Empieza a juntarlas ya."
+            "Llena una &6celda&r vacía con un cubo entero de helio-3 en un Spout para hacer un &6Tanque de Helio-3&r. Son parte del Núcleo de Salto.",
+            "El Núcleo de Salto necesita &6ocho&r Tanques de Helio-3. Son ocho cubos: treinta y dos ciclos del reactor. Empieza a juntarlas ya."
           ]
         }
       }
@@ -2036,13 +2736,13 @@
     {
       "clave": "nucleo_salto",
       "etapa": 12,
-      "x": 51.0,
-      "y": 0.0,
+      "x": 14.2,
+      "y": 20.6,
       "tamano": 5.0,
       "forma": "gear",
       "icono": "astralplus:jump_core",
       "depende_de": [
-        "corazon",
+        "seis_propulsores",
         "celda_helio"
       ],
       "tareas": [
@@ -2063,7 +2763,7 @@
           "title": "Jump Core",
           "subtitle": "Eighty-one crafters",
           "description": [
-            "81 Mechanical Crafters in a 9×9 grid. The singularity goes in the center, ringed by Plasma Thrusters, Hyperbaric Ingots, Helium-3 Cells, Calvar Processors, Blocks of Calvar and Calvar Casing.",
+            "81 Mechanical Crafters in a 9×9 grid. The singularity goes in the center, ringed by Plasma Thrusters, Hyperbaric Ingots, Helium-3 Tanks, Calvar Processors, Blocks of Calvar and Calvar Casing.",
             "Fragile parts only by automation!"
           ]
         },
@@ -2071,7 +2771,7 @@
           "title": "Núcleo de Salto",
           "subtitle": "Ochenta y un ensambladores",
           "description": [
-            "81 ensambladores mecánicos en una cuadrícula de 9×9. La singularidad va en el centro, rodeada de Propulsores de Plasma, Lingotes Hiperbáricos, Celdas de Helio-3, Procesadores de Calvar, bloques de Calvar y Calvar Casing.",
+            "81 ensambladores mecánicos en una cuadrícula de 9×9. La singularidad va en el centro, rodeada de Propulsores de Plasma, Lingotes Hiperbáricos, Tanques de Helio-3, Procesadores de Calvar, bloques de Calvar y Calvar Casing.",
             "¡Las piezas frágiles, solo con automatización!"
           ]
         }
@@ -2080,9 +2780,9 @@
     {
       "clave": "epilogo",
       "etapa": 12,
-      "x": 54.6,
-      "y": 0.0,
-      "icono": "astralplus:jump_core",
+      "x": 17.6,
+      "y": 19.0,
+      "icono": "minecraft:spyglass",
       "depende_de": [
         "nucleo_salto"
       ],
@@ -2091,7 +2791,11 @@
           "marca": true
         }
       ],
-      "recompensas": [],
+      "recompensas": [
+        {
+          "xp": 500
+        }
+      ],
       "textos": {
         "en": {
           "title": "Epilogue",

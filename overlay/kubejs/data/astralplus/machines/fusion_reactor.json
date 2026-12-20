@@ -1,9 +1,9 @@
 {
   "name": "custommachinery.astralplus.fusion_reactor",
   "appearance": {
-    "block": "astralgenerators:matrix_casing",
+    "block": "astralplus:fusion_reactor_dummy",
     "running": {
-      "block": "astralgenerators:matrix_casing",
+      "block": "astralplus:fusion_reactor_dummy_on",
       "lightlevel": 15
     }
   },

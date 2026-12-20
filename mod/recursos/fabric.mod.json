@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "astralplus_rei",
+  "version": "1.0.0",
+  "name": "Create: Astral Plus - REI",
+  "description": "Muestra en REI las recetas de las máquinas del capítulo 7 de Create: Astral Plus.",
+  "authors": ["Create: Astral Plus"],
+  "environment": "client",
+  "entrypoints": {
+    "rei_client": ["astralplus.rei.PluginRei"]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "1.18.2",
+    "roughlyenoughitems": ">=8.4",
+    "custommachinery": ">=0.8.9",
+    "techreborn": ">=5.2"
+  }
+}

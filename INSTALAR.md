@@ -1,14 +1,16 @@
 # Create: Astral Plus — Capítulo 7: «El planeta velado»
 
-Este paquete añade el capítulo 7 a Create: Astral 2.1.5b. No añade mods: son scripts de KubeJS (el mod que el pack ya usa para cambiar recetas y crear objetos), datos y misiones de FTB Quests (el mod del libro de misiones).
+Este paquete añade el capítulo 7 a Create: Astral 2.1.5b. Casi todo son scripts de KubeJS (el mod que el pack ya usa para cambiar recetas y crear objetos), datos y misiones de FTB Quests (el mod del libro de misiones). Solo añade un mod pequeño, `astralplus-rei`, que enseña en REI (la lista de objetos y recetas) las recetas de las máquinas nuevas.
 
 Qué trae:
 
 - Venus como planeta jugable, al que se entra por un portal de **Piedra Velada**.
 - El metal **Calvar**, su mena en Venus y todas sus recetas.
-- Máquinas nuevas: Condensador y Fraccionador Atmosférico, Caldera y Turbina de vapor, Reactor de Fusión y Forja de Plasma.
+- Máquinas nuevas: Condensador y Fraccionador Atmosférico, Caldera de vapor, Turbina de vapor de Calvar, Reactor de Fusión y Forja de Plasma, cada una con su aspecto.
+- Sus recetas se ven en REI como las demás (tecla R o U sobre un objeto), con sus casillas, tanques y energía.
+- Venus con bichos propios: las torres pygro traen pygros brutos y moglers zombificados, y sus cofres, botín de Venus. En las tierras baldías de Venus salen también moglers zombificados y cubos de magma.
 - Un jefe, el **Guardián Shimmer Blaze**, que se invoca con un ritual en un altar.
-- 57 misiones nuevas en inglés y en español, y una caja de botín.
+- 61 misiones nuevas en inglés y en español (5 de ellas opcionales), y una caja de botín.
 
 > **Importante:** el servidor y **todos** los jugadores tienen que tener el mismo paquete instalado. Si no, el juego no deja entrar al servidor, porque los objetos nuevos no coinciden.
 
@@ -25,7 +27,7 @@ Así lo ves tú sin arriesgar nada del servidor de tus amigos.
 2. **Instala el capítulo en la copia.** Hay dos formas; elige una.
    - **Solo con el zip (Windows o Mac, sin instalar nada más).** En CurseForge, menú «⋯» de la copia → **«Abrir carpeta»**. Descomprime ahí `create-astral-plus-cap7-<versión>.zip` y acepta reemplazar los archivos.
      - En **Windows**: clic derecho en el zip → **«Extraer todo…»** → «Examinar…» y elige la carpeta que abrió CurseForge (no la que propone Windows). Si pregunta, elige **«Reemplazar los archivos en el destino»**.
-     - Comprueba que las carpetas `kubejs` y `config` del zip quedaron **directamente** dentro de la carpeta del perfil, junto a `mods`, y no dentro de una subcarpeta con el nombre del zip.
+     - Comprueba que las carpetas `kubejs`, `config` y `mods` del zip quedaron **directamente** dentro de la carpeta del perfil, y no dentro de una subcarpeta con el nombre del zip. La carpeta `mods` del zip solo trae `astralplus-rei-1.0.0.jar`, que se junta con los mods que ya tienes.
    - **Con las herramientas del proyecto (añade la autoprueba).** Hace falta Python 3. Desde la carpeta del proyecto, en una terminal:
 
      ```bash
@@ -74,9 +76,9 @@ Hazlo con calma y en este orden.
    - Si dice que **alguien está en Venus o en su órbita**, esa persona tiene que salir **antes** de instalar. En Venus moriría por el calor.
    - Si dice que **alguien tiene la cama en Venus o en su órbita**, hay que cambiarla. Un operador puede usar `/spawnpoint <jugador>` en un sitio seguro del Overworld. Si no, ese jugador reaparecería a 464 °C una y otra vez.
    - Si avisa de que **la órbita de Venus tiene zonas construidas**, confirma que nadie dejó nada importante allí.
-   - Si dice que hay **zonas de Venus ya generadas**, no pasa nada grave: en esas zonas no saldrá mena de Calvar, porque la mena solo aparece en terreno nuevo. Basta con explorar más lejos.
+   - Si dice que hay **zonas de Venus ya generadas**, no pasa nada grave: en esas zonas no saldrá mena de Calvar, porque la mena solo aparece en terreno nuevo. Lo mismo pasa con las torres pygro: las que ya existían conservan sus guardias, y sus cofres sin abrir siguen dando el botín de antes. Basta con explorar más lejos.
    - La herramienta termina con error (código 1) mientras quede alguien en Venus, en su órbita o con la cama allí.
-5. **Descomprime el zip** `create-astral-plus-cap7-<versión>.zip` **sobre la carpeta del servidor**, aceptando reemplazar los archivos. Las carpetas `kubejs/` y `config/` del zip caen encima de las del servidor.
+5. **Descomprime el zip** `create-astral-plus-cap7-<versión>.zip` **sobre la carpeta del servidor**, aceptando reemplazar los archivos. Las carpetas `kubejs/`, `config/` y `mods/` del zip caen encima de las del servidor. El mod de REI no hace nada en el servidor: es solo para los jugadores, y Fabric lo salta.
    - No copies `INSTALAR.md` si no quieres; no hace nada en el servidor.
 6. **Arranca el servidor** y mira el registro `logs/kubejs/server.txt`. No debe haber líneas de error que mencionen `astralplus`. Si las hay, apágalo, vuelve a la copia de seguridad y avísame con esas líneas.
 
@@ -119,12 +121,16 @@ Rutas dentro de la carpeta del servidor o del perfil. Una ruta que acaba en `/` 
 - `config/ftbquests/quests/reward_tables/chapter_7.snbt`
 - `kubejs/assets/astralplus/`
 - `kubejs/assets/astralplus_misiones/`
+- `kubejs/assets/astralplus_ponder/`
+- `kubejs/client_scripts/astralplus/`
 - `kubejs/data/ad_astra/planet_data/planets/venus.json`
+- `kubejs/data/ad_astra/structures/venus_tower.nbt`
 - `kubejs/data/astralplus/`
 - `kubejs/data/astralportals/portals/venusportal.json`
 - `kubejs/server_scripts/astralplus/`
 - `kubejs/startup_scripts/astralplus/`
 - `kubejs/startup_scripts/registry/astralplus/`
+- `mods/astralplus-rei-1.0.0.jar`
 <!-- ARCHIVOS-NUEVOS-FIN -->
 
 **Sustituidos** (se recuperan del server pack original para deshacer la instalación):

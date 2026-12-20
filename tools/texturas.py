@@ -132,11 +132,51 @@ def recolorear(base_png: bytes, color_rgb: tuple[int, int, int]) -> bytes:
     return escribir_png(ancho, alto, _tenir(pixeles, color_rgb, [True] * len(pixeles)))
 
 
-def mena(piedra_png: bytes, mena_png: bytes, color_rgb: tuple[int, int, int]) -> bytes:
-    """Recolorea solo las vetas: los píxeles de la mena que no coinciden con su piedra."""
-    _, _, piedra = leer_png(piedra_png)
-    ancho, alto, pixeles = leer_png(mena_png)
-    return escribir_png(ancho, alto, _tenir(pixeles, color_rgb, [a != b for a, b in zip(pixeles, piedra)]))
+def distancia(png_a: bytes, png_b: bytes) -> float:
+    """Cuánto se parecen dos texturas de 16×16 (de una animada, su primer fotograma): diferencia media de color en
+    los píxeles visibles, 0-255, y 160 por cada píxel visible en una y transparente en la otra.
+    Por debajo de ~25 se confunden a simple vista."""
+    a, b = leer_png(png_a)[2][:256], leer_png(png_b)[2][:256]
+    total, n = 0.0, 0
+    for p, q in zip(a, b):
+        va, vb = p[3] > 40, q[3] > 40
+        if va or vb:
+            n += 1
+            total += 160 if va != vb else (abs(p[0] - q[0]) + abs(p[1] - q[1]) + abs(p[2] - q[2])) / 3
+    return total / n if n else 999.0
+
+
+def _lab(color: int) -> tuple[float, float, float]:
+    """Color 0xRRGGBB en CIELAB, el espacio en el que la distancia se parece a lo que ve el ojo."""
+    def lineal(c):
+        c /= 255
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (lineal((color >> s) & 255) for s in (16, 8, 0))
+    x = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047
+    y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116
+    return 116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))
+
+
+def delta_e(a: int, b: int) -> float:
+    return sum((p - q) ** 2 for p, q in zip(_lab(a), _lab(b))) ** 0.5
+
+
+def color_medio(png: bytes) -> int:
+    """Color medio (0xRRGGBB) de los píxeles visibles del primer fotograma."""
+    visibles = [p for p in leer_png(png)[2][:256] if p[3] > 40]
+    r, g, b = (round(sum(p[i] for p in visibles) / len(visibles)) for i in range(3))
+    return (r << 16) | (g << 8) | b
+
+
+def vetas(piedra_png: bytes, mena_png: bytes, color_rgb: tuple[int, int, int]) -> bytes:
+    """Lleva las vetas de una mena a otra piedra y las tiñe. Vetas: los píxeles con color (no grises) de la mena."""
+    ancho, alto, piedra = leer_png(piedra_png)
+    _, _, pixeles = leer_png(mena_png)
+    es_veta = [max(p[:3]) - min(p[:3]) > 20 for p in pixeles]
+    tenidas = _tenir(pixeles, color_rgb, es_veta)
+    return escribir_png(ancho, alto, [t if v else p for p, t, v in zip(piedra, tenidas, es_veta)])
 
 
 # ---------- Las texturas del capítulo ----------
@@ -148,32 +188,57 @@ VENUS = (217, 194, 122)
 PLASMA = (120, 205, 255)
 ACIDO = (196, 222, 70)
 IGNEO = (235, 95, 40)
-HIPERBARICO = (214, 160, 72)
+HIPERBARICO = (220, 40, 150)    # magenta: en cobre parecía ladrillo o bronce y en verde azulado, itrio (19-12-2026)
+CALVAR_OSCURO = (40, 52, 60)     # piezas a medio hacer: más oscuras que la pieza terminada
 
-# (carpeta, nombre, fuente, función, argumentos)
-# Fuente: (archivo dentro de mods/ o "minecraft", ruta dentro del jar)
+# (carpeta, nombre, fuente, función, color)
+# Fuente: (principio del nombre del jar en mods/, "minecraft" o "pack", ruta dentro; «vetas» lleva una segunda ruta).
+# Una ruta «origen::ruta» se lee de otro origen. Si la textura original está animada, se copia su .mcmeta.
+MC = "assets/minecraft/textures"
+AA = "assets/ad_astra/textures"
+TR = "assets/techreborn/textures/block/machines"
+
 TEXTURAS = [
-    ("item", "raw_calvar", ("minecraft", "assets/minecraft/textures/item/raw_iron.png"), "recolorear", CALVAR),
+    ("item", "raw_calvar", ("minecraft", f"{MC}/item/raw_iron.png"), "recolorear", CALVAR),
     ("item", "calvar_pin", ("pack", "kubejs/assets/createastral/textures/item/calorite_pin.png"), "recolorear", CALVAR),
     ("item", "calvar_processor", ("appliedenergistics2", "assets/ae2/textures/item/engineering_processor.png"), "recolorear", CALVAR),
-    ("item", "incomplete_calvar_processor", ("pack", "kubejs/assets/createastral/textures/item/incomplete_engineering_processor.png"), "recolorear", CALVAR),
-    ("item", "acid_catalyst", ("minecraft", "assets/minecraft/textures/item/glowstone_dust.png"), "recolorear", ACIDO),
-    ("item", "helium3_cell", ("TechReborn", "assets/techreborn/textures/item/cell_base.png"), "recolorear", PLASMA),
-    ("item", "igneous_offering", ("minecraft", "assets/minecraft/textures/item/fire_charge.png"), "recolorear", IGNEO),
-    ("item", "shimmer_blaze_core", ("minecraft", "assets/minecraft/textures/item/nether_star.png"), "recolorear", SHIMMER),
-    ("item", "hyperbaric_ingot", ("minecraft", "assets/minecraft/textures/item/iron_ingot.png"), "recolorear", HIPERBARICO),
-    ("item", "jump_core", ("minecraft", "assets/minecraft/textures/item/heart_of_the_sea.png"), "recolorear", PLASMA),
-    ("item", "incomplete_veiled_stone", ("minecraft", "assets/minecraft/textures/block/chiseled_stone_bricks.png"), "recolorear", CALVAR),
-    ("block", "veiled_stone", ("minecraft", "assets/minecraft/textures/block/chiseled_stone_bricks.png"), "recolorear", VENUS),
-    ("block", "shimmer_altar", ("minecraft", "assets/minecraft/textures/block/lodestone_side.png"), "recolorear", SHIMMER),
-    ("block", "venus_calvar_ore", (" ad_astra", "assets/ad_astra/textures/block/venus_stone.png",
-                                   "assets/ad_astra/textures/block/venus_diamond_ore.png"), "mena", CALVAR_CLARO),
+    ("item", "incomplete_calvar_processor", ("pack", "kubejs/assets/createastral/textures/item/incomplete_engineering_processor.png"), "recolorear", CALVAR_OSCURO),
+    # 19-12-2026: estas cinco se confundían con otras del pack (polvo de azufre, celda de TechReborn, bola de fuego,
+    # ladrillo y corazón del mar); ahora parten de otra forma
+    ("item", "acid_catalyst", ("minecraft", f"{MC}/item/prismarine_crystals.png"), "recolorear", ACIDO),
+    ("item", "helium3_cell", ("ad_astra", f"{AA}/item/calorite_tank.png"), "recolorear", PLASMA),
+    ("item", "igneous_offering", ("minecraft", f"{MC}/item/totem_of_undying.png"), "recolorear", IGNEO),
+    ("item", "shimmer_blaze_core", ("minecraft", f"{MC}/item/nether_star.png"), "recolorear", SHIMMER),
+    ("item", "hyperbaric_ingot", ("ad_astra", f"{AA}/item/ostrum_ingot.png"), "recolorear", HIPERBARICO),
+    ("item", "jump_core", ("minecraft", f"{MC}/item/end_crystal.png"), "recolorear", PLASMA),
+    ("item", "incomplete_veiled_stone", ("minecraft", f"{MC}/block/chiseled_stone_bricks.png"), "recolorear", CALVAR),
+    ("block", "veiled_stone", ("minecraft", f"{MC}/block/chiseled_stone_bricks.png"), "recolorear", VENUS),
+    ("block", "shimmer_altar", ("minecraft", f"{MC}/block/lodestone_side.png"), "recolorear", SHIMMER),
+    # Las vetas de la mena de hierro sobre piedra de Venus (con las del diamante de Venus se confundía con esa mena)
+    ("block", "venus_calvar_ore", ("ad_astra", f"{AA}/block/venus_stone.png", f"minecraft::{MC}/block/iron_ore.png"),
+     "vetas", CALVAR_CLARO),
+    # Frente de cada máquina del capítulo, apagada y encendida (los lados están en blocks.js)
+    ("block", "atmospheric_condenser_dummy", ("TechReborn", f"{TR}/tier2_machines/vacuum_freezer_front_off.png"), "recolorear", VENUS),
+    ("block", "atmospheric_condenser_dummy_on", ("TechReborn", f"{TR}/tier2_machines/vacuum_freezer_front_on.png"), "recolorear", VENUS),
+    ("block", "atmospheric_fractionator_dummy", ("TechReborn", f"{TR}/tier2_machines/industrial_centrifuge_front_off.png"), "recolorear", ACIDO),
+    ("block", "atmospheric_fractionator_dummy_on", ("TechReborn", f"{TR}/tier2_machines/industrial_centrifuge_front_on.png"), "recolorear", ACIDO),
+    ("block", "fusion_reactor_dummy", ("TechReborn", f"{TR}/tier2_machines/implosion_compressor_front_off.png"), "recolorear", PLASMA),
+    ("block", "fusion_reactor_dummy_on", ("TechReborn", f"{TR}/tier2_machines/implosion_compressor_front_on.png"), "recolorear", PLASMA),
+    ("block", "plasma_forge_dummy", ("TechReborn", f"{TR}/tier2_machines/industrial_blast_furnace_front_off.png"), "recolorear", SHIMMER),
+    ("block", "plasma_forge_dummy_on", ("TechReborn", f"{TR}/tier2_machines/industrial_blast_furnace_front_on.png"), "recolorear", SHIMMER),
+    ("block", "steam_boiler_dummy", ("ad_astra", f"{AA}/block/coal_generator_front.png"), "recolorear", IGNEO),
+    ("block", "steam_boiler_dummy_on", ("ad_astra", f"{AA}/block/coal_generator_front_active.png"), "recolorear", IGNEO),
+    ("block", "steam_turbine_dummy", ("TechReborn", f"{TR}/tier2_machines/industrial_grinder_front_off.png"), "recolorear", CALVAR_CLARO),
+    ("block", "steam_turbine_dummy_on", ("TechReborn", f"{TR}/tier2_machines/industrial_grinder_front_on.png"), "recolorear", CALVAR_CLARO),
 ]
 
 
 def _leer_fuente(fuente: tuple, ruta_interna: str) -> bytes:
+    """Lee una textura de la fuente. Una ruta «origen::ruta» la lee de otro origen (p. ej. «minecraft::…»)."""
     from rutas import INSTANCIA, MINECRAFT_JAR
     origen = fuente[0]
+    if "::" in ruta_interna:
+        origen, ruta_interna = ruta_interna.split("::", 1)
     if origen == "pack":
         return (INSTANCIA / ruta_interna).read_bytes()
     if origen == "minecraft":
@@ -184,17 +249,33 @@ def _leer_fuente(fuente: tuple, ruta_interna: str) -> bytes:
         return z.read(ruta_interna)
 
 
+def _animacion(fuente: tuple, ruta_interna: str) -> bytes | None:
+    """El .mcmeta de una textura animada (las máquinas encendidas), o None si no está animada."""
+    from rutas import INSTANCIA
+    if fuente[0] == "pack":
+        f = INSTANCIA / f"{ruta_interna}.mcmeta"
+        return f.read_bytes() if f.is_file() else None
+    try:
+        return _leer_fuente(fuente, f"{ruta_interna}.mcmeta")
+    except KeyError:
+        return None
+
+
 def generar_recoloreadas(destino: Path) -> list[Path]:
     escritos = []
     for carpeta, nombre, fuente, funcion, color in TEXTURAS:
-        if funcion == "mena":
-            datos = mena(_leer_fuente(fuente, fuente[1]), _leer_fuente(fuente, fuente[2]), color)
+        if funcion == "vetas":
+            datos = vetas(_leer_fuente(fuente, fuente[1]), _leer_fuente(fuente, fuente[2]), color)
         else:
             datos = recolorear(_leer_fuente(fuente, fuente[1]), color)
         salida = destino / carpeta / f"{nombre}.png"
         salida.parent.mkdir(parents=True, exist_ok=True)
         salida.write_bytes(datos)
         escritos.append(salida)
+        animacion = _animacion(fuente, fuente[1])
+        if animacion is not None:
+            salida.with_name(f"{nombre}.png.mcmeta").write_bytes(animacion)
+            escritos.append(salida.with_name(f"{nombre}.png.mcmeta"))
     return escritos
 
 

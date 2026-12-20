@@ -1,0 +1,17 @@
+{
+  "astralplus_rei.decimal": ".",
+  "astralplus_rei.tiempo": "Time: %s",
+  "astralplus_rei.tiempo_eje": "Time: %s at %s RPM, %s at %s RPM",
+  "astralplus_rei.eje": "Spinning shaft: stress impact %s",
+  "astralplus_rei.gasta_al_empezar": "Uses %s FE to start",
+  "astralplus_rei.gasta_por_tick": "Uses %s FE/t",
+  "astralplus_rei.produce_por_tick": "Makes %s FE/t",
+  "astralplus_rei.produce_al_acabar": "Makes %s FE when done",
+  "astralplus_rei.solo_en": "Only in: %s",
+  "astralplus_rei.no_en": "Not in: %s",
+  "astralplus_rei.dimension.ad_astra.venus": "Venus",
+  "astralplus_rei.cielo": "Needs open sky above",
+  "astralplus_rei.estructura": "Needs its structure (W key)",
+  "astralplus_rei.probabilidad": "Chance: %s%%",
+  "astralplus_rei.no_se_gasta": "Not consumed"
+}

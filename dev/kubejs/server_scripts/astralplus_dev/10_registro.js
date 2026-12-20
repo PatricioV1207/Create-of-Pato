@@ -17,6 +17,9 @@
     "incomplete_plasma_thruster",
   ];
   const bloques = ["veiled_stone", "venus_calvar_ore", "shimmer_altar"];
+  // Bloques que dan aspecto a cada máquina, apagada y encendida (19-12-2026)
+  ["atmospheric_condenser", "atmospheric_fractionator", "fusion_reactor", "plasma_forge", "steam_boiler", "steam_turbine"]
+    .forEach((m) => bloques.push(`${m}_dummy`, `${m}_dummy_on`));
   const fluidos = ["kubejs:molten_calvar", "kubejs:venusian_atmosphere"];
   t.alCargar(() => {
     objetos.forEach((id) => t.check(`registro/item/${id}`, t.item(`astralplus:${id}`)));

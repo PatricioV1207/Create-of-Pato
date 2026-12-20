@@ -1,9 +1,9 @@
 {
   "name": "custommachinery.astralplus.steam_boiler",
   "appearance": {
-    "block": "astralgenerators:boiler_controller",
+    "block": "astralplus:steam_boiler_dummy",
     "running": {
-      "block": "astralgenerators:boiler_controller",
+      "block": "astralplus:steam_boiler_dummy_on",
       "lightlevel": 12
     }
   },

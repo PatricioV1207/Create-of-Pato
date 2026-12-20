@@ -1,0 +1,17 @@
+{
+  "astralplus_rei.decimal": ",",
+  "astralplus_rei.tiempo": "Tiempo: %s",
+  "astralplus_rei.tiempo_eje": "Tiempo: %s a %s RPM, %s a %s RPM",
+  "astralplus_rei.eje": "Eje girando: impacto de estrés %s",
+  "astralplus_rei.gasta_al_empezar": "Gasta %s FE al empezar",
+  "astralplus_rei.gasta_por_tick": "Gasta %s FE/t",
+  "astralplus_rei.produce_por_tick": "Produce %s FE/t",
+  "astralplus_rei.produce_al_acabar": "Produce %s FE al terminar",
+  "astralplus_rei.solo_en": "Solo en: %s",
+  "astralplus_rei.no_en": "No funciona en: %s",
+  "astralplus_rei.dimension.ad_astra.venus": "Venus",
+  "astralplus_rei.cielo": "Necesita ver el cielo",
+  "astralplus_rei.estructura": "Necesita su estructura (tecla W)",
+  "astralplus_rei.probabilidad": "Probabilidad: %s %%",
+  "astralplus_rei.no_se_gasta": "No se gasta"
+}
