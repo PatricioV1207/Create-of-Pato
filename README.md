@@ -1,4 +1,4 @@
-# Create: Astral Plus
+# Create of Pato
 
 Expansión **no oficial** de [Create: Astral 2.1.5b](https://www.curseforge.com/minecraft/modpacks/create-astral) (Fabric, Minecraft 1.18.2), hecha para jugar entre amigos. El pack original termina en el capítulo 6; aquí se añaden capítulos nuevos con la misma lógica y una dificultad creciente. Todo el mérito del pack original es de Laskyyy_ y el equipo de Astral.
 
