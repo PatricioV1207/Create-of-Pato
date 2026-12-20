@@ -16,7 +16,7 @@ Expansión **no oficial** de [Create: Astral 2.1.5b](https://www.curseforge.com/
 Necesitas la app de **CurseForge** con el modpack **Create: Astral 2.1.5b** ya instalado.
 
 1. **Descarga el capítulo.** En esta página de GitHub, a la derecha, entra en **Releases** y descarga el archivo `create-astral-plus-cap7-<versión>.zip` de la última versión. No descargues «Source code»: eso es el código del proyecto, no el paquete para jugar.
-2. **Haz una copia de tu perfil.** En CurseForge, clic derecho (o menú «⋯») sobre el perfil *Create Astral* → **«Clone as...»** («Copiar perfil» si tu app está en español). Ponle un nombre, por ejemplo `Create Astral Plus`. Así tu perfil normal queda intacto.
+2. **Haz una copia de tu perfil.** En CurseForge, clic derecho (o menú «⋯») sobre el perfil *Create Astral* → **«Clone as...»** («Copiar perfil» si tu app está en español). Ponle un nombre, por ejemplo `Create of Pato`. Así tu perfil normal queda intacto.
 3. **Abre la carpeta de la copia.** Clic derecho sobre la copia → **«Open Folder»** («Abrir carpeta»).
 4. **Descomprime el zip ahí.** En Windows: clic derecho en el zip → **«Extraer todo…»** → «Examinar…» y elige la carpeta que abrió CurseForge. Si pregunta, elige **«Reemplazar los archivos en el destino»**.
    - Las carpetas `kubejs`, `config` y `mods` del zip tienen que quedar **directamente** dentro de la carpeta del perfil, junto a las que ya hay, y no dentro de una subcarpeta con el nombre del zip.
