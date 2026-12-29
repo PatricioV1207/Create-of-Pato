@@ -26,8 +26,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/** La energía del Vibranium al trabajarlo con Create. Tras los 100 golpes el lingote queda inestable: o recibe 100 cubos de
- *  agua en 10 minutos o explota. Y al terminar una placa, la energía sale siempre.
+/** La energía del Vibranium al trabajarlo con Create. Con la primera amatista el lingote queda inestable: o se
+ *  completan las 100 vueltas de amatista, golpe y cubo de agua en 10 minutos, o explota. Y al terminar una placa, la energía sale siempre.
  *
  *  La receta de Create no sabe dónde está el objeto, así que solo le pone una marca (NUEVO); quien lo tiene encima (depósito,
  *  cinta, suelo o jugador) la ve con revisa() y hace que pase lo que toca en ese sitio. Lo sacado del creativo no lleva marca
@@ -53,7 +53,7 @@ public final class Despertar {
 
     /** Create acaba de dar un paso de una receta: de «antes» sale «sale». */
     public static void paso(ItemStack antes, ItemStack sale) {
-        if (es(sale, INESTABLE) && es(antes, INESTABLE)) { // se está enfriando: la cuenta atrás sigue
+        if (es(sale, INESTABLE) && es(antes, INESTABLE)) { // a medio despertar: la cuenta atrás sigue
             CompoundTag t = antes.getTag();
             if (t != null && t.contains(EXPLOTA)) sale.getOrCreateTag().putLong(EXPLOTA, t.getLong(EXPLOTA));
             else if (t != null && t.contains(NUEVO)) sale.getOrCreateTag().putBoolean(NUEVO, true);

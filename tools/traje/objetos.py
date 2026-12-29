@@ -12,7 +12,7 @@ RAIZ = Path(__file__).resolve().parent.parent.parent
 DIBUJOS = json.loads((RAIZ / "fuente/traje_dibujos.json").read_text(encoding="utf-8"))
 REC = RAIZ / "mod_traje/recursos"
 A, R, ID = REC / "assets/astralplus_traje", REC / "data/astralplus_traje/recipes", "astralplus_traje"
-NOMBRES = ("dormant_vibranium_ingot", "incomplete_vibranium_ingot", "resonant_vibranium_ingot", "unstable_vibranium_ingot", "vibranium_ingot", "incomplete_vibranium_plate", "vibranium_plate",
+NOMBRES = ("dormant_vibranium_ingot", "unstable_vibranium_ingot", "vibranium_ingot", "incomplete_vibranium_plate", "vibranium_plate",
            "vibranium_tank", "incomplete_vibranium_engine", "vibranium_engine", "incomplete_quantum_circuit", "quantum_circuit")
 TIEMBLA = [(0, 0), (1, 0), (0, 1), (1, 1), (0, 0), (0, 1), (1, 0), (0, 0)]  # el lingote vibra: cada cuadro, un paso
 
@@ -58,8 +58,6 @@ def imagen(n: str) -> Image.Image:
     if n in DIBUJOS:
         return Image.fromarray(dibujo(n))
     return Image.fromarray({"dormant_vibranium_ingot": lambda: apagado(dibujo("vibranium_ingot"), 1, .85),
-                            "incomplete_vibranium_ingot": lambda: apagado(dibujo("vibranium_ingot"), .55, .9),
-                            "resonant_vibranium_ingot": lambda: tenido(apagado(dibujo("vibranium_ingot"), 1, 1), (28, 22, 34), (88, 74, 104), (168, 120, 200), (250, 214, 255)),
                             "incomplete_vibranium_plate": lambda: apagado(dibujo("vibranium_plate"), .55, .8),
                             "incomplete_quantum_circuit": lambda: apagado(dibujo("quantum_circuit"), .6, .7)}[n]())
 
@@ -87,10 +85,8 @@ def recetas() -> dict:
         r[n] = {"type": "create:sequenced_assembly", "ingredient": inicio, "transitionalItem": m, "loops": vueltas, "results": [mio(n)],
                 "sequence": [{"type": "create:" + (tipo[next(iter(p))] if p else "pressing"), "ingredients": [m, p] if p else [m], "results": [m]} for p in pasos]}
     prensa = None
-    # Despertar el Vibranium: 10 amatistas, 100 golpes y, ya inestable, 100 cubos de agua (81000 es un cubo). El tiempo lo lleva Despertar.java
-    cadena("resonant_vibranium_ingot", mio("dormant_vibranium_ingot"), 10, [{"item": "minecraft:amethyst_shard"}], "incomplete_vibranium_ingot")
-    cadena("unstable_vibranium_ingot", mio("resonant_vibranium_ingot"), 100, [prensa], "incomplete_vibranium_ingot")
-    cadena("vibranium_ingot", mio("unstable_vibranium_ingot"), 100, [{"fluid": "minecraft:water", "nbt": {}, "amount": 81000}], "unstable_vibranium_ingot")
+    # Despertar el Vibranium: amatista, golpe y cubo de agua (81000), 100 veces. El tiempo lo lleva Despertar.java
+    cadena("vibranium_ingot", mio("dormant_vibranium_ingot"), 100, [{"item": "minecraft:amethyst_shard"}, prensa, {"fluid": "minecraft:water", "nbt": {}, "amount": 81000}], "unstable_vibranium_ingot")
     cadena("vibranium_plate", L, 50, [prensa])
     cadena("vibranium_engine", {"item": "ad_astra:calorite_engine"}, 4, [P, C, L, P, prensa])
     cadena("quantum_circuit", {"item": "techreborn:industrial_circuit"}, 3,

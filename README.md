@@ -9,7 +9,7 @@ Se está haciendo un capítulo 7 nuevo desde cero, **«Wakanda por siempre»**. 
 - El **Guardián**, el jefe del capítulo, con su palacio, y otros 12 enemigos.
 - La mena de minerales impuros y el **Taladro Subatómico**, la única herramienta que la aprovecha.
 - La **Refinería de Vibranium**, una máquina de 38 piezas con tres mejoras.
-- El **Vibranium**, que se despierta con amatista, 100 golpes de prensa y 100 cubos de agua. Si no se enfría a tiempo, explota.
+- El **Vibranium**, que se despierta repitiendo 100 veces la misma secuencia: amatista, golpe de prensa y cubo de agua. Si no se termina a tiempo, explota.
 - El **Vibranium Suit**, el nivel siguiente al Jet Suit.
 
 Faltan, entre otras cosas, la entrada a Wakanda, que la mena salga sola en el mundo y las misiones.
@@ -18,7 +18,7 @@ Faltan, entre otras cosas, la entrada a Wakanda, que la mena salga sola en el mu
 
 ## Descargar
 
-**[Descargar la versión 0.7.1, de prueba](https://github.com/PatricioV1207/Create-of-Pato/raw/capitulo-7/descargas/create-astral-plus-0.7.1.zip)** (unos 2 MB)
+**[Descargar la versión 0.7.2, de prueba](https://github.com/PatricioV1207/Create-of-Pato/raw/capitulo-7/descargas/create-astral-plus-0.7.2.zip)** (unos 2 MB)
 
 Se instala en una **copia** del perfil Create: Astral 2.1.5b, como explica [INSTALAR.md](INSTALAR.md), que también cuenta qué se puede probar. No la pongas en el servidor.
 

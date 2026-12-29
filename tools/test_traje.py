@@ -33,9 +33,8 @@ CRAFTEOS = {"vibranium_helmet": ["L P L", " PCP ", " L L "],
             "vibranium_leggings": ["L PPP L", "  P P  ", " LC CL ", "  L L  "],
             "vibranium_boots": ["L     L", "  P P  ", "  C C  ", " LL LL "]}
 # Empieza con, a medio hacer, vueltas y pasos de cada vuelta
-CADENAS = {"resonant_vibranium_ingot": ("astralplus_traje:dormant_vibranium_ingot", "incomplete_vibranium_ingot", 10, ["minecraft:amethyst_shard"]),
-           "unstable_vibranium_ingot": ("astralplus_traje:resonant_vibranium_ingot", "incomplete_vibranium_ingot", 100, ["prensa"]),
-           "vibranium_ingot": ("astralplus_traje:unstable_vibranium_ingot", "unstable_vibranium_ingot", 100, [("minecraft:water", 81000)]),  # 1 cubo
+CADENAS = {"vibranium_ingot": ("astralplus_traje:dormant_vibranium_ingot", "unstable_vibranium_ingot", 100,
+                               ["minecraft:amethyst_shard", "prensa", ("minecraft:water", 81000)]),  # 1 cubo
            "vibranium_plate": (CLAVES["L"], "incomplete_vibranium_plate", 50, ["prensa"]),
            "vibranium_engine": ("ad_astra:calorite_engine", "incomplete_vibranium_engine", 4, [CLAVES["P"], CLAVES["C"], CLAVES["L"], CLAVES["P"], "prensa"]),
            "quantum_circuit": ("techreborn:industrial_circuit", "incomplete_quantum_circuit", 3,

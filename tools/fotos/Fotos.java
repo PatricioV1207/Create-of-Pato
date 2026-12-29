@@ -67,6 +67,7 @@ public class Fotos implements ClientModInitializer {
         if (!mundo) { if (c.screen instanceof TitleScreen && c.getOverlay() == null && ++calma > 30) { mundo = true; creaMundo(); prepara(); } return; }
         if (c.player == null || c.level == null || sv() == null || sv().getPlayerList().getPlayers().isEmpty()) return;
         c.getToasts().clear();
+        if (cadena) sv().execute(() -> { try { transporta(); } catch (Throwable t) { cadena = false; mal("el transporte: " + t); } });
         if (!Float.isNaN(giro)) { float a = c.player.getYRot() + giro; c.player.yBodyRot = c.player.yBodyRotO = c.player.yHeadRot = c.player.yHeadRotO = a; }
         if (--espera > 0) return;
         if (i >= pasos.size()) { fin(); return; }
@@ -261,7 +262,25 @@ public class Fotos implements ClientModInitializer {
     }
     void comprueba(String que, boolean ok, Object mas) { if (ok) notas.add("despertar, " + que + ": bien"); else mal("despertar, " + que + ": " + mas); }
     static boolean es(ItemStack s, String n) { return s.is(item("astralplus_traje:" + n)); }
-    static String montaje(String receta, int paso) { return "SequencedAssembly:{id:\"astralplus_traje:" + receta + "\",Step:" + paso + ",Progress:" + paso / 100f + "f}"; }
+    void motores(int v) { for (int x : new int[] {58, 61}) manda("setblock " + x + " " + (Y + 2) + " 19 create:creative_motor[facing=south]{ScrollValue:" + v + "}"); }
+
+    volatile boolean cadena;
+    /** En qué depósito de los tres está el lingote, o -1. */
+    int donde() { for (int x = 58; x <= 64; x += 3) if (!deposito(x, 20, null).isEmpty()) return x; return -1; }
+    /** Lleva el lingote a la máquina que le toca y mantiene lleno el surtidor. */
+    void transporta() {
+        int x = donde();
+        var agua = FluidStorage.SIDED.find(tierra(), new BlockPos(64, Y + 2, 20), Direction.UP);
+        if (x < 0 || agua == null) return;
+        try (Transaction q = Transaction.openOuter()) { if (agua.insert(FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER), 81000, q) == 81000) q.commit(); }
+        ItemStack s = deposito(x, 20, null);
+        int va = s.hasTag() && s.getTag().contains("SequencedAssembly") ? 58 + 3 * (s.getTag().getCompound("SequencedAssembly").getInt("Step") % 3) : x;
+        if (va == x) return;
+        try (Transaction q = Transaction.openOuter()) {
+            ItemVariant v = ItemVariant.of(s);
+            if (ItemStorage.SIDED.find(tierra(), new BlockPos(x, Y, 20), Direction.UP).extract(v, 1, q) == 1 && ItemStorage.SIDED.find(tierra(), new BlockPos(va, Y, 20), Direction.UP).insert(v, 1, q) == 1) q.commit();
+        }
+    }
     LivingEntity vaca(double x, double z) {
         Entity e = EntityType.COW.create(tierra());
         ((Mob) e).setNoAi(true);
@@ -277,38 +296,52 @@ public class Fotos implements ClientModInitializer {
 
     void despertar(List<String> n) {
         LivingEntity[] v = new LivingEntity[2];
-        servidor("prensa y surtidor", 60, () -> {
-            for (int x : new int[] {60, 64}) manda("setblock " + x + " " + Y + " 20 create:depot");
-            manda("setblock 60 " + (Y + 2) + " 20 create:mechanical_press[facing=south]");
-            manda("setblock 60 " + (Y + 2) + " 19 create:creative_motor[facing=south]{ScrollValue:64}");
-            manda("setblock 64 " + (Y + 2) + " 20 create:spout");
-            camara(62.5, Y + 1.5, 20, 12, 8, 5);
-            deposito(60, 20, pila("astralplus_traje:incomplete_vibranium_ingot", "{" + montaje("unstable_vibranium_ingot", 97) + "}"));
-            deposito(64, 20, pila("astralplus_traje:unstable_vibranium_ingot", "{" + montaje("vibranium_ingot", 97) + ",astralplus_explota:" + (tierra().getGameTime() + 9000) + "L}"));
+        String[] maquina = {"create:deployer[facing=down,axis_along_first=false]", "create:mechanical_press[facing=south]", "create:spout"};
+        long[] t0 = new long[1];
+        servidor("las tres máquinas", 20, () -> {
+            for (int k = 0; k < 3; k++) {
+                manda("setblock " + (58 + 3 * k) + " " + Y + " 20 create:depot");
+                manda("setblock " + (58 + 3 * k) + " " + (Y + 2) + " 20 " + maquina[k]);
+            }
+            motores(256);
+            camara(61, Y + 1.4, 20, 12, 8, 5);
         });
+        servidor("empieza dormido", 2, () -> {
+            try (Transaction q = Transaction.openOuter()) {
+                if (ItemStorage.SIDED.find(tierra(), new BlockPos(58, Y + 2, 20), Direction.UP).insert(ItemVariant.of(Items.AMETHYST_SHARD), 64, q) != 64) mal("no entra la amatista en el desplegador");
+                q.commit();
+            }
+            deposito(58, 20, pila("astralplus_traje:dormant_vibranium_ingot", null));
+            t0[0] = tierra().getGameTime();
+            cadena = true;
+        });
+        paso("vueltas", 330, () -> { });
         foto(n.get(0));
-        for (int k = 0; k < 3; k++) {
-            int vez = k;
-            servidor("cubo " + k, 8, () -> {
-                if (!es(deposito(64, 20, null), "unstable_vibranium_ingot")) mal("se enfría con solo " + (97 + vez) + " cubos");
-                var t = FluidStorage.SIDED.find(tierra(), new BlockPos(64, Y + 2, 20), Direction.UP);
-                try (Transaction q = Transaction.openOuter()) {
-                    long entra = t == null ? -1 : t.insert(FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER), 81000, q);
-                    if (entra != 81000) mal("en el surtidor entran " + entra + " de 81000");
-                    q.commit();
-                }
-            });
-            if (k == 1) foto(n.get(1));
-            paso("cae el agua", 50, () -> { });
-        }
-        paso("espera a la prensa", 160, () -> { });
-        servidor("mira los depósitos", 5, () -> {
-            ItemStack a = deposito(60, 20, null), b = deposito(64, 20, null);
-            long falta = a.hasTag() ? a.getTag().getLong("astralplus_explota") - tierra().getGameTime() : -1;
-            comprueba("la prensa lo deja inestable con 10 minutos", es(a, "unstable_vibranium_ingot") && falta > 11000 && falta <= 12000, a + " " + a.getTag());
-            comprueba("el surtidor lo despierta", es(b, "vibranium_ingot") && !b.hasTag(), b + " " + b.getTag());
-            for (int x : new int[] {60, 64}) for (int y = 0; y < 3; y++) manda("setblock " + x + " " + (Y + y) + " 20 air");
-            manda("setblock 60 " + (Y + 2) + " 19 air");
+        servidor("mide", 2, () -> {
+            int donde = donde();
+            ItemStack s = donde < 0 ? ItemStack.EMPTY : deposito(donde, 20, null);
+            int pasos = s.hasTag() ? s.getTag().getCompound("SequencedAssembly").getInt("Step") : 0;
+            long van = tierra().getGameTime() - t0[0], falta = s.hasTag() ? s.getTag().getLong("astralplus_explota") - tierra().getGameTime() : -1;
+            comprueba("las tres máquinas trabajan por turnos (" + pasos + " pasos en " + van + " ticks: 100 vueltas serían " + (pasos == 0 ? "?" : 300 * van / pasos / 20) + " s sin contar el transporte)", pasos >= 6 && es(s, "unstable_vibranium_ingot"), s + " " + s.getTag());
+            comprueba("los 10 minutos cuentan desde la primera amatista", falta > 12000 - van - 5 && falta < 12000 - van + 120, falta);
+            cadena = false;
+            for (int k = 0; k < 3; k++) manda("setblock " + (58 + 3 * k) + " " + Y + " 20 air");
+            quitaMobs(40, 80, 0, 40);
+            for (int k = 0; k < 3; k++) manda("setblock " + (58 + 3 * k) + " " + Y + " 20 create:depot");
+        });
+        servidor("las dos últimas vueltas", 2, () -> {
+            deposito(58, 20, pila("astralplus_traje:unstable_vibranium_ingot", "{SequencedAssembly:{id:\"astralplus_traje:vibranium_ingot\",Step:294,Progress:.98f},astralplus_explota:" + (tierra().getGameTime() + 5000) + "L}"));
+            cadena = true;
+        });
+        paso("trabaja", 30, () -> { });
+        foto(n.get(1));
+        paso("termina", 250, () -> { });
+        servidor("mira el Vibranium", 5, () -> {
+            cadena = false;
+            int donde = donde();
+            ItemStack s = donde < 0 ? ItemStack.EMPTY : deposito(donde, 20, null);
+            comprueba("con el cubo 100 despierta en el surtidor", donde == 64 && es(s, "vibranium_ingot") && !s.hasTag(), donde + " " + s + " " + s.getTag());
+            for (int k = 0; k < 3; k++) for (int y = 0; y < 3; y++) for (int z = 19; z < 21; z++) manda("setblock " + (58 + 3 * k) + " " + (Y + y) + " " + z + " air");
         });
         servidor("la placa", 1, () -> {
             quitaMobs(40, 80, 0, 40);

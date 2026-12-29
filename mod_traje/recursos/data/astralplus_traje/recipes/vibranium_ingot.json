@@ -1,7 +1,7 @@
 {
   "type": "create:sequenced_assembly",
   "ingredient": {
-    "item": "astralplus_traje:unstable_vibranium_ingot"
+    "item": "astralplus_traje:dormant_vibranium_ingot"
   },
   "transitionalItem": {
     "item": "astralplus_traje:unstable_vibranium_ingot"
@@ -13,6 +13,35 @@
     }
   ],
   "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "astralplus_traje:unstable_vibranium_ingot"
+        },
+        {
+          "item": "minecraft:amethyst_shard"
+        }
+      ],
+      "results": [
+        {
+          "item": "astralplus_traje:unstable_vibranium_ingot"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "astralplus_traje:unstable_vibranium_ingot"
+        }
+      ],
+      "results": [
+        {
+          "item": "astralplus_traje:unstable_vibranium_ingot"
+        }
+      ]
+    },
     {
       "type": "create:filling",
       "ingredients": [

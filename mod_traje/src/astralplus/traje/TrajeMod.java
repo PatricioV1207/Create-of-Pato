@@ -39,7 +39,7 @@ public class TrajeMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        for (String n : new String[] {"dormant_vibranium_ingot", "incomplete_vibranium_ingot", "resonant_vibranium_ingot", "unstable_vibranium_ingot", "vibranium_ingot", "incomplete_vibranium_plate", "vibranium_plate",
+        for (String n : new String[] {"dormant_vibranium_ingot", "unstable_vibranium_ingot", "vibranium_ingot", "incomplete_vibranium_plate", "vibranium_plate",
                 "vibranium_tank", "incomplete_vibranium_engine", "vibranium_engine", "incomplete_quantum_circuit", "quantum_circuit"})
             MATERIALES.put(n, Registry.register(Registry.ITEM, id(n), new Material(n.equals("quantum_circuit"), n.startsWith("incomplete_") || n.equals(Despertar.INESTABLE))));
         pieza("vibranium_helmet", EquipmentSlot.HEAD);
