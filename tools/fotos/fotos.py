@@ -7,6 +7,7 @@
   mano:<objeto>     en la mano, en primera y en tercera persona
   mob:<mob>[@alto]  el mob quieto; alto son los bloques que caben en la foto (si no, se calcula)
   traje             el Vibranium Suit puesto, por los cuatro lados
+  despertar         el Vibranium con prensa y surtidor de verdad: comprueba la cuenta atrás, el agua, la placa y la explosión
 
 De nuestros mods basta el nombre corto y va siempre el último jar compilado; de otros, con su mod delante (create:cogwheel).
 Las fotos quedan en dist/fotos/<fecha>/ o donde diga --salida. El perfil solo se lee: todo pasa en una carpeta temporal que se
@@ -96,10 +97,12 @@ def crafteo(objeto: str) -> dict:
 
 def lee(pedido: str) -> dict:
     tipo, _, resto = pedido.partition(":")
-    if tipo not in ("crafteo", "rei", "icono", "mano", "mob", "traje") or (tipo == "traje") == bool(resto):
+    if tipo not in ("crafteo", "rei", "icono", "mano", "mob", "traje", "despertar") or (tipo in ("traje", "despertar")) == bool(resto):
         raise SystemExit(f"no entiendo «{pedido}»\n\n{__doc__}")
     if tipo == "traje":
         return {"tipo": tipo, "fotos": ["traje_frente", "traje_lado", "traje_espalda", "traje_espalda_lado"]}
+    if tipo == "despertar":
+        return {"tipo": tipo, "fotos": ["despertar_prensa", "despertar_surtidor", "despertar_placa", "despertar_explosion", "despertar_crater"]}
     resto, _, alto = resto.partition("@")
     if alto and (tipo != "mob" or not re.fullmatch(r"\d+(\.\d+)?", alto)):
         raise SystemExit(f"no entiendo «@{alto}» en «{pedido}»: detrás va el alto en bloques, y solo en los mobs")

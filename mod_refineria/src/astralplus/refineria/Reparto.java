@@ -10,8 +10,8 @@ final class Reparto {
     static final int[] PASO = {2, 3, 4, 8}, ENERGIA = {160, 160, 160, 640};
     /** Lo más que puede salir de cada líquido, en raciones. Ese hueco tiene que estar libre para trabajar. */
     static final int[][] MAXIMO = {{1, 1, 1}, {1, 1, 2}, {2, 2, 2}, {2, 2, 3}};
-    /** Una ración: 5 pepitas. En el pack, una pepita son 1000 y un lingote 9000. */
-    static final long PEPITA = 1000, RACION = 5 * PEPITA;
+    /** Una ración: 3 pepitas. En el pack, una pepita son 1000 y un lingote 9000. */
+    static final long PEPITA = 1000, RACION = 3 * PEPITA;
 
     private Reparto() {
     }

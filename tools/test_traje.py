@@ -33,11 +33,13 @@ CRAFTEOS = {"vibranium_helmet": ["L P L", " PCP ", " L L "],
             "vibranium_leggings": ["L PPP L", "  P P  ", " LC CL ", "  L L  "],
             "vibranium_boots": ["L     L", "  P P  ", "  C C  ", " LL LL "]}
 # Empieza con, a medio hacer, vueltas y pasos de cada vuelta
-CADENAS = {"vibranium_ingot": ("astralplus_traje:dormant_vibranium_ingot", "incomplete_vibranium_ingot", 5, ["prensa"]),
+CADENAS = {"resonant_vibranium_ingot": ("astralplus_traje:dormant_vibranium_ingot", "incomplete_vibranium_ingot", 10, ["minecraft:amethyst_shard"]),
+           "unstable_vibranium_ingot": ("astralplus_traje:resonant_vibranium_ingot", "incomplete_vibranium_ingot", 100, ["prensa"]),
+           "vibranium_ingot": ("astralplus_traje:unstable_vibranium_ingot", "unstable_vibranium_ingot", 100, [("minecraft:water", 81000)]),  # 1 cubo
            "vibranium_plate": (CLAVES["L"], "incomplete_vibranium_plate", 50, ["prensa"]),
            "vibranium_engine": ("ad_astra:calorite_engine", "incomplete_vibranium_engine", 4, [CLAVES["P"], CLAVES["C"], CLAVES["L"], CLAVES["P"], "prensa"]),
            "quantum_circuit": ("techreborn:industrial_circuit", "incomplete_quantum_circuit", 3,
-                               [("kubejs:molten_yttrium", 4050), "createastral:subatomic_ingot", "createastral:pure_star_shard", "prensa"])}
+                               [("astralplus_refineria:molten_refined_silicon", 4050), "createastral:subatomic_ingot", "createastral:pure_star_shard", "prensa"])}
 DIBUJADOS = ["vibranium_ingot", "vibranium_plate", "vibranium_tank", "vibranium_engine", "incomplete_vibranium_engine", "quantum_circuit"]
 R = FUENTE / "recursos/data/astralplus_traje/recipes"
 
@@ -139,7 +141,8 @@ class TestCrafteos(unittest.TestCase):
         scripts = "".join(f.read_text(encoding="utf-8") for f in (banco_traje.PERFIL / "kubejs/startup_scripts").rglob("*.js"))
         for n in ("createastral:navigation_mechanism", "createastral:subatomic_ingot", "createastral:pure_star_shard"):
             self.assertIn(f'"{n}"', scripts)
-        self.assertIn('.create("molten_yttrium")', scripts)
+        self.assertIn("block.astralplus_refineria.molten_refined_silicon", lee(banco_traje.rutas.REPO / "mod_refineria/recursos/assets/astralplus_refineria/lang/es_es.json"))
+        self.assertEqual(lee(R / "quantum_circuit.json")["fabric:load_conditions"], [{"condition": "fabric:all_mods_loaded", "values": ["astralplus_refineria"]}])
         for mod, n in (("ad_astra-fabric", "ad_astra/models/item/calorite_tank"), ("ad_astra-fabric", "ad_astra/models/item/calorite_engine"), ("TechReborn", "techreborn/models/item/industrial_circuit")):
             with zipfile.ZipFile(next((banco_traje.PERFIL / "mods").glob(f"{mod}*.jar"))) as z:
                 self.assertIn(f"assets/{n}.json", z.namelist())
@@ -193,7 +196,13 @@ class TestMod(unittest.TestCase):
         self.assertEqual([n for n, (bien, _) in self.poderes.items() if not bien], [], self.poderes)
 
     def test_create_y_tinkers_leen_los_crafteos(self):
-        self.assertEqual({n[7:] for n, (bien, _) in self.lectores.items() if bien}, {f.relative_to(R).with_suffix("").as_posix() for f in R.rglob("*.json")}, self.lectores)
+        self.assertEqual({n[7:] for n, (bien, _) in self.lectores.items() if bien and n.startswith("receta.")}, {f.relative_to(R).with_suffix("").as_posix() for f in R.rglob("*.json")}, self.lectores)
+
+    def test_despertar_con_las_piezas_de_create(self):
+        """10 amatistas, 100 golpes y 100 cubos con la receta de Create de verdad, y lo que pasa sobre un depósito y una cinta."""
+        hay = {n: v for n, v in self.lectores.items() if n.startswith("despertar.")}
+        self.assertGreaterEqual(len(hay), 20, hay)
+        self.assertEqual([n for n, (bien, _) in hay.items() if not bien], [], hay)
 
     def test_brazo_en_primera_persona(self):
         """El brazo que se ve en la mano es el del traje, y va antes que el de Ad Astra, que pintaría el del traje espacial."""

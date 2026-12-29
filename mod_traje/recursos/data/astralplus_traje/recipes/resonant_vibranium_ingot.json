@@ -1,0 +1,33 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "astralplus_traje:dormant_vibranium_ingot"
+  },
+  "transitionalItem": {
+    "item": "astralplus_traje:incomplete_vibranium_ingot"
+  },
+  "loops": 10,
+  "results": [
+    {
+      "item": "astralplus_traje:resonant_vibranium_ingot"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "astralplus_traje:incomplete_vibranium_ingot"
+        },
+        {
+          "item": "minecraft:amethyst_shard"
+        }
+      ],
+      "results": [
+        {
+          "item": "astralplus_traje:incomplete_vibranium_ingot"
+        }
+      ]
+    }
+  ]
+}

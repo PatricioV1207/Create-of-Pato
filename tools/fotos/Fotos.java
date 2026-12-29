@@ -9,6 +9,8 @@ import java.nio.file.*;
 import java.util.*;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.*;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.client.*;
@@ -157,6 +159,7 @@ public class Fotos implements ClientModInitializer {
                 case "mano" -> mano(objeto, n);
                 case "mob" -> mob(objeto, p.get("alto").getAsDouble(), n.get(0));
                 case "traje" -> traje(n);
+                case "despertar" -> despertar(n);
             }
         }
         if (crafteos.isEmpty()) return;
@@ -240,6 +243,105 @@ public class Fotos implements ClientModInitializer {
         for (int k = 0; k < 4; k++) { float a = g[k]; paso("gira", 30, () -> giro = a); foto(n.get(k)); }
         servidor("quita el traje", 3, () -> jugador().getInventory().clearContent());
     }
+
+    // --- despertar el Vibranium, con las máquinas de Create ---
+
+    /** Pone un objeto en el depósito (o solo mira qué hay, si es null). */
+    ItemStack deposito(int x, int z, ItemStack pon) {
+        var t = ItemStorage.SIDED.find(tierra(), new BlockPos(x, Y, z), Direction.UP);
+        if (t == null) throw new IllegalStateException("no hay depósito en " + x);
+        try (Transaction q = Transaction.openOuter()) {
+            if (pon != null && t.insert(ItemVariant.of(pon), 1, q) != 1) mal("no entra " + pon);
+            q.commit();
+        }
+        try (Transaction q = Transaction.openOuter()) {
+            for (var v : t.iterable(q)) if (!v.isResourceBlank()) return v.getResource().toStack((int) v.getAmount());
+        }
+        return ItemStack.EMPTY;
+    }
+    void comprueba(String que, boolean ok, Object mas) { if (ok) notas.add("despertar, " + que + ": bien"); else mal("despertar, " + que + ": " + mas); }
+    static boolean es(ItemStack s, String n) { return s.is(item("astralplus_traje:" + n)); }
+    static String montaje(String receta, int paso) { return "SequencedAssembly:{id:\"astralplus_traje:" + receta + "\",Step:" + paso + ",Progress:" + paso / 100f + "f}"; }
+    LivingEntity vaca(double x, double z) {
+        Entity e = EntityType.COW.create(tierra());
+        ((Mob) e).setNoAi(true);
+        e.moveTo(x, Y, z, 0, 0);
+        tierra().addFreshEntity(e);
+        return (LivingEntity) e;
+    }
+    void suelta(ItemStack s, double x, double z) {
+        ItemEntity e = new ItemEntity(tierra(), x, Y, z, s, 0, 0, 0);
+        e.setPickUpDelay(32767);
+        tierra().addFreshEntity(e);
+    }
+
+    void despertar(List<String> n) {
+        LivingEntity[] v = new LivingEntity[2];
+        servidor("prensa y surtidor", 60, () -> {
+            for (int x : new int[] {60, 64}) manda("setblock " + x + " " + Y + " 20 create:depot");
+            manda("setblock 60 " + (Y + 2) + " 20 create:mechanical_press[facing=south]");
+            manda("setblock 60 " + (Y + 2) + " 19 create:creative_motor[facing=south]{ScrollValue:64}");
+            manda("setblock 64 " + (Y + 2) + " 20 create:spout");
+            camara(62.5, Y + 1.5, 20, 12, 8, 5);
+            deposito(60, 20, pila("astralplus_traje:incomplete_vibranium_ingot", "{" + montaje("unstable_vibranium_ingot", 97) + "}"));
+            deposito(64, 20, pila("astralplus_traje:unstable_vibranium_ingot", "{" + montaje("vibranium_ingot", 97) + ",astralplus_explota:" + (tierra().getGameTime() + 9000) + "L}"));
+        });
+        foto(n.get(0));
+        for (int k = 0; k < 3; k++) {
+            int vez = k;
+            servidor("cubo " + k, 8, () -> {
+                if (!es(deposito(64, 20, null), "unstable_vibranium_ingot")) mal("se enfría con solo " + (97 + vez) + " cubos");
+                var t = FluidStorage.SIDED.find(tierra(), new BlockPos(64, Y + 2, 20), Direction.UP);
+                try (Transaction q = Transaction.openOuter()) {
+                    long entra = t == null ? -1 : t.insert(FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER), 81000, q);
+                    if (entra != 81000) mal("en el surtidor entran " + entra + " de 81000");
+                    q.commit();
+                }
+            });
+            if (k == 1) foto(n.get(1));
+            paso("cae el agua", 50, () -> { });
+        }
+        paso("espera a la prensa", 160, () -> { });
+        servidor("mira los depósitos", 5, () -> {
+            ItemStack a = deposito(60, 20, null), b = deposito(64, 20, null);
+            long falta = a.hasTag() ? a.getTag().getLong("astralplus_explota") - tierra().getGameTime() : -1;
+            comprueba("la prensa lo deja inestable con 10 minutos", es(a, "unstable_vibranium_ingot") && falta > 11000 && falta <= 12000, a + " " + a.getTag());
+            comprueba("el surtidor lo despierta", es(b, "vibranium_ingot") && !b.hasTag(), b + " " + b.getTag());
+            for (int x : new int[] {60, 64}) for (int y = 0; y < 3; y++) manda("setblock " + x + " " + (Y + y) + " 20 air");
+            manda("setblock 60 " + (Y + 2) + " 19 air");
+        });
+        servidor("la placa", 1, () -> {
+            quitaMobs(40, 80, 0, 40);
+            camara(62, Y + 2, 20, 12, 12, 13);
+            v[0] = vaca(58.5, 20);
+            v[1] = vaca(70, 20);
+        });
+        paso("carga", 40, () -> { });
+        servidor("estalla la placa", 9, () -> suelta(pila("astralplus_traje:vibranium_plate", "{astralplus_nuevo:1b}"), 62.5, 20));
+        foto(n.get(2));
+        servidor("mira la placa", 30, () -> {
+            comprueba("la placa mata a 4 bloques y no a 7", !v[0].isAlive() && v[1].isAlive(), v[0].isAlive() + " " + v[1].isAlive());
+            comprueba("la placa no rompe el suelo", !tierra().getBlockState(new BlockPos(62, Y - 1, 20)).isAir(), "");
+        });
+        servidor("el inestable", 1, () -> {
+            quitaMobs(40, 80, 0, 40);
+            camara(60, Y + 3, 110, 12, 28, 30);
+            v[0] = vaca(68.5, 110);
+            v[1] = vaca(74, 110);
+        });
+        paso("carga", 60, () -> { });
+        servidor("explota", 14, () -> suelta(pila("astralplus_traje:unstable_vibranium_ingot", "{astralplus_explota:" + (tierra().getGameTime() + 5) + "L}"), 60, 110));
+        foto(n.get(3));
+        paso("se va el humo", 100, () -> { });
+        foto(n.get(4));
+        servidor("mira el cráter", 3, () -> {
+            comprueba("la explosión mata a 8 bloques y no a 14", !v[0].isAlive() && v[1].isAlive(), v[0].isAlive() + " " + v[1].isAlive());
+            comprueba("rompe el suelo a 8 bloques y no a 12", tierra().getBlockState(new BlockPos(52, Y - 1, 110)).isAir() && !tierra().getBlockState(new BlockPos(47, Y - 1, 110)).isAir(), "");
+            comprueba("la piedra base aguanta", !tierra().getBlockState(new BlockPos(60, Y - 4, 110)).isAir(), "");
+            quitaMobs(40, 80, 90, 130);
+        });
+    }
+    void quitaMobs(int x0, int x1, int z0, int z1) { tierra().getEntitiesOfClass(Entity.class, new AABB(x0, Y - 5, z0, x1, Y + 30, z1), e -> !(e instanceof Player)).forEach(Entity::discard); }
 
     void mob(String id, double alto, String n) {
         servidor("mob " + id, 45, () -> {

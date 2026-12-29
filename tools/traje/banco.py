@@ -2,6 +2,7 @@
 
 - Banco.java (modo cliente) viste a un jugador de mentira y anota lo que dibujaría el juego.
 - BancoPoderes.java (modo servidor) prueba el vuelo, la energía y los poderes en un mundo falso, con Ad Astra y Per Aspera de verdad.
+- BancoDespertar.java va con las recetas: despierta el Vibranium con las recetas, el depósito y la cinta de Create.
 
 Todo va en una carpeta temporal.   py tools/traje/banco.py            los dos, solo con el traje y los mods que necesita
                                    py tools/traje/banco.py --recetas  Create y Tinkers leen los crafteos
@@ -37,7 +38,8 @@ def arranca(t: Path, banco: str, entrada: str, clase: str, lado: str, pack: bool
     cp = [jefe.LOADER, next(jefe.LIB.glob("intermediary/1.18.2/*.jar")), next(jefe.LIB.glob("sponge-mixin/0.17.0*/*.jar")), *asm,
           *(p for p in libs if p.exists() and "ow2" not in p.parts), v / "1.18.2.jar"]
     shutil.copytree(FUENTE, t / "mod")
-    shutil.copy(Path(__file__).with_name(banco), t / "mod/src" / (clase.rpartition(".")[0].replace(".", "/")) / banco)
+    for b in (banco, *(["BancoDespertar.java"] if banco == "BancoPoderes.java" else [])):
+        shutil.copy(Path(__file__).with_name(b), t / "mod/src" / (clase.rpartition(".")[0].replace(".", "/")) / b)
     f = t / "mod/recursos/fabric.mod.json"
     m = json.loads(f.read_text(encoding="utf-8"))
     m["entrypoints"][entrada] = [clase]
@@ -85,7 +87,7 @@ def poderes(recetas: bool = False) -> dict:
         if "BANCO RESUMEN" not in s:
             raise SystemExit(s[-6000:])
         if "FALLO sin_errores" in s:
-            print(s[s.rindex("Exception") - 200:][:3000])
+            print(s[:s.index("BANCO FALLO sin_errores")][-3000:])
         return {m[2]: (m[1] == "bien", m[3].strip()) for m in re.finditer(r"BANCO (bien|FALLO) (\S+)(.*)", s)}
 
 

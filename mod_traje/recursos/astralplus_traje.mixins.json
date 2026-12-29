@@ -3,7 +3,11 @@
   "package": "astralplus.traje.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "CintaMixin",
+    "DepositoMixin",
     "GolpesMixin",
+    "RecetaMixin",
+    "SueltoMixin",
     "TinteMixin"
   ],
   "client": [

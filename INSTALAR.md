@@ -18,7 +18,13 @@ En un mundo de prueba, en creativo y con los trucos activados. Los objetos salen
 - **El Guardián:** `/guardian sala` coloca su palacio, con él sentado en el trono. Es enorme: hazlo en un sitio despejado.
 - **Los otros 12 enemigos:** con sus huevos de aparición. Solos no salen, porque Wakanda aún no viene en este paquete.
 - **El Taladro Subatómico y la mena de minerales impuros:** coloca la mena a mano y mínala con el taladro (20 segundos cada una).
-- **La Refinería de Vibranium:** 38 piezas y tres mejoras. Los crafteos se ven en REI.
+- **La Refinería de Vibranium:** 38 piezas y tres mejoras. Los crafteos se ven en REI. Cada mineral impuro da 3 pepitas de cada líquido, y con 9 pepitas sale un lingote en la mesa de colada.
+- **Despertar el Vibranium**, con máquinas de Create:
+  1. Desplegador: 10 fragmentos de amatista, uno a uno.
+  2. Prensa mecánica: 100 golpes. El lingote queda **inestable** y empieza una cuenta atrás de 10 minutos, que se ve al pasar el ratón por encima.
+  3. Surtidor: 100 cubos de agua, de uno en uno. Con el último, el lingote despierta.
+
+  **Cuidado:** si no llega toda el agua a tiempo, explota: rompe los bloques y mata a todo lo que haya a 10 bloques. Y cada **Placa de Vibranium**, al terminarse, mata a todo lo que haya a 5 bloques, siempre: ponte lejos. Pruébalo en un sitio que no te importe perder.
 - **El Vibranium Suit:** con las cuatro piezas se vuela; la tecla Y enciende la visión nocturna.
 
 ## 2. Deshacerlo
@@ -27,10 +33,12 @@ Borra los archivos de esta lista. No se cambia ningún archivo del pack original
 
 <!-- ARCHIVOS-NUEVOS-INICIO -->
 - `mods/astralplus-jefe-1.0.0.jar`
-- `mods/astralplus-refineria-0.5.1.jar`
-- `mods/astralplus-traje-0.2.2.jar`
+- `mods/astralplus-refineria-0.6.0.jar`
+- `mods/astralplus-traje-0.3.0.jar`
 - `mods/astralplus-wakanda-0.2.1.jar`
 <!-- ARCHIVOS-NUEVOS-FIN -->
+
+> **Si vienes de la versión 0.7**, borra antes `mods/astralplus-refineria-0.5.1.jar` y `mods/astralplus-traje-0.2.2.jar`: con las dos versiones a la vez, el juego puede cargar la vieja.
 
 Si se quita después de jugar, sus objetos y bloques **desaparecen** del mundo: haz antes una copia de seguridad.
 

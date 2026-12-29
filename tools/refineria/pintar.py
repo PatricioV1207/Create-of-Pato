@@ -6,6 +6,7 @@ sacan de ellas las paredes de dentro del depósito, el cristal de la cámara y e
 import io
 import json
 import math
+import zipfile
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw
@@ -226,16 +227,16 @@ def guardar(carpeta: Path) -> None:
         cristal(paso["camara_cristal"], True).save(carpeta / "interior_cristal.png")
         for n, im in zip(("ducto", "ducto_aro"), ducto(paso["ducto_itrio"], paso["ducto_vibranium"])):
             im.save(carpeta / f"{n}.png")
-        import texturas  # solo para leer dos dibujos de Minecraft
-        de_minecraft = lambda n: Image.open(io.BytesIO(texturas._leer_fuente(("minecraft",), f"assets/minecraft/textures/item/{n}.png")))
+        with zipfile.ZipFile(rutas.MINECRAFT_JAR) as z:
+            suyos = {n: Image.open(io.BytesIO(z.read(f"assets/minecraft/textures/item/{n}.png"))) for n in ("raw_iron", "lava_bucket")}
         objetos = carpeta.with_name("item")
         objetos.mkdir(exist_ok=True)
-        mineral(de_minecraft("raw_iron")).save(objetos / "impure_mineral.png")
+        mineral(suyos["raw_iron"]).save(objetos / "impure_mineral.png")
         for q, n in LIQUIDOS.items():
             for sufijo, corre, ritmo in (("still", False, 6), ("flow", True, 3)):
                 animado(paso[q], corre).save(carpeta / f"{n}_{sufijo}.png")
                 (carpeta / f"{n}_{sufijo}.png.mcmeta").write_text(json.dumps({"animation": {"frametime": ritmo}}) + "\n", encoding="utf-8", newline="\n")
-            cubo(de_minecraft("lava_bucket"), paso[q]).save(objetos / f"{n}_bucket.png")
+            cubo(suyos["lava_bucket"], paso[q]).save(objetos / f"{n}_bucket.png")
         for n in (1, 2, 3):  # el cristal de cada mejora, como en la lámina que vio Patricio
             (carpeta / f"nucleo_{n}.png").write_bytes((BOCETOS.parent.parent / f"mejoras/nucleo_{n}.png").read_bytes())
             tarjeta(n).save(objetos / f"upgrade_tier_{n}.png")

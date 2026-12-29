@@ -5,6 +5,7 @@ import com.github.alexnijjar.ad_astra.items.OxygenTankItem;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -38,15 +39,17 @@ public class TrajeMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        for (String n : new String[] {"dormant_vibranium_ingot", "incomplete_vibranium_ingot", "vibranium_ingot", "incomplete_vibranium_plate", "vibranium_plate",
+        for (String n : new String[] {"dormant_vibranium_ingot", "incomplete_vibranium_ingot", "resonant_vibranium_ingot", "unstable_vibranium_ingot", "vibranium_ingot", "incomplete_vibranium_plate", "vibranium_plate",
                 "vibranium_tank", "incomplete_vibranium_engine", "vibranium_engine", "incomplete_quantum_circuit", "quantum_circuit"})
-            MATERIALES.put(n, Registry.register(Registry.ITEM, id(n), new Material(n.equals("quantum_circuit"), n.startsWith("incomplete_"))));
+            MATERIALES.put(n, Registry.register(Registry.ITEM, id(n), new Material(n.equals("quantum_circuit"), n.startsWith("incomplete_") || n.equals(Despertar.INESTABLE))));
         pieza("vibranium_helmet", EquipmentSlot.HEAD);
         pieza("vibranium_chestplate", EquipmentSlot.CHEST);
         pieza("vibranium_leggings", EquipmentSlot.LEGS);
         pieza("vibranium_boots", EquipmentSlot.FEET);
         FluidStorage.ITEM.registerForItems((s, c) -> new FluidContainingItem.TankStorage(s, c), PIEZAS.get("vibranium_chestplate"));
         ServerTickEvents.END_SERVER_TICK.register(s -> s.getPlayerList().getPlayers().forEach(Poderes::tick));
+        ServerTickEvents.END_WORLD_TICK.register(Despertar::tick);
+        ServerLifecycleEvents.SERVER_STOPPED.register(s -> Despertar.olvida());
         ServerPlayNetworking.registerGlobalReceiver(CASCO, (s, p, h, b, r) -> s.execute(() -> Poderes.cambiaModo(p)));
         UseItemCallback.EVENT.register(TrajeMod::botella);
     }

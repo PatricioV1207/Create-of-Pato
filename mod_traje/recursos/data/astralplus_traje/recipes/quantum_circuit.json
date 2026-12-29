@@ -20,7 +20,7 @@
           "item": "astralplus_traje:incomplete_quantum_circuit"
         },
         {
-          "fluid": "kubejs:molten_yttrium",
+          "fluid": "astralplus_refineria:molten_refined_silicon",
           "nbt": {},
           "amount": 4050
         }
@@ -74,6 +74,14 @@
         {
           "item": "astralplus_traje:incomplete_quantum_circuit"
         }
+      ]
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "astralplus_refineria"
       ]
     }
   ]

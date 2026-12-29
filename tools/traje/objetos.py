@@ -12,7 +12,7 @@ RAIZ = Path(__file__).resolve().parent.parent.parent
 DIBUJOS = json.loads((RAIZ / "fuente/traje_dibujos.json").read_text(encoding="utf-8"))
 REC = RAIZ / "mod_traje/recursos"
 A, R, ID = REC / "assets/astralplus_traje", REC / "data/astralplus_traje/recipes", "astralplus_traje"
-NOMBRES = ("dormant_vibranium_ingot", "incomplete_vibranium_ingot", "vibranium_ingot", "incomplete_vibranium_plate", "vibranium_plate",
+NOMBRES = ("dormant_vibranium_ingot", "incomplete_vibranium_ingot", "resonant_vibranium_ingot", "unstable_vibranium_ingot", "vibranium_ingot", "incomplete_vibranium_plate", "vibranium_plate",
            "vibranium_tank", "incomplete_vibranium_engine", "vibranium_engine", "incomplete_quantum_circuit", "quantum_circuit")
 TIEMBLA = [(0, 0), (1, 0), (0, 1), (1, 1), (0, 0), (0, 1), (1, 0), (0, 0)]  # el lingote vibra: cada cuadro, un paso
 
@@ -37,14 +37,29 @@ def apagado(a: np.ndarray, cuanto: float, luz: float) -> np.ndarray:
     return b
 
 
+def tenido(a: np.ndarray, *colores) -> np.ndarray:
+    """El mismo dibujo con otra gama: del más oscuro al más claro, pasa por esos colores."""
+    b, luz = a.copy(), a[..., :3].max(2).astype(float)
+    luz = (luz - luz[a[..., 3] > 0].min()) / np.ptp(luz[a[..., 3] > 0])
+    b[..., :3] = np.stack([np.interp(luz, np.linspace(0, 1, len(colores)), [c[i] for c in colores]) for i in range(3)], -1).round()
+    return b
+
+
+def al_rojo(a: np.ndarray, calor: float) -> np.ndarray:
+    """El lingote inestable: metal casi negro con las aristas al rojo; con más calor (0 a 1), más brilla."""
+    return tenido(a, (38, 6, 14), (96 + 70 * calor, 14 + 16 * calor, 18), (200 + 55 * calor, 60 + 60 * calor, 20), (255, 190 + 50 * calor, 90 + 90 * calor))
+
+
 def imagen(n: str) -> Image.Image:
-    if n == "vibranium_ingot":
-        a = dibujo(n)
-        return Image.fromarray(np.concatenate([np.roll(a, (dy, dx), (0, 1)) for dx, dy in TIEMBLA]))
+    if n in ("vibranium_ingot", "unstable_vibranium_ingot"):
+        a = dibujo("vibranium_ingot")
+        cuadros = [al_rojo(apagado(a, 1, 1), (1 + np.sin(i * np.pi / 4)) / 2) for i in range(len(TIEMBLA))] if n.startswith("unstable") else [a] * len(TIEMBLA)
+        return Image.fromarray(np.concatenate([np.roll(q, (dy, dx), (0, 1)) for q, (dx, dy) in zip(cuadros, TIEMBLA)]))
     if n in DIBUJOS:
         return Image.fromarray(dibujo(n))
     return Image.fromarray({"dormant_vibranium_ingot": lambda: apagado(dibujo("vibranium_ingot"), 1, .85),
                             "incomplete_vibranium_ingot": lambda: apagado(dibujo("vibranium_ingot"), .55, .9),
+                            "resonant_vibranium_ingot": lambda: tenido(apagado(dibujo("vibranium_ingot"), 1, 1), (28, 22, 34), (88, 74, 104), (168, 120, 200), (250, 214, 255)),
                             "incomplete_vibranium_plate": lambda: apagado(dibujo("vibranium_plate"), .55, .8),
                             "incomplete_quantum_circuit": lambda: apagado(dibujo("quantum_circuit"), .6, .7)}[n]())
 
@@ -66,17 +81,21 @@ def recetas() -> dict:
     r["vibranium_tank"] = {"type": "minecraft:crafting_shaped", "pattern": [" P ", "PTP", " P "], "key": {"P": P, "T": {"item": "ad_astra:calorite_tank"}},
                            "result": mio("vibranium_tank")}
 
-    def cadena(n, inicio, vueltas, pasos):
-        m = mio(f"incomplete_{n}")
+    def cadena(n, inicio, vueltas, pasos, medio=None):
+        m = mio(medio or f"incomplete_{n}")
         tipo = {"item": "deploying", "fluid": "filling"}
         r[n] = {"type": "create:sequenced_assembly", "ingredient": inicio, "transitionalItem": m, "loops": vueltas, "results": [mio(n)],
                 "sequence": [{"type": "create:" + (tipo[next(iter(p))] if p else "pressing"), "ingredients": [m, p] if p else [m], "results": [m]} for p in pasos]}
     prensa = None
-    cadena("vibranium_ingot", mio("dormant_vibranium_ingot"), 5, [prensa])
+    # Despertar el Vibranium: 10 amatistas, 100 golpes y, ya inestable, 100 cubos de agua (81000 es un cubo). El tiempo lo lleva Despertar.java
+    cadena("resonant_vibranium_ingot", mio("dormant_vibranium_ingot"), 10, [{"item": "minecraft:amethyst_shard"}], "incomplete_vibranium_ingot")
+    cadena("unstable_vibranium_ingot", mio("resonant_vibranium_ingot"), 100, [prensa], "incomplete_vibranium_ingot")
+    cadena("vibranium_ingot", mio("unstable_vibranium_ingot"), 100, [{"fluid": "minecraft:water", "nbt": {}, "amount": 81000}], "unstable_vibranium_ingot")
     cadena("vibranium_plate", L, 50, [prensa])
     cadena("vibranium_engine", {"item": "ad_astra:calorite_engine"}, 4, [P, C, L, P, prensa])
     cadena("quantum_circuit", {"item": "techreborn:industrial_circuit"}, 3,
-           [{"fluid": "kubejs:molten_yttrium", "nbt": {}, "amount": 4050}, {"item": "createastral:subatomic_ingot"}, {"item": "createastral:pure_star_shard"}, prensa])
+           [{"fluid": "astralplus_refineria:molten_refined_silicon", "nbt": {}, "amount": 4050}, {"item": "createastral:subatomic_ingot"}, {"item": "createastral:pure_star_shard"}, prensa])
+    r["quantum_circuit"]["fabric:load_conditions"] = [{"condition": "fabric:all_mods_loaded", "values": ["astralplus_refineria"]}]
     for n in ("multi", "single"):
         r[f"casting/dormant_vibranium_ingot_{n}_use"] = {
             "type": "tconstruct:casting_table", "fluid": {"name": "astralplus_refineria:molten_dormant_vibranium", "amount": 9000},

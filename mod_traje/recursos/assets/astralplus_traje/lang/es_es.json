@@ -5,6 +5,8 @@
   "item.astralplus_traje.vibranium_boots": "Botas de Vibranium",
   "item.astralplus_traje.dormant_vibranium_ingot": "Lingote de Vibranium dormido",
   "item.astralplus_traje.incomplete_vibranium_ingot": "Lingote de Vibranium despertando",
+  "item.astralplus_traje.resonant_vibranium_ingot": "Lingote de Vibranium resonante",
+  "item.astralplus_traje.unstable_vibranium_ingot": "Lingote de Vibranium inestable",
   "item.astralplus_traje.vibranium_ingot": "Lingote de Vibranium",
   "item.astralplus_traje.incomplete_vibranium_plate": "Placa de Vibranium incompleta",
   "item.astralplus_traje.vibranium_plate": "Placa de Vibranium",
@@ -24,6 +26,11 @@
   "tip.astralplus_traje.legs": "Corres un 30 % más rápido",
   "tip.astralplus_traje.feet": "Sin daño de caída",
   "tip.astralplus_traje.vuelo": "Con las cuatro piezas: enciende el vuelo con %s y mantén saltar",
+  "tip.astralplus_traje.dormido": "Se despierta en tres pasos: 10 fragmentos de amatista con el desplegador, 100 golpes de prensa y 100 cubos de agua con el surtidor",
+  "tip.astralplus_traje.inestable": "Échale 100 cubos de agua con un surtidor antes de 10 minutos. Si no, explota: 10 bloques a la redonda",
+  "tip.astralplus_traje.cuenta": "Explota en %s",
+  "tip.astralplus_traje.placa": "¡Cuidado! Al terminar la placa muere todo lo que haya a 5 bloques. El agua no lo evita",
   "death.attack.astralplus_traje.onda": "A %1$s lo aplastó la onda de Vibranium de %2$s",
-  "death.attack.astralplus_traje.onda.item": "A %1$s lo aplastó la onda de Vibranium de %2$s"
+  "death.attack.astralplus_traje.onda.item": "A %1$s lo aplastó la onda de Vibranium de %2$s",
+  "death.attack.astralplus_traje.vibranium": "A %1$s lo alcanzó la energía del Vibranium"
 }

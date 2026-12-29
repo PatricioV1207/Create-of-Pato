@@ -165,7 +165,7 @@ class TestJar(unittest.TestCase):
                     for (int i = 0; i < n; i++) { int[] t = Reparto.tira(nivel, r); int d = 0;
                         for (int j = 0; j < 3; j++) { m[j] += t[j]; if (t[j] > 1) d++; if (t[j] > Reparto.MAXIMO[nivel][j]) pasados++; }
                         if (t[2] == 2) doblesV++; if (t[2] == 3) triplesV++; if (d >= 2 && t[2] > 1) alMenosDos++; }
-                    System.out.printf(java.util.Locale.ROOT, "%f %f %f %f %f %f %d %f%n", m[0] / n, m[1] / n, m[2] / n, doblesV / (double) n, triplesV / (double) n, alMenosDos / (double) n, pasados, Reparto.TOTAL / (double) Reparto.PASO[nivel]);
+                    System.out.printf(java.util.Locale.ROOT, "%f %f %f %f %f %f %d %f %d%n", m[0] / n, m[1] / n, m[2] / n, doblesV / (double) n, triplesV / (double) n, alMenosDos / (double) n, pasados, Reparto.TOTAL / (double) Reparto.PASO[nivel], Reparto.RACION);
                 } } }"""
         with tempfile.TemporaryDirectory() as t:
             (Path(t) / "Dados.java").write_text(prueba, encoding="utf-8")
@@ -174,6 +174,7 @@ class TestJar(unittest.TestCase):
         n = [[float(x) for x in f.split()] for f in r.stdout.splitlines()]
         self.assertEqual([f[6] for f in n], [0, 0, 0, 0], "ninguna tirada pasa del máximo que se reserva en los depósitos")
         self.assertEqual([f[7] for f in n], [2400, 1600, 1200, 600], "2 minutos, y 1,5, 2 y 4 veces más rápido")
+        self.assertEqual([f[8] for f in n], [3000] * 4, "3 pepitas de cada líquido")
         self.assertEqual(n[0][:3], [1, 1, 1])
         self.assertEqual(n[1][:2], [1, 1])
         self.assertAlmostEqual(n[1][3], .25, delta=.01)

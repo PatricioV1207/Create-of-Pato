@@ -46,9 +46,10 @@ class TestPedidos(unittest.TestCase):
         self.assertEqual(fotos.lee("mob:simbi")["objeto"], "astralplus_jefe:simbi")
         self.assertEqual(fotos.lee("mob:guardian@6.6")["alto"], 6.6)
         self.assertEqual(fotos.lee("traje")["tipo"], "traje")
+        self.assertEqual(len(fotos.lee("despertar")["fotos"]), 5)
 
     def test_pedidos_mal_escritos(self):
-        for q in ("foto:x", "crafteo:no_existe", "crafteo:vibranium_plate", "icono:", "icono:no_existe", "traje:x", "mob:simbi@alto"):
+        for q in ("foto:x", "crafteo:no_existe", "crafteo:vibranium_plate", "icono:", "icono:no_existe", "traje:x", "despertar:x", "mob:simbi@alto"):
             with self.subTest(q), self.assertRaises(SystemExit):
                 fotos.lee(q)
 

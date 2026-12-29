@@ -1,9 +1,14 @@
 package astralplus.traje;
 
+import java.util.List;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 
 /** Un material del traje. Los que están a medio hacer enseñan en una barra cuánto les falta, como los de Create. */
 public class Material extends Item {
@@ -17,6 +22,16 @@ public class Material extends Item {
 
     private static float hecho(ItemStack s) {
         return s.hasTag() ? s.getTag().getCompound("SequencedAssembly").getFloat("Progress") : 0;
+    }
+
+    @Override
+    public void inventoryTick(ItemStack s, Level nivel, Entity quien, int casilla, boolean enMano) {
+        if (Despertar.revisa(nivel, quien.position().add(0, 1, 0), s)) s.setCount(0);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack s, Level nivel, List<Component> l, TooltipFlag f) {
+        Despertar.textos(s, nivel, l);
     }
 
     @Override

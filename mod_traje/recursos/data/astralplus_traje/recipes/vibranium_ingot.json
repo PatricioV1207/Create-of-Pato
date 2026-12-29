@@ -1,12 +1,12 @@
 {
   "type": "create:sequenced_assembly",
   "ingredient": {
-    "item": "astralplus_traje:dormant_vibranium_ingot"
+    "item": "astralplus_traje:unstable_vibranium_ingot"
   },
   "transitionalItem": {
-    "item": "astralplus_traje:incomplete_vibranium_ingot"
+    "item": "astralplus_traje:unstable_vibranium_ingot"
   },
-  "loops": 5,
+  "loops": 100,
   "results": [
     {
       "item": "astralplus_traje:vibranium_ingot"
@@ -14,15 +14,20 @@
   ],
   "sequence": [
     {
-      "type": "create:pressing",
+      "type": "create:filling",
       "ingredients": [
         {
-          "item": "astralplus_traje:incomplete_vibranium_ingot"
+          "item": "astralplus_traje:unstable_vibranium_ingot"
+        },
+        {
+          "fluid": "minecraft:water",
+          "nbt": {},
+          "amount": 81000
         }
       ],
       "results": [
         {
-          "item": "astralplus_traje:incomplete_vibranium_ingot"
+          "item": "astralplus_traje:unstable_vibranium_ingot"
         }
       ]
     }

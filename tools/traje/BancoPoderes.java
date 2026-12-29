@@ -109,6 +109,9 @@ public class BancoPoderes implements DedicatedServerModInitializer {
         final List<Entity> todos = new ArrayList<>();
         final Scoreboard puntos = new Scoreboard();
         int borde = 1000; // a partir de esta z no hay suelo
+        final java.util.Map<BlockPos, BlockState> cambiados = new java.util.HashMap<>();
+        final RecipeManager libro = new RecipeManager();
+        final List<String> sonidos = new ArrayList<>();
         private int ids = 2; // siempre par: así decide qué hacer en todos los ticks
         private final ChunkSource trozos = new ChunkSource() {
             public ChunkAccess getChunk(int x, int z, ChunkStatus s, boolean b) { return trozo(x, z); }
@@ -141,7 +144,9 @@ public class BancoPoderes implements DedicatedServerModInitializer {
 
         @Override public MinecraftServer getServer() { return SERVIDOR; }
         @Override public boolean addFreshEntity(Entity e) { e.setId(ids += 2); return todos.add(e); }
-        @Override public BlockState getBlockState(BlockPos p) { return (p.getY() < 64 && p.getZ() < borde ? Blocks.STONE : Blocks.AIR).defaultBlockState(); }
+        @Override public BlockState getBlockState(BlockPos p) { return cambiados.getOrDefault(p, (p.getY() < 64 && p.getZ() < borde ? Blocks.STONE : Blocks.AIR).defaultBlockState()); }
+        @Override public boolean setBlock(BlockPos p, BlockState b, int a, int n) { cambiados.put(p.immutable(), b); return true; }
+        void hora(long t) { ((ClientLevel.ClientLevelData) levelData).setGameTime(t); }
         @Override public FluidState getFluidState(BlockPos p) { return getBlockState(p).getFluidState(); }
         @Override public BlockGetter getChunkForCollisions(int x, int z) { return this; }
         @Override public boolean hasChunk(int x, int z) { return true; }
@@ -154,7 +159,7 @@ public class BancoPoderes implements DedicatedServerModInitializer {
         @Override public Holder<Biome> getUncachedNoiseBiome(int x, int y, int z) { return LLANURA; }
         @Override public float getShade(net.minecraft.core.Direction d, boolean b) { return 1; }
         @Override public void sendBlockUpdated(BlockPos p, BlockState a, BlockState b, int n) { }
-        @Override public void playSound(Player p, double x, double y, double z, SoundEvent s, SoundSource o, float v, float t) { java.util.Objects.requireNonNull(s); }
+        @Override public void playSound(Player p, double x, double y, double z, SoundEvent s, SoundSource o, float v, float t) { sonidos.add(s.getLocation().getPath()); }
         @Override public void playSound(Player p, Entity e, SoundEvent s, SoundSource o, float v, float t) { java.util.Objects.requireNonNull(s); }
         @Override public String gatherChunkSourceStats() { return ""; }
         @Override public Entity getEntity(int n) { return todos.stream().filter(e -> e.getId() == n).findFirst().orElse(null); }
@@ -163,7 +168,7 @@ public class BancoPoderes implements DedicatedServerModInitializer {
         @Override public int getFreeMapId() { return 0; }
         @Override public void destroyBlockProgress(int a, BlockPos p, int b) { }
         @Override public Scoreboard getScoreboard() { return puntos; }
-        @Override public RecipeManager getRecipeManager() { return null; }
+        @Override public RecipeManager getRecipeManager() { return libro; }
         @Override public LevelTickAccess<net.minecraft.world.level.block.Block> getBlockTicks() { return BlackholeTickAccess.emptyLevelList(); }
         @Override public LevelTickAccess<Fluid> getFluidTicks() { return BlackholeTickAccess.emptyLevelList(); }
         @Override public void levelEvent(Player p, int a, BlockPos b, int c) { }
@@ -244,11 +249,7 @@ public class BancoPoderes implements DedicatedServerModInitializer {
     static void recetas() throws Exception {
         for (String n : new String[] {"createastral:navigation_mechanism", "createastral:subatomic_ingot", "createastral:pure_star_shard", "techreborn:industrial_circuit"})
             if (!Registry.ITEM.containsKey(new ResourceLocation(n))) Registry.register(Registry.ITEM, new ResourceLocation(n), new Item(new Item.Properties()));
-        ResourceLocation itrio = new ResourceLocation("kubejs:molten_yttrium");
-        if (!Registry.FLUID.containsKey(itrio)) Registry.register(Registry.FLUID, itrio, new net.minecraft.world.level.material.EmptyFluid() {
-            @Override public boolean isSource(FluidState f) { return true; }
-            @Override public boolean isEmpty() { return false; }
-        });
+        List<net.minecraft.world.item.crafting.Recipe<?>> todas = new ArrayList<>();
         for (String n : System.getProperty("recetas").split(",")) {
             JsonObject r;
             try (var i = new java.io.InputStreamReader(BancoPoderes.class.getResourceAsStream("/data/astralplus_traje/recipes/" + n + ".json"), "UTF-8")) {
@@ -258,11 +259,13 @@ public class BancoPoderes implements DedicatedServerModInitializer {
                 var lector = Registry.RECIPE_SERIALIZER.get(new ResourceLocation(r.get("type").getAsString()));
                 var x = lector.fromJson(TrajeMod.id(n), r);
                 ItemStack sale = x.getResultItem();
+                todas.add(x);
                 mira("receta." + n, sale.getItem() instanceof PiezaTraje || sale.getItem() instanceof Material, sale + " " + x.getClass().getSimpleName());
             } catch (Exception e) {
                 mira("receta." + n, false, e);
             }
         }
+        BancoDespertar.prueba(todas);
     }
 
     static void prueba() {

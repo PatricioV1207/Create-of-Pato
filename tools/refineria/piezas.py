@@ -15,7 +15,7 @@ import compilar as _jefe  # noqa: E402
 import rutas  # noqa: E402
 import pintar  # noqa: E402
 
-VERSION = "0.5.1"
+VERSION = "0.6.0"
 ID = "astralplus_refineria"
 FUENTE = rutas.REPO / "mod_refineria"
 JAR = rutas.REPO / f"dist/pruebas/astralplus-refineria-{VERSION}.jar"
