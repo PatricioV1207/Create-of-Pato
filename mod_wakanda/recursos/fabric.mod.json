@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "id": "astralplus_wakanda",
+ "version": "0.2.1",
+ "name": "Create: Astral Plus - Wakanda",
+ "description": "Impure Mineral Ore and the Subatomic Drill. / La mena de minerales impuros y el Taladro Subatómico.",
+ "authors": [
+  "Create: Astral Plus"
+ ],
+ "environment": "*",
+ "entrypoints": {
+  "main": [
+   "astralplus.wakanda.WakandaMod"
+  ],
+  "client": [
+   "astralplus.wakanda.cliente.WakandaCliente"
+  ]
+ },
+ "mixins": [
+  "astralplus_wakanda.mixins.json"
+ ],
+ "depends": {
+  "fabricloader": ">=0.14.0",
+  "minecraft": "1.18.2",
+  "fabric": "*",
+  "astralplus_refineria": "*"
+ }
+}

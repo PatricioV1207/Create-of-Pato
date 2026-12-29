@@ -1,5 +1,5 @@
 // priority: 1000
-// Create: Astral Plus — capítulo 7 — banco de pruebas. Solo se instala en la copia de pruebas (--dev).
+// Create: Astral Plus — banco de pruebas. Solo se instala en la copia de pruebas (--dev).
 //
 // Sin try/catch: el Rhino de KubeJS 1802 falla al crear el objeto Error (IllegalArgumentException: fileName),
 // tapa el error real y corta todo sin avisar. En su lugar, cada bloque de comprobaciones corre en su propio
@@ -54,7 +54,7 @@
       return n;
     },
     level: level,
-    // El mismo mundo envuelto por KubeJS (LevelJS), como lo reciben los scripts del capítulo.
+    // El mismo mundo envuelto por KubeJS (LevelJS), como lo reciben los scripts del proyecto.
     // Sale de la lista que KubeJS llena al arrancar (wrapMinecraftLevel está oculto para los scripts).
     levelJS: (dim) => {
       let hallado = null;

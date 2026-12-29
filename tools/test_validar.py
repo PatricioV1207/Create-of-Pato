@@ -68,19 +68,19 @@ class TestRegistro(unittest.TestCase):
         _repo(raiz, inst)
         reg = raiz / "overlay/kubejs/startup_scripts/registry/astralplus"
         reg.mkdir(parents=True)
-        (reg / "items.js").write_text('onEvent("item.registry", e => { e.create("astralplus:raw_calvar"); });\n')
-        (reg / "blocks.js").write_text('onEvent("block.registry", e => { e.create("astralplus:veiled_stone"); });\n')
+        (reg / "items.js").write_text('onEvent("item.registry", e => { e.create("astralplus:vibranium"); });\n')
+        (reg / "blocks.js").write_text('onEvent("block.registry", e => { e.create("astralplus:impure_ore"); });\n')
         lang = raiz / "overlay/kubejs/assets/astralplus/lang"
         lang.mkdir(parents=True)
-        claves = {"item.astralplus.raw_calvar": "x", "block.astralplus.veiled_stone": "x"} if con_idioma else {}
+        claves = {"item.astralplus.vibranium": "x", "block.astralplus.impure_ore": "x"} if con_idioma else {}
         for f in ("en_us.json", "es_es.json"):
             (lang / f).write_bytes(json.dumps(claves).encode().replace(b"\n", b"\r\n"))
         tex = raiz / "overlay/kubejs/assets/astralplus/textures"
         if con_textura:
             (tex / "item").mkdir(parents=True)
             (tex / "block").mkdir(parents=True)
-            (tex / "item/raw_calvar.png").write_bytes(b"")
-            (tex / "block/veiled_stone.png").write_bytes(b"")
+            (tex / "item/vibranium.png").write_bytes(b"")
+            (tex / "block/impure_ore.png").write_bytes(b"")
         return raiz, inst
 
     def test_registro_completo(self):
@@ -90,53 +90,14 @@ class TestRegistro(unittest.TestCase):
     def test_registro_sin_idioma(self):
         with tempfile.TemporaryDirectory() as t:
             errores = validar(*self._repo_registro(t, False, True))
-            self.assertTrue(any("item.astralplus.raw_calvar" in e and "es_es" in e for e in errores), errores)
-            self.assertTrue(any("block.astralplus.veiled_stone" in e for e in errores), errores)
+            self.assertTrue(any("item.astralplus.vibranium" in e and "es_es" in e for e in errores), errores)
+            self.assertTrue(any("block.astralplus.impure_ore" in e for e in errores), errores)
 
     def test_registro_sin_textura(self):
         with tempfile.TemporaryDirectory() as t:
             errores = validar(*self._repo_registro(t, True, False))
-            self.assertTrue(any("textures/item/raw_calvar.png" in e for e in errores), errores)
-            self.assertTrue(any("textures/block/veiled_stone.png" in e for e in errores), errores)
-
-class TestPortales(unittest.TestCase):
-    def _repo_portal(self, t, bloque, con_interaccion=True, faltan=()):
-        raiz, inst = Path(t) / "repo", Path(t) / "inst"
-        _repo(raiz, inst)
-        portal = {"block": bloque, "dim": "ad_astra:venus", "ignitionType": "ITEM",
-                  "ignitionSource": "createastral:astral_conduit", "returnDim": "ad_astra:mercury",
-                  "r": 217, "g": 194, "b": 122}
-        for k in faltan:
-            del portal[k]
-        d = raiz / "overlay/kubejs/data/astralportals/portals"
-        d.mkdir(parents=True)
-        (d / "venusportal.json").write_text(json.dumps(portal))
-        dp = inst / "kubejs/data/astralportals/portals"
-        dp.mkdir(parents=True)
-        (dp / "mercuryportal.json").write_text(json.dumps({"block": "createastral:mercurian_stone"}))
-        m = raiz / "overlay/kubejs/server_scripts/misc"
-        m.mkdir(parents=True)
-        (m / "interaction.js").write_text('const conduitBlocks = ["astralplus:veiled_stone"];\n' if con_interaccion else "const conduitBlocks = [];\n")
-        return raiz, inst
-
-    def test_portal_correcto(self):
-        with tempfile.TemporaryDirectory() as t:
-            self.assertEqual(validar(*self._repo_portal(t, "astralplus:veiled_stone")), [])
-
-    def test_portal_bloque_repetido(self):
-        with tempfile.TemporaryDirectory() as t:
-            errores = validar(*self._repo_portal(t, "createastral:mercurian_stone"))
-            self.assertTrue(any("mercurian_stone" in e for e in errores), errores)
-
-    def test_portal_sin_campos(self):
-        with tempfile.TemporaryDirectory() as t:
-            errores = validar(*self._repo_portal(t, "astralplus:veiled_stone", faltan=("returnDim",)))
-            self.assertTrue(any("returnDim" in e for e in errores), errores)
-
-    def test_portal_sin_conduit(self):
-        with tempfile.TemporaryDirectory() as t:
-            errores = validar(*self._repo_portal(t, "astralplus:veiled_stone", con_interaccion=False))
-            self.assertTrue(any("interaction.js" in e for e in errores), errores)
+            self.assertTrue(any("textures/item/vibranium.png" in e for e in errores), errores)
+            self.assertTrue(any("textures/block/impure_ore.png" in e for e in errores), errores)
 
 class TestMaquinas(unittest.TestCase):
     def _repo_maquina(self, t, maquina):
@@ -164,19 +125,6 @@ class TestMaquinas(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             errores = validar(*self._repo_maquina(t, m))
             self.assertTrue(any("m.json" in e and "'a'" in e for e in errores), errores)
-
-PATRON_BUENO = [
-    "  CB BC  ",
-    "CCBEHEBCC",
-    "CBHPTPHBC",
-    "CBEHTHEBC",
-    "  HTSTH  ",
-    "CBEHTHEBC",
-    "CBHPTPHBC",
-    "CCBEHEBCC",
-    "  CB BC  ",
-]
-
 
 class TestErroresRhino(unittest.TestCase):
     """El Rhino de KubeJS 1802 se rompe al crear un objeto Error (IllegalArgumentException: fileName).
@@ -207,51 +155,6 @@ class TestErroresRhino(unittest.TestCase):
         texto = "// aquí no se usa catch (e) ni new Error()\nconsole.info(\"catch\");\n"
         with tempfile.TemporaryDirectory() as t:
             self.assertEqual(self._errores_rhino(validar(*self._repo_js(t, "overlay/kubejs/server_scripts/x", texto))), [])
-
-class TestPatronNucleo(unittest.TestCase):
-    def _repo_cierre(self, t, filas, marcas=True):
-        raiz, inst = Path(t) / "repo", Path(t) / "inst"
-        _repo(raiz, inst)
-        d = raiz / "overlay/kubejs/server_scripts/astralplus/recipes"
-        d.mkdir(parents=True)
-        cuerpo = "\n".join(f'      "{f}",' for f in filas)
-        if marcas:
-            cuerpo = f"      // PATRON-NUCLEO-INICIO\n{cuerpo}\n      // PATRON-NUCLEO-FIN"
-        (d / "cierre.js").write_text(f"const p = [\n{cuerpo}\n];\n")
-        return raiz, inst
-
-    def _errores_patron(self, errores):
-        return [e for e in errores if "cierre.js" in e]
-
-    def test_patron_correcto(self):
-        with tempfile.TemporaryDirectory() as t:
-            self.assertEqual(self._errores_patron(validar(*self._repo_cierre(t, PATRON_BUENO))), [])
-
-    def test_patron_sin_marcas(self):
-        with tempfile.TemporaryDirectory() as t:
-            errores = self._errores_patron(validar(*self._repo_cierre(t, PATRON_BUENO, marcas=False)))
-            self.assertTrue(errores, "debería avisar de que faltan las marcas")
-
-    def test_patron_cuenta_mal(self):
-        filas = list(PATRON_BUENO)
-        filas[0] = "  CB CC  "  # una B menos y una C de más
-        with tempfile.TemporaryDirectory() as t:
-            errores = self._errores_patron(validar(*self._repo_cierre(t, filas)))
-            self.assertTrue(any("B" in e for e in errores), errores)
-
-    def test_patron_singularidad_descentrada(self):
-        filas = list(PATRON_BUENO)
-        filas[4] = "  HTTSH  "
-        with tempfile.TemporaryDirectory() as t:
-            errores = self._errores_patron(validar(*self._repo_cierre(t, filas)))
-            self.assertTrue(any("centro" in e for e in errores), errores)
-
-    def test_patron_fila_corta(self):
-        filas = list(PATRON_BUENO)
-        filas[2] = "CBHPTPHB"
-        with tempfile.TemporaryDirectory() as t:
-            errores = self._errores_patron(validar(*self._repo_cierre(t, filas)))
-            self.assertTrue(errores)
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,36 @@
+{
+ "type": "create:mechanical_crafting",
+ "pattern": [
+  "C YBY  ",
+  "HCISUUU",
+  "C YBY  "
+ ],
+ "key": {
+  "C": {
+   "item": "ad_astra:calorite_block"
+  },
+  "Y": {
+   "item": "yttr:yttrium_block"
+  },
+  "B": {
+   "item": "yttr:bedrock_shard"
+  },
+  "H": {
+   "item": "create:brass_hand"
+  },
+  "I": {
+   "item": "techreborn:industrial_circuit"
+  },
+  "S": {
+   "item": "astraladditions:fragile_item_2"
+  },
+  "U": {
+   "item": "createastral:subatomic_ingot"
+  }
+ },
+ "result": {
+  "item": "astralplus_wakanda:incomplete_subatomic_drill",
+  "count": 1
+ },
+ "acceptMirrored": false
+}

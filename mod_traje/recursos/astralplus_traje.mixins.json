@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "astralplus.traje.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "GolpesMixin",
+    "TinteMixin"
+  ],
+  "client": [
+    "BrazoMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "create:mechanical_crafting",
+ "pattern": [
+  "pvp",
+  "vqv",
+  "psp"
+ ],
+ "key": {
+  "p": {
+   "item": "ad_astra:calorite_plate"
+  },
+  "q": {
+   "item": "techreborn:quantum_tank_unit"
+  },
+  "s": {
+   "item": "astralplus_refineria:subatomic_block"
+  },
+  "v": {
+   "item": "create:framed_glass"
+  }
+ },
+ "result": {
+  "item": "astralplus_refineria:tank",
+  "count": 1
+ },
+ "acceptMirrored": false
+}

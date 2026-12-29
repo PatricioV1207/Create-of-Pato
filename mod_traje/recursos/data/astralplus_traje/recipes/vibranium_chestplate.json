@@ -1,0 +1,34 @@
+{
+  "type": "create:mechanical_crafting",
+  "pattern": [
+    " L L ",
+    "LPNPL",
+    "LTCTL",
+    " PMP ",
+    "L L L"
+  ],
+  "key": {
+    "L": {
+      "item": "astralplus_traje:vibranium_ingot"
+    },
+    "P": {
+      "item": "astralplus_traje:vibranium_plate"
+    },
+    "C": {
+      "item": "astralplus_traje:quantum_circuit"
+    },
+    "T": {
+      "item": "astralplus_traje:vibranium_tank"
+    },
+    "M": {
+      "item": "astralplus_traje:vibranium_engine"
+    },
+    "N": {
+      "item": "createastral:navigation_mechanism"
+    }
+  },
+  "result": {
+    "item": "astralplus_traje:vibranium_chestplate"
+  },
+  "acceptMirrored": true
+}

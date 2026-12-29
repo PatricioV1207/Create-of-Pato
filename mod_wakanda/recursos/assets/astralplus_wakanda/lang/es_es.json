@@ -1,0 +1,15 @@
+{
+ "block.astralplus_wakanda.impure_ore": "Mena de minerales impuros",
+ "item.astralplus_wakanda.subatomic_drill": "Taladro Subatómico",
+ "item.astralplus_wakanda.incomplete_subatomic_drill": "Taladro Subatómico incompleto",
+ "item.astralplus_wakanda.subatomic_drill_in_process": "Taladro Subatómico incompleto",
+ "item.astralplus_wakanda.bedrock_nugget": "Pepita de bedrock",
+ "tooltip.astralplus_wakanda.ore": "Solo suelta el mineral con el Taladro Subatómico",
+ "tooltip.astralplus_wakanda.drill.uses": "Quedan %s de %s usos: %s menas o %s bloques",
+ "tooltip.astralplus_wakanda.drill.any": "Rompe cualquier bloque de un golpe. La mena tarda 20 segundos",
+ "tooltip.astralplus_wakanda.drill.bedrock": "Si rompe bedrock se gasta entero y da %s pepitas",
+ "tooltip.astralplus_wakanda.drill.near": "Zumba y tiembla si hay una mena a menos de %s bloques",
+ "tooltip.astralplus_wakanda.drill.careful": "Cuidado: también rompe portales y el suelo del mundo",
+ "tooltip.astralplus_wakanda.incomplete.speed": "Mina como un pico de diamante",
+ "tooltip.astralplus_wakanda.incomplete.ore": "De la mena de minerales impuros no saca nada"
+}

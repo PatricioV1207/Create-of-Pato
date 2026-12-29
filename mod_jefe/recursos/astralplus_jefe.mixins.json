@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "astralplus.jefe.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["CamaraMixin"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -28,7 +28,7 @@ def instalar(origen: Path, destino: Path, dev: bool, overlay: bool = True) -> li
 
 if __name__ == "__main__":
     from rutas import REPO
-    p = argparse.ArgumentParser(description="Instala el overlay del capítulo 7")
+    p = argparse.ArgumentParser(description="Instala el overlay del proyecto")
     p.add_argument("--destino", required=True, type=Path)
     p.add_argument("--dev", action="store_true", help="instalar también las autopruebas")
     a = p.parse_args()

@@ -8,7 +8,7 @@ Copia la regla de FTB Quests 1802.3.15 (Quest.isVisible y Chapter.isVisible, le�
 - Si no, se ve si alguna de sus dependencias se ve (y así hacia atrás).
 - Un capítulo se ve si se ve alguna de sus misiones.
 
-Sirve para comprobar que los comandos de INSTALAR.md abren de verdad el capítulo 7.
+Sirve para saber qué hay que completar para que un capítulo nuevo salga en el libro.
 """
 from pathlib import Path
 

@@ -1,25 +1,19 @@
-"""Compila el mod de REI del capítulo 7 (carpeta mod/) sin Gradle ni descargas.
+"""Piezas comunes para compilar los mods del proyecto sin Gradle ni descargas (las usan tools/jefe, traje, refineria y wakanda).
 
 javac compila contra lo que ya está en el PC: el Minecraft que Fabric deja con sus nombres intermedios
-(«.fabric/remappedJars» del perfil), las bibliotecas de Minecraft que instaló CurseForge y los mods del
-perfil (REI, Custom Machinery, TechReborn…). Los mods de Fabric usan esos mismos nombres intermedios, así
-que el jar funciona en el juego tal cual.
+(«.fabric/remappedJars» del perfil), las bibliotecas de Minecraft que instaló CurseForge y los mods del perfil.
+Los mods de Fabric usan esos mismos nombres intermedios, así que el jar funciona en el juego tal cual.
 
-El jar sale siempre igual (fechas fijas y orden fijo), así una prueba comprueba que está al día con la fuente.
-Uso: py tools/mod_rei.py   →   overlay/mods/astralplus-rei-<versión>.jar
+Los jar salen siempre iguales (fechas fijas y orden fijo), así una prueba comprueba que están al día con la fuente.
+El nombre del archivo viene del mod de REI del capítulo 7 antiguo, que ya no existe.
 """
 import json
 import shutil
-import subprocess
-import tempfile
 import zipfile
 from pathlib import Path
 
-from rutas import CURSEFORGE, INSTANCIA, JAVA17, REPO
+from rutas import CURSEFORGE, INSTANCIA, JAVA17
 
-VERSION = "1.0.0"
-FUENTE = REPO / "mod"
-JAR = REPO / "overlay" / "mods" / f"astralplus-rei-{VERSION}.jar"
 FECHA = (2026, 12, 19, 0, 0, 0)
 
 
@@ -61,33 +55,3 @@ def _escribir_jar(destino: Path, archivos: dict[str, bytes]) -> None:
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             z.writestr(info, archivos[nombre])
-
-
-def compilar(destino: Path = JAR) -> Path:
-    compilador = javac()
-    cp = classpath()
-    if not compilador or not cp:
-        raise SystemExit("Hace falta un JDK 17 (ver rutas.py) y el perfil del pack abierto al menos una vez.")
-    fuentes = sorted((FUENTE / "src").rglob("*.java"))
-    with tempfile.TemporaryDirectory() as tmp:
-        clases = Path(tmp) / "clases"
-        # Un archivo de argumentos: en Windows la línea de órdenes no admite un classpath tan largo
-        argumentos = Path(tmp) / "javac.txt"
-        lineas = ["-encoding", "UTF-8", "--release", "17", "-nowarn", "-proc:none", "-d", str(clases),
-                  "-cp", ";".join(map(str, cp)) if compilador.suffix == ".exe" else ":".join(map(str, cp)),
-                  *map(str, fuentes)]
-        argumentos.write_text("\n".join(f'"{l}"'.replace("\\", "/") for l in lineas), encoding="utf-8")
-        hecho = subprocess.run([str(compilador), f"@{argumentos}"], capture_output=True, text=True, encoding="utf-8")
-        if hecho.returncode != 0:
-            raise SystemExit("javac falló:\n" + hecho.stdout + hecho.stderr)
-        archivos = {f.relative_to(clases).as_posix(): f.read_bytes() for f in clases.rglob("*.class")}
-    recursos = FUENTE / "recursos"
-    for f in recursos.rglob("*"):
-        if f.is_file():
-            archivos[f.relative_to(recursos).as_posix()] = f.read_bytes()
-    _escribir_jar(destino, archivos)
-    return destino
-
-
-if __name__ == "__main__":
-    print(compilar())

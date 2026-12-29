@@ -1,0 +1,94 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ad_astra:calorite_engine"
+  },
+  "transitionalItem": {
+    "item": "astralplus_traje:incomplete_vibranium_engine"
+  },
+  "loops": 4,
+  "results": [
+    {
+      "item": "astralplus_traje:vibranium_engine"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "astralplus_traje:incomplete_vibranium_engine"
+        },
+        {
+          "item": "astralplus_traje:vibranium_plate"
+        }
+      ],
+      "results": [
+        {
+          "item": "astralplus_traje:incomplete_vibranium_engine"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "astralplus_traje:incomplete_vibranium_engine"
+        },
+        {
+          "item": "astralplus_traje:quantum_circuit"
+        }
+      ],
+      "results": [
+        {
+          "item": "astralplus_traje:incomplete_vibranium_engine"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "astralplus_traje:incomplete_vibranium_engine"
+        },
+        {
+          "item": "astralplus_traje:vibranium_ingot"
+        }
+      ],
+      "results": [
+        {
+          "item": "astralplus_traje:incomplete_vibranium_engine"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "astralplus_traje:incomplete_vibranium_engine"
+        },
+        {
+          "item": "astralplus_traje:vibranium_plate"
+        }
+      ],
+      "results": [
+        {
+          "item": "astralplus_traje:incomplete_vibranium_engine"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "astralplus_traje:incomplete_vibranium_engine"
+        }
+      ],
+      "results": [
+        {
+          "item": "astralplus_traje:incomplete_vibranium_engine"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "techreborn:industrial_circuit"
+  },
+  "transitionalItem": {
+    "item": "astralplus_traje:incomplete_quantum_circuit"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "item": "astralplus_traje:quantum_circuit"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "astralplus_traje:incomplete_quantum_circuit"
+        },
+        {
+          "fluid": "kubejs:molten_yttrium",
+          "nbt": {},
+          "amount": 4050
+        }
+      ],
+      "results": [
+        {
+          "item": "astralplus_traje:incomplete_quantum_circuit"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "astralplus_traje:incomplete_quantum_circuit"
+        },
+        {
+          "item": "createastral:subatomic_ingot"
+        }
+      ],
+      "results": [
+        {
+          "item": "astralplus_traje:incomplete_quantum_circuit"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "astralplus_traje:incomplete_quantum_circuit"
+        },
+        {
+          "item": "createastral:pure_star_shard"
+        }
+      ],
+      "results": [
+        {
+          "item": "astralplus_traje:incomplete_quantum_circuit"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "astralplus_traje:incomplete_quantum_circuit"
+        }
+      ],
+      "results": [
+        {
+          "item": "astralplus_traje:incomplete_quantum_circuit"
+        }
+      ]
+    }
+  ]
+}

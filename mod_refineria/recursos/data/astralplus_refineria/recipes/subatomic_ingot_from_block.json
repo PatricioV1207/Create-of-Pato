@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "astralplus_refineria:subatomic_block"
+  }
+ ],
+ "result": {
+  "item": "createastral:subatomic_ingot",
+  "count": 4
+ }
+}

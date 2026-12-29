@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "astralplus_traje:item/dormant_vibranium_ingot"
+  }
+}

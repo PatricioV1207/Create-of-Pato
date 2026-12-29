@@ -1,0 +1,24 @@
+{
+ "type": "create:mechanical_crafting",
+ "pattern": [
+  "ppp",
+  "fsf",
+  "ppp"
+ ],
+ "key": {
+  "f": {
+   "item": "create:fluid_tank"
+  },
+  "p": {
+   "item": "ad_astra:calorite_plate"
+  },
+  "s": {
+   "item": "astralplus_refineria:subatomic_block"
+  }
+ },
+ "result": {
+  "item": "astralplus_refineria:port",
+  "count": 3
+ },
+ "acceptMirrored": false
+}

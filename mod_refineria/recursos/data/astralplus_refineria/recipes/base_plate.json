@@ -1,0 +1,21 @@
+{
+ "type": "create:mechanical_crafting",
+ "pattern": [
+  "ppp",
+  "psp",
+  "ppp"
+ ],
+ "key": {
+  "p": {
+   "item": "ad_astra:calorite_plate"
+  },
+  "s": {
+   "item": "astralplus_refineria:subatomic_block"
+  }
+ },
+ "result": {
+  "item": "astralplus_refineria:base_plate",
+  "count": 24
+ },
+ "acceptMirrored": false
+}

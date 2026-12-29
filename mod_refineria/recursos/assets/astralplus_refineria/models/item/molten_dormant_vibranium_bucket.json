@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "astralplus_refineria:item/molten_dormant_vibranium_bucket"
+ }
+}

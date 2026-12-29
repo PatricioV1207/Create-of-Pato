@@ -1,4 +1,4 @@
-"""Lee los registros de una partida de un jugador y resume la autoprueba del capítulo 7.
+"""Lee los registros de una partida de un jugador y resume la autoprueba.
 
 Uso: python3 tools/revisar_partida.py [carpeta_de_la_instancia]
 """

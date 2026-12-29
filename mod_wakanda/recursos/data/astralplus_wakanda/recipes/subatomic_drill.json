@@ -1,0 +1,65 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "astralplus_wakanda:incomplete_subatomic_drill"
+ },
+ "transitionalItem": {
+  "item": "astralplus_wakanda:subatomic_drill_in_process"
+ },
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "astralplus_wakanda:subatomic_drill_in_process"
+    },
+    {
+     "item": "yttr:bedrock_shard"
+    }
+   ],
+   "results": [
+    {
+     "item": "astralplus_wakanda:subatomic_drill_in_process"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "astralplus_wakanda:subatomic_drill_in_process"
+    },
+    {
+     "item": "minecraft:nether_star"
+    }
+   ],
+   "results": [
+    {
+     "item": "astralplus_wakanda:subatomic_drill_in_process"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "astralplus_wakanda:subatomic_drill_in_process"
+    },
+    {
+     "item": "yttr:yttrium_ingot"
+    }
+   ],
+   "results": [
+    {
+     "item": "astralplus_wakanda:subatomic_drill_in_process"
+    }
+   ]
+  }
+ ],
+ "results": [
+  {
+   "item": "astralplus_wakanda:subatomic_drill"
+  }
+ ],
+ "loops": 3
+}

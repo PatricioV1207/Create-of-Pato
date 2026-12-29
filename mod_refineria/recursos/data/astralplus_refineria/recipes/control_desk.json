@@ -1,0 +1,27 @@
+{
+ "type": "create:mechanical_crafting",
+ "pattern": [
+  "pop",
+  "isi",
+  "ppp"
+ ],
+ "key": {
+  "i": {
+   "item": "techreborn:industrial_circuit"
+  },
+  "o": {
+   "item": "dbe:computer_terminal_steel"
+  },
+  "p": {
+   "item": "ad_astra:calorite_plate"
+  },
+  "s": {
+   "item": "astralplus_refineria:subatomic_block"
+  }
+ },
+ "result": {
+  "item": "astralplus_refineria:control_desk",
+  "count": 1
+ },
+ "acceptMirrored": false
+}

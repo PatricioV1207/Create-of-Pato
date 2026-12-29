@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "pattern": [
+    "L P L",
+    " PCP ",
+    " L L "
+  ],
+  "key": {
+    "L": {
+      "item": "astralplus_traje:vibranium_ingot"
+    },
+    "P": {
+      "item": "astralplus_traje:vibranium_plate"
+    },
+    "C": {
+      "item": "astralplus_traje:quantum_circuit"
+    }
+  },
+  "result": {
+    "item": "astralplus_traje:vibranium_helmet"
+  },
+  "acceptMirrored": true
+}

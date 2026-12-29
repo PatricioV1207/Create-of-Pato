@@ -1,0 +1,21 @@
+{
+  "type": "tconstruct:casting_table",
+  "fluid": {
+    "name": "astralplus_refineria:molten_dormant_vibranium",
+    "amount": 9000
+  },
+  "result": "astralplus_traje:dormant_vibranium_ingot",
+  "cooling_time": 65,
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/ingot"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "astralplus_refineria",
+        "tconstruct"
+      ]
+    }
+  ]
+}

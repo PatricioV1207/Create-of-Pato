@@ -89,7 +89,6 @@ class TestTiposCustomMachinery(unittest.TestCase):
     def test_nuestras_recetas_usan_tipos_que_existen(self):
         nombres = nombres_registrados(MODS)
         usados = tipos_usados()
-        self.assertIn("custommachinery:fluid", usados)
         malos = {
             tipo: archivos
             for tipo, archivos in usados.items()

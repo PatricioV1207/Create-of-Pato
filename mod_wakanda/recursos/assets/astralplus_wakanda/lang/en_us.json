@@ -1,0 +1,15 @@
+{
+ "block.astralplus_wakanda.impure_ore": "Impure Mineral Ore",
+ "item.astralplus_wakanda.subatomic_drill": "Subatomic Drill",
+ "item.astralplus_wakanda.incomplete_subatomic_drill": "Incomplete Subatomic Drill",
+ "item.astralplus_wakanda.subatomic_drill_in_process": "Incomplete Subatomic Drill",
+ "item.astralplus_wakanda.bedrock_nugget": "Bedrock Nugget",
+ "tooltip.astralplus_wakanda.ore": "Only drops its mineral to the Subatomic Drill",
+ "tooltip.astralplus_wakanda.drill.uses": "%s of %s uses left: %s ores or %s blocks",
+ "tooltip.astralplus_wakanda.drill.any": "Breaks any block in one hit. The ore takes 20 seconds",
+ "tooltip.astralplus_wakanda.drill.bedrock": "Breaking bedrock uses it up and gives %s nuggets",
+ "tooltip.astralplus_wakanda.drill.near": "Hums and shakes when an ore is within %s blocks",
+ "tooltip.astralplus_wakanda.drill.careful": "Careful: it also breaks portals and the world floor",
+ "tooltip.astralplus_wakanda.incomplete.speed": "Mines like a diamond pickaxe",
+ "tooltip.astralplus_wakanda.incomplete.ore": "Gets nothing out of Impure Mineral Ore"
+}

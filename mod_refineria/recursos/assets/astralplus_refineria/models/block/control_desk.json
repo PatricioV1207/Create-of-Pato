@@ -1,0 +1,205 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "frente": "astralplus_refineria:block/cuerpo_lado",
+  "ranura": "astralplus_refineria:block/pupitre_ranura_0",
+  "detras": "astralplus_refineria:block/placa_lado",
+  "arriba": "astralplus_refineria:block/placa_arriba",
+  "costado": "astralplus_refineria:block/pupitre_lado",
+  "pantalla": "astralplus_refineria:block/pupitre_pantalla",
+  "particle": "astralplus_refineria:block/cuerpo_lado"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    5,
+    16
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      11,
+      16,
+      16
+     ],
+     "texture": "#ranura"
+    },
+    "north": {
+     "uv": [
+      0,
+      11,
+      16,
+      16
+     ],
+     "texture": "#detras"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#arriba"
+    },
+    "east": {
+     "uv": [
+      0,
+      11,
+      16,
+      16
+     ],
+     "texture": "#costado"
+    },
+    "west": {
+     "uv": [
+      16,
+      11,
+      0,
+      16
+     ],
+     "texture": "#costado"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    5,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      11
+     ],
+     "texture": "#detras"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      5
+     ],
+     "texture": "#arriba"
+    },
+    "east": {
+     "uv": [
+      11,
+      0,
+      16,
+      11
+     ],
+     "texture": "#costado"
+    },
+    "west": {
+     "uv": [
+      16,
+      0,
+      11,
+      11
+     ],
+     "texture": "#costado"
+    }
+   }
+  },
+  {
+   "from": [
+    0.02,
+    4.465,
+    0.222
+   ],
+   "to": [
+    15.98,
+    11.535,
+    15.778
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "x",
+    "angle": 45
+   },
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#pantalla"
+    },
+    "east": {
+     "uv": [
+      0.2,
+      4,
+      15.8,
+      11
+     ],
+     "texture": "#frente"
+    },
+    "west": {
+     "uv": [
+      0.2,
+      4,
+      15.8,
+      11
+     ],
+     "texture": "#frente"
+    }
+   }
+  },
+  {
+   "from": [
+    0.02,
+    5,
+    5
+   ],
+   "to": [
+    15.98,
+    6,
+    6
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      7,
+      7,
+      8,
+      8
+     ],
+     "texture": "#frente"
+    },
+    "west": {
+     "uv": [
+      7,
+      7,
+      8,
+      8
+     ],
+     "texture": "#frente"
+    }
+   }
+  }
+ ]
+}

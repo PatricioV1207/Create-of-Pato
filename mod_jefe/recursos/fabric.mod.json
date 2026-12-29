@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "astralplus_jefe",
+  "version": "1.0.0",
+  "name": "Create: Astral Plus - Guardian",
+  "description": "Black Panther, boss of chapter 7. / Pantera Negra, jefe del capítulo 7.",
+  "authors": ["Create: Astral Plus"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["astralplus.jefe.JefeMod"],
+    "client": ["astralplus.jefe.cliente.JefeCliente"]
+  },
+  "mixins": ["astralplus_jefe.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "1.18.2",
+    "fabric": "*",
+    "geckolib3": ">=3.0.80"
+  }
+}

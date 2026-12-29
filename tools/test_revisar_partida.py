@@ -27,7 +27,7 @@ class TestRevisarPartida(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             inst = _instancia(
                 Path(t),
-                "[ASTRALPLUS-TEST] FAIL calvar/mena\n[ASTRALPLUS-TEST] RESUMEN pass=0 fail=1\n",
+                "[ASTRALPLUS-TEST] FAIL wakanda/mena\n[ASTRALPLUS-TEST] RESUMEN pass=0 fail=1\n",
                 startup="[12:00:00] [ERR  ] Error in 'astralplus/registro.js#3'\n")
             r = revisar(inst)
             self.assertEqual(len(r["fallos"]), 1)

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "PTP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "astralplus_traje:vibranium_plate"
+    },
+    "T": {
+      "item": "ad_astra:calorite_tank"
+    }
+  },
+  "result": {
+    "item": "astralplus_traje:vibranium_tank"
+  }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "create:mechanical_crafting",
+ "pattern": [
+  "tnt",
+  "jwj",
+  "tnt"
+ ],
+ "key": {
+  "j": {
+   "item": "astralsignals:yttric_polyvinyl_sheet"
+  },
+  "n": {
+   "item": "ae2:singularity"
+  },
+  "t": {
+   "item": "techreborn:data_storage_chip"
+  },
+  "w": {
+   "item": "createastral:astral_singularity"
+  }
+ },
+ "result": {
+  "item": "astralplus_refineria:upgrade_tier_3",
+  "count": 1
+ },
+ "acceptMirrored": false
+}

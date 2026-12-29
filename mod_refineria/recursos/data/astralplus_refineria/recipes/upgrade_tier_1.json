@@ -1,0 +1,31 @@
+{
+ "type": "create:mechanical_crafting",
+ "pattern": [
+  "pyp",
+  "dcd",
+  "pyp"
+ ],
+ "key": {
+  "c": {
+   "type": "forge:nbt",
+   "item": "techreborn:cell",
+   "nbt": {
+    "fluid": "ad_astra:cryo_fuel"
+   }
+  },
+  "d": {
+   "item": "astralsignals:polyvinyl_sheet"
+  },
+  "p": {
+   "item": "ad_astra:calorite_plate"
+  },
+  "y": {
+   "item": "yttr:yttrium_ingot"
+  }
+ },
+ "result": {
+  "item": "astralplus_refineria:upgrade_tier_1",
+  "count": 1
+ },
+ "acceptMirrored": false
+}

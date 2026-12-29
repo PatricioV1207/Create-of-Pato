@@ -1,0 +1,6 @@
+{
+ "parent": "astralplus_refineria:block/control_desk",
+ "textures": {
+  "ranura": "astralplus_refineria:block/pupitre_ranura_3"
+ }
+}

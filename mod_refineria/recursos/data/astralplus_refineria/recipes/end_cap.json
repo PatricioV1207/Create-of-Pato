@@ -1,0 +1,24 @@
+{
+ "type": "create:mechanical_crafting",
+ "pattern": [
+  "ppp",
+  "sbs",
+  "ppp"
+ ],
+ "key": {
+  "b": {
+   "item": "dbe:purple_gilded_boiler"
+  },
+  "p": {
+   "item": "ad_astra:calorite_plate"
+  },
+  "s": {
+   "item": "astralplus_refineria:subatomic_block"
+  }
+ },
+ "result": {
+  "item": "astralplus_refineria:end_cap",
+  "count": 2
+ },
+ "acceptMirrored": false
+}

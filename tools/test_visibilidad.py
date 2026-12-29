@@ -1,7 +1,6 @@
-import re
 import unittest
 
-from rutas import INSTANCIA, REPO
+from rutas import INSTANCIA
 from visibilidad import capitulos_visibles, leer_capitulos
 
 
@@ -36,23 +35,16 @@ class TestRegla(unittest.TestCase):
 
 @unittest.skipUnless((INSTANCIA / "config/ftbquests/quests/chapters").is_dir(),
                      "hace falta la instancia original para leer los capítulos del pack")
-class TestDesbloqueoDeInstalarMd(unittest.TestCase):
-    """Los comandos de INSTALAR.md para ver el capítulo 7 sin jugar los anteriores funcionan de verdad."""
+class TestCapitulosDelPack(unittest.TestCase):
+    """La regla da lo mismo que se vio en una partida con los capítulos del pack."""
 
     def setUp(self):
-        self.capitulos = leer_capitulos(INSTANCIA / "config/ftbquests/quests/chapters",
-                                        REPO / "overlay/config/ftbquests/quests/chapters")
+        self.capitulos = leer_capitulos(INSTANCIA / "config/ftbquests/quests/chapters")
 
     def test_el_modelo_coincide_con_la_partida_del_19_12(self):
-        """Visto en la partida: con solo la misión final del capítulo 6 completa, el 7 seguía oculto."""
+        """Visto en la partida: completar solo la misión final del capítulo 6 no hace salir más capítulos."""
         self.assertEqual(capitulos_visibles(self.capitulos, {"0938969824F4D4CB"}),
                          ["assorted_goals", "read_the_questbook", "the_trophy_room"])
-
-    def test_comandos_de_instalar_md_muestran_el_capitulo_7(self):
-        texto = (REPO / "INSTALAR.md").read_text(encoding="utf-8")
-        ids = set(re.findall(r"/ftbquests change_progress @s complete ([0-9A-F]{16})", texto))
-        self.assertTrue(ids)
-        self.assertIn("7", capitulos_visibles(self.capitulos, ids))
 
 
 if __name__ == "__main__":

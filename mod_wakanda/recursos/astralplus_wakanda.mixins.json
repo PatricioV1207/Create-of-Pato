@@ -1,0 +1,17 @@
+{
+ "required": true,
+ "package": "astralplus.wakanda.mixin",
+ "compatibilityLevel": "JAVA_17",
+ "mixins": [
+  "BloqueMixin"
+ ],
+ "client": [
+  "RitmoMixin",
+  "ManoMixin",
+  "BrazoMixin",
+  "GolpeMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

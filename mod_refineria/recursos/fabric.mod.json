@@ -1,0 +1,25 @@
+{
+ "schemaVersion": 1,
+ "id": "astralplus_refineria",
+ "version": "0.5.1",
+ "name": "Create: Astral Plus - Vibranium Refinery",
+ "description": "Pieces of the Vibranium Refinery. / Piezas de la Refinería de Vibranium.",
+ "authors": [
+  "Create: Astral Plus"
+ ],
+ "environment": "*",
+ "entrypoints": {
+  "main": [
+   "astralplus.refineria.RefineriaMod"
+  ],
+  "client": [
+   "astralplus.refineria.RefineriaCliente"
+  ]
+ },
+ "depends": {
+  "fabricloader": ">=0.14.0",
+  "minecraft": "1.18.2",
+  "fabric": "*",
+  "team_reborn_energy": "*"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "astralplus_wakanda:bedrock_nugget"
+  },
+  {
+   "item": "astralplus_wakanda:bedrock_nugget"
+  },
+  {
+   "item": "astralplus_wakanda:bedrock_nugget"
+  },
+  {
+   "item": "astralplus_wakanda:bedrock_nugget"
+  },
+  {
+   "item": "astralplus_wakanda:bedrock_nugget"
+  },
+  {
+   "item": "astralplus_wakanda:bedrock_nugget"
+  },
+  {
+   "item": "astralplus_wakanda:bedrock_nugget"
+  },
+  {
+   "item": "astralplus_wakanda:bedrock_nugget"
+  },
+  {
+   "item": "astralplus_wakanda:bedrock_nugget"
+  }
+ ],
+ "result": {
+  "item": "yttr:bedrock_shard",
+  "count": 1
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "create:mechanical_crafting",
+ "pattern": [
+  "ama",
+  "ege",
+  "ama"
+ ],
+ "key": {
+  "a": {
+   "item": "yttr:armor_plating"
+  },
+  "e": {
+   "item": "astralsignals:shimmer_polyvinyl_sheet"
+  },
+  "g": {
+   "item": "yttr:promethium_glob"
+  },
+  "m": {
+   "item": "yttr:haemopal"
+  }
+ },
+ "result": {
+  "item": "astralplus_refineria:upgrade_tier_2",
+  "count": 1
+ },
+ "acceptMirrored": false
+}

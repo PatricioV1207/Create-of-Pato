@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  "astralplus_refineria:base_plate",
+  "astralplus_refineria:port",
+  "astralplus_refineria:control_desk",
+  "astralplus_refineria:support",
+  "astralplus_refineria:tank",
+  "astralplus_refineria:core_chamber",
+  "astralplus_refineria:drum_section",
+  "astralplus_refineria:end_cap"
+ ]
+}

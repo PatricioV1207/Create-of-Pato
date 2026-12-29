@@ -1,0 +1,24 @@
+{
+ "type": "create:mechanical_crafting",
+ "pattern": [
+  "vvv",
+  "vhv",
+  "vsv"
+ ],
+ "key": {
+  "h": {
+   "item": "createendertransmission:chunk_loader"
+  },
+  "s": {
+   "item": "astralplus_refineria:subatomic_block"
+  },
+  "v": {
+   "item": "create:framed_glass"
+  }
+ },
+ "result": {
+  "item": "astralplus_refineria:core_chamber",
+  "count": 1
+ },
+ "acceptMirrored": false
+}

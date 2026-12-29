@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "astralplus_jefe:throne_seal",
+   "required": false
+  },
+  {
+   "id": "astralplus_jefe:sealed_bricks",
+   "required": false
+  }
+ ]
+}

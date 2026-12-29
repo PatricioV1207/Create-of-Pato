@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "astralplus_traje",
+  "version": "0.2.2",
+  "name": "Create: Astral Plus - Vibranium Suit",
+  "description": "The Vibranium Suit of chapter 7. / El Vibranium Suit del capítulo 7.",
+  "authors": [
+    "Create: Astral Plus"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "astralplus.traje.TrajeMod"
+    ],
+    "client": [
+      "astralplus.traje.cliente.TrajeCliente"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "1.18.2",
+    "fabric": "*",
+    "geckolib3": ">=3.0.80",
+    "ad_astra": ">=1.0.9",
+    "per_aspera": ">=1.4.2"
+  },
+  "mixins": [
+    "astralplus_traje.mixins.json"
+  ]
+}

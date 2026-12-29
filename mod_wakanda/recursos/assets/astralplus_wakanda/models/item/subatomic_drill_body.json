@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/handheld",
+ "textures": {
+  "layer0": "astralplus_wakanda:item/subatomic_drill_body"
+ }
+}
